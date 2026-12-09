@@ -136,6 +136,7 @@ zhiqi-shangxiang/
 │   ├── build_html.py         v12 三档构建器
 │   ├── run_adapter.py        v12 一键工作流
 │   ├── facet_proto.py        棱角横截面原型与误差量化
+│   ├── input_diag.py         输入类型诊断（投影／立面／展开／AI 渲染式，只报警不判案）
 │   ├── board.py              压力测试对照板
 │   └── make_board_v13.py     V13 对照板
 ├── engine/                   v12 三渲二引擎模板（构建器派生用）
@@ -149,7 +150,7 @@ zhiqi-shangxiang/
 │   ├── 八方梅瓶_突破版3D.html  正八棱成品（单文件）
 │   ├── 六方瓶_突破版3D.html    正六棱成品（单文件）
 │   └── workspace/            可离线复现的一整套实测资产
-├── docs/                     基线实测报告、压力测试评估、V13 报告、验收记录、边界与路线、两轨合一
+├── docs/                     基线实测报告、压力测试评估、V13 报告、验收记录、边界与路线、三轨合一、平面与立体
 ├── cases/yuhuchun/           案例轨：玉壶春瓶 v4.1（自成一体，可单独复跑）
 │   ├── 青花瓷瓶3D复原.html    单文件离线成品（2.78 MB）
 │   ├── index.html            案例目录版页面
@@ -239,6 +240,7 @@ zhiqi-shangxiang/
 | 手上有张多棱／异形瓷器照，想快速出个可转的 3D 页 | 引擎轨 | `make repro8`／`python3 src/adapt_v13.py --n 8` |
 | 想看清复原每一步怎么来的、证据与裁决在哪 | 案例轨 | `cases/yuhuchun/docs/修订与再评估.md` |
 | 想做釉色／纹样变体，或解释"颜色为什么不能直接当贴图" | 工序轨 | `cases/craft/CRAFT.md`、`tools/craft_pipeline.py` |
+| 手上是照片／三视图／展开图／AI 设计图，不确定该怎么还原 | 先判类型 | [`docs/06-平面与立体.md`](docs/06-平面与立体.md)、`python3 src/input_diag.py 图.jpg` |
 | 想让通体纹样转一圈找不到接缝 | 工序轨 | `tools/unified_band.py`、`tools/seam_lock.py` |
 | 想照坑位改自己的项目 | 都行 | 引擎轨看 `src/`，案例轨看 `tools/` 与 `runs/`，工序轨看 `tools/` 与 `pattern/*.json` |
 

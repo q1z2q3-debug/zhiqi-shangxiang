@@ -2,8 +2,8 @@
  "name": "zhiqi-shangxiang",
  "version": "v13.0+case-v4.1+craft-v3",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
- "files": 368,
- "total_bytes": 202194745,
+ "files": 372,
+ "total_bytes": 202406364,
  "items": [
   {
    "path": ".github/workflows/verify.yml",
@@ -31,7 +31,7 @@
   },
   {
    "path": "MANIFEST.json",
-   "size": 29817
+   "size": 29864
   },
   {
    "path": "Makefile",
@@ -39,7 +39,7 @@
   },
   {
    "path": "README.md",
-   "size": 14658
+   "size": 14999
   },
   {
    "path": "assets/references/P1_八方梅瓶.jpg",
@@ -1226,6 +1226,10 @@
    "size": 5406
   },
   {
+   "path": "docs/06-平面与立体.md",
+   "size": 8551
+  },
+  {
    "path": "engine/v12_页面生成.py",
    "size": 22207
   },
@@ -1422,6 +1426,14 @@
    "size": 937522
   },
   {
+   "path": "figures/平面立体_三类映射.png",
+   "size": 183419
+  },
+  {
+   "path": "figures/平面立体_三类映射.svg",
+   "size": 11132
+  },
+  {
    "path": "figures/棱角原型_俯视线描.png",
    "size": 29062
   },
@@ -1431,7 +1443,7 @@
   },
   {
    "path": "index.html",
-   "size": 12231
+   "size": 12662
   },
   {
    "path": "requirements.txt",
@@ -1462,6 +1474,10 @@
    "size": 8079
   },
   {
+   "path": "src/input_diag.py",
+   "size": 7549
+  },
+  {
    "path": "src/make_board_v13.py",
    "size": 5608
   },
@@ -1475,7 +1491,7 @@
   },
   {
    "path": "tests/verify_repo.py",
-   "size": 9657
+   "size": 9806
   }
  ]
 }

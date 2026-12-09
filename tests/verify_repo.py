@@ -142,6 +142,8 @@ def main():
         'cases/craft/craft-blue-fired-3d.html', 'cases/craft/CRAFT.md',
         'cases/craft/pattern/seam_report_v3.json', 'cases/craft/pattern/craft_report.json',
         'docs/05-三轨合一.md',
+        'docs/06-平面与立体.md', 'src/input_diag.py',
+        'figures/平面立体_三类映射.svg', 'figures/平面立体_三类映射.png',
     ]
     missing = [f for f in track_need if not os.path.exists(rp(f))]
     chk(not missing, '案例轨 / 工序轨关键文件 %d 项' % len(track_need),
