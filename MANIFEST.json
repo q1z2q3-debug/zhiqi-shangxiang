@@ -1,0 +1,437 @@
+{
+ "name": "zhiqi-shangxiang",
+ "version": "v13.0",
+ "summary": "制器尚象 · 三渲二青花器形适配器 · 两轮讨论归档 · V13 多棱角突破",
+ "files": 107,
+ "total_bytes": 73056791,
+ "items": [
+  {
+   "path": ".github/workflows/verify.yml",
+   "size": 397
+  },
+  {
+   "path": ".gitignore",
+   "size": 101
+  },
+  {
+   "path": "CHANGELOG.md",
+   "size": 2120
+  },
+  {
+   "path": "DISCUSSION.md",
+   "size": 10950
+  },
+  {
+   "path": "LICENSE",
+   "size": 1069
+  },
+  {
+   "path": "MANIFEST.json",
+   "size": 8145
+  },
+  {
+   "path": "Makefile",
+   "size": 1595
+  },
+  {
+   "path": "README.md",
+   "size": 9137
+  },
+  {
+   "path": "assets/references/P1_八方梅瓶.jpg",
+   "size": 49093
+  },
+  {
+   "path": "assets/references/P1_八方梅瓶_v13.jpg",
+   "size": 49093
+  },
+  {
+   "path": "assets/references/P2_六方瓶.jpg",
+   "size": 59294
+  },
+  {
+   "path": "assets/references/P3_六方瓶2.jpg",
+   "size": 95464
+  },
+  {
+   "path": "assets/references/P4_葫芦瓶.jpg",
+   "size": 118985
+  },
+  {
+   "path": "assets/references/P5_葫芦瓶2.jpg",
+   "size": 34803
+  },
+  {
+   "path": "assets/references/P6_展柜瓶.jpg",
+   "size": 645963
+  },
+  {
+   "path": "assets/references/baseline_A_正定博物馆.jpg",
+   "size": 313654
+  },
+  {
+   "path": "assets/references/baseline_B_故宫孔雀牡丹.jpg",
+   "size": 499600
+  },
+  {
+   "path": "assets/references/baseline_C_故宫花卉.jpg",
+   "size": 113919
+  },
+  {
+   "path": "assets/references/baseline_D_元青花云龙.jpg",
+   "size": 160064
+  },
+  {
+   "path": "assets/references/baseline_E_穿花龙带盖.jpg",
+   "size": 450605
+  },
+  {
+   "path": "assets/references/baseline_参考图.jpg",
+   "size": 313654
+  },
+  {
+   "path": "data/meshes/八方_棱角.obj",
+   "size": 968618
+  },
+  {
+   "path": "data/meshes/八方_棱角网格.json",
+   "size": 2228053
+  },
+  {
+   "path": "data/meshes/六方_棱角.obj",
+   "size": 968477
+  },
+  {
+   "path": "data/meshes/六方_棱角网格.json",
+   "size": 2222865
+  },
+  {
+   "path": "data/meshes/棱角网格_n6.json",
+   "size": 1139709
+  },
+  {
+   "path": "data/meshes/棱角网格_n6.obj",
+   "size": 536700
+  },
+  {
+   "path": "data/meshes/棱角网格_n8.json",
+   "size": 1146096
+  },
+  {
+   "path": "data/meshes/棱角网格_n8.obj",
+   "size": 536775
+  },
+  {
+   "path": "data/pressure/P1_八方梅瓶.json",
+   "size": 1663
+  },
+  {
+   "path": "data/pressure/P2_六方瓶.json",
+   "size": 1689
+  },
+  {
+   "path": "data/pressure/P3_六方瓶2.json",
+   "size": 1705
+  },
+  {
+   "path": "data/pressure/P4_葫芦瓶.json",
+   "size": 1709
+  },
+  {
+   "path": "data/pressure/P5_葫芦瓶2.json",
+   "size": 1701
+  },
+  {
+   "path": "data/pressure/P6_展柜瓶.json",
+   "size": 1690
+  },
+  {
+   "path": "data/pressure/棱角量化.json",
+   "size": 371
+  },
+  {
+   "path": "data/v13/八方.json",
+   "size": 3298
+  },
+  {
+   "path": "data/v13/六方.json",
+   "size": 3329
+  },
+  {
+   "path": "data/v13/葫芦.json",
+   "size": 3343
+  },
+  {
+   "path": "docs/00-v12基线实测报告.md",
+   "size": 8001
+  },
+  {
+   "path": "docs/01-复杂器形压力测试评估.md",
+   "size": 5408
+  },
+  {
+   "path": "docs/02-V13突破升级报告.md",
+   "size": 6327
+  },
+  {
+   "path": "docs/03-验收记录.md",
+   "size": 3962
+  },
+  {
+   "path": "docs/04-边界与后续路线.md",
+   "size": 4156
+  },
+  {
+   "path": "engine/v12_页面生成.py",
+   "size": 22207
+  },
+  {
+   "path": "engine/矢量诗器_内容.json",
+   "size": 2824
+  },
+  {
+   "path": "engine/页面生成_v11.py",
+   "size": 52689
+  },
+  {
+   "path": "engine/页面生成_v12.py",
+   "size": 53504
+  },
+  {
+   "path": "examples/README.md",
+   "size": 1133
+  },
+  {
+   "path": "examples/workspace/八方/三视设计线稿.jpg",
+   "size": 80809
+  },
+  {
+   "path": "examples/workspace/八方/三视设计线稿_圆.jpg",
+   "size": 82745
+  },
+  {
+   "path": "examples/workspace/八方/上色_v10.svg",
+   "size": 184662
+  },
+  {
+   "path": "examples/workspace/八方/上色_棱角.svg",
+   "size": 178161
+  },
+  {
+   "path": "examples/workspace/八方/上色_棱角_校准.svg",
+   "size": 172258
+  },
+  {
+   "path": "examples/workspace/八方/上色_缠枝莲.svg",
+   "size": 185088
+  },
+  {
+   "path": "examples/workspace/八方/参考图.jpg",
+   "size": 49093
+  },
+  {
+   "path": "examples/workspace/八方/成品_缠枝菊.jpg",
+   "size": 625339
+  },
+  {
+   "path": "examples/workspace/八方/梅瓶_棱角.obj",
+   "size": 968618
+  },
+  {
+   "path": "examples/workspace/八方/母本_原图展开.jpg",
+   "size": 605935
+  },
+  {
+   "path": "examples/workspace/八方/母本_棱角_校准.jpg",
+   "size": 688891
+  },
+  {
+   "path": "examples/workspace/八方/母本_棱角_饱满.jpg",
+   "size": 734969
+  },
+  {
+   "path": "examples/workspace/八方/母本_磁吸.jpg",
+   "size": 655445
+  },
+  {
+   "path": "examples/workspace/八方/素描_v10.svg",
+   "size": 178197
+  },
+  {
+   "path": "examples/workspace/八方/素描_棱角.svg",
+   "size": 170687
+  },
+  {
+   "path": "examples/workspace/八方/素描_棱角_校准.svg",
+   "size": 164812
+  },
+  {
+   "path": "examples/workspace/八方/素描_缠枝莲.svg",
+   "size": 179260
+  },
+  {
+   "path": "examples/workspace/八方/适配器_网格.json",
+   "size": 2196959
+  },
+  {
+   "path": "examples/workspace/八方/适配器_网格_v10.json",
+   "size": 2197931
+  },
+  {
+   "path": "examples/workspace/八方/适配器_网格_v13f.json",
+   "size": 2228053
+  },
+  {
+   "path": "examples/workspace/八方/适配器_诊断板.png",
+   "size": 962556
+  },
+  {
+   "path": "examples/workspace/八方/适配实测.json",
+   "size": 3298
+  },
+  {
+   "path": "examples/workspace/六方/参考图.jpg",
+   "size": 59294
+  },
+  {
+   "path": "examples/workspace/六方/适配实测.json",
+   "size": 3329
+  },
+  {
+   "path": "examples/八方梅瓶_突破版3D.html",
+   "size": 20346599
+  },
+  {
+   "path": "examples/六方瓶_突破版3D.html",
+   "size": 22799541
+  },
+  {
+   "path": "figures/V13_突破升级_对照板.png",
+   "size": 620498
+  },
+  {
+   "path": "figures/acceptance/目检_六方_圆.jpg",
+   "size": 55580
+  },
+  {
+   "path": "figures/acceptance/目检_六方_棱.jpg",
+   "size": 65872
+  },
+  {
+   "path": "figures/acceptance/验收_三视图.jpg",
+   "size": 72033
+  },
+  {
+   "path": "figures/acceptance/验收_档0.jpg",
+   "size": 39804
+  },
+  {
+   "path": "figures/acceptance/验收_档3.jpg",
+   "size": 42570
+  },
+  {
+   "path": "figures/acceptance/验收_档3_圆.jpg",
+   "size": 36142
+  },
+  {
+   "path": "figures/acceptance/验收_移动_档3.jpg",
+   "size": 50435
+  },
+  {
+   "path": "figures/diagnostics/P1_八方梅瓶.jpg",
+   "size": 125478
+  },
+  {
+   "path": "figures/diagnostics/P2_六方瓶.jpg",
+   "size": 136552
+  },
+  {
+   "path": "figures/diagnostics/P3_六方瓶2.jpg",
+   "size": 157916
+  },
+  {
+   "path": "figures/diagnostics/P4_葫芦瓶.jpg",
+   "size": 143402
+  },
+  {
+   "path": "figures/diagnostics/P5_葫芦瓶2.jpg",
+   "size": 118859
+  },
+  {
+   "path": "figures/diagnostics/P6_展柜瓶.jpg",
+   "size": 137288
+  },
+  {
+   "path": "figures/diagnostics/V13_八方.jpg",
+   "size": 162730
+  },
+  {
+   "path": "figures/diagnostics/V13_六方.jpg",
+   "size": 178883
+  },
+  {
+   "path": "figures/diagnostics/V13_葫芦.jpg",
+   "size": 170100
+  },
+  {
+   "path": "figures/复杂器形_压力测试对照板.png",
+   "size": 937522
+  },
+  {
+   "path": "figures/棱角原型_俯视线描.png",
+   "size": 29062
+  },
+  {
+   "path": "figures/棱角原型_横截面对比.png",
+   "size": 54089
+  },
+  {
+   "path": "index.html",
+   "size": 5932
+  },
+  {
+   "path": "requirements.txt",
+   "size": 359
+  },
+  {
+   "path": "src/adapt.py",
+   "size": 27902
+  },
+  {
+   "path": "src/adapt_v13.py",
+   "size": 41007
+  },
+  {
+   "path": "src/board.py",
+   "size": 4783
+  },
+  {
+   "path": "src/build_html.py",
+   "size": 22545
+  },
+  {
+   "path": "src/build_v13.py",
+   "size": 19680
+  },
+  {
+   "path": "src/facet_proto.py",
+   "size": 8079
+  },
+  {
+   "path": "src/make_board_v13.py",
+   "size": 5608
+  },
+  {
+   "path": "src/run_adapter.py",
+   "size": 4423
+  },
+  {
+   "path": "tests/e2e_browser.py",
+   "size": 6441
+  },
+  {
+   "path": "tests/verify_repo.py",
+   "size": 6981
+  }
+ ]
+}
