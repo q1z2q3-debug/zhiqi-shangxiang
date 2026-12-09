@@ -1,0 +1,40 @@
+{
+  "method": "从原照片实测叶纹参数 → 程序化矢量重绘 → 角度整除平移二方连续",
+  "source": "纹样参数来自用户原照片连通域实测；纹样由代码矢量绘制，非 AI 脑补",
+  "measured": {
+    "detected": 18,
+    "upper": 14,
+    "lower": 4,
+    "upper_median_L": 122.3,
+    "upper_median_S": 39.6,
+    "lower_median_L": 74.9,
+    "lower_median_S": 26.6,
+    "upper_median_angle": -39.0,
+    "lower_median_angle": -13.1,
+    "aspect": 3.09,
+    "upper_mean_y": 461.5,
+    "lower_mean_y": 590.4,
+    "note": "从用户原照片像素级连通域实测；用于驱动 360° 程序化矢量重绘"
+  },
+  "leaves_per_360": 24,
+  "leaf_lower_offset_half_period": true,
+  "vector_paths_from_final_band": 1670,
+  "texture_size": [
+    4096,
+    2048
+  ],
+  "seam_mean_abs_diff": 0.0,
+  "normal_adjacent_col_mean_abs_diff": 4.715,
+  "normal_adjacent_col_p99": 7.478,
+  "seam_looks_like_normal_column": true,
+  "no_mirror_axis": true,
+  "alignment": "相机初始 +Z 面 = u=0.25 = 正面；叶纹按 2π/24 均匀排布，跨边界 wrap",
+  "breakthrough": [
+    "黑彩为地、赭黄留白 —— 配色与原件一致",
+    "两排素面梭形叶纹、无叶脉、下排错位半周期",
+    "颈部菱格网纹 + 肩部 5 道细锯齿弦线 + 暗紫红宽带",
+    "下缘波浪垂弧硬边界，其下全素胎",
+    "平移二方连续代替镜像：无对称中心、无接缝、找不到起笔处",
+    "4096×2048 矢量绘制 + 岁月剥落斑驳，细节满满"
+  ]
+}

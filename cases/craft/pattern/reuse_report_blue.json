@@ -1,0 +1,62 @@
+{
+  "object": "青花缠枝花卉纹玉壶春瓶（明洪武风格：撇口 / 细颈 / 垂腹 / 圈足）",
+  "palette_auto_detected": "white-ground blue-flower",
+  "reused_zero_change": [
+    "radius_curve 平滑轮廓",
+    "lathe_mesh 回转体网格",
+    "fix_winding 绕序修正",
+    "write_stl / write_obj / write_glb 三种模型导出",
+    "src/*.js 的 WebGL renderer / Orbit / 三模式切换 / 截图",
+    "build_single_html.py 单文件离线打包",
+    "render_preview.py 软件光栅化预览",
+    "assets/mask_blue.png 经 --mask 回灌轮廓重建，展开与建模同源"
+  ],
+  "personalized": [
+    "逐行背景色剖面 + 25% 分位分割，排除渐变背景与图库白字水印",
+    "掩膜外填白釉；配色归一：釉白 #eceee9 / 钴蓝，不做黑地赭黄处理",
+    "下半段按 smoothstep 平滑单调收窄到圈足，消除腹足台阶",
+    "形制修复：四件玉壶春瓶统一走 tools/vase_shape.py 的轮廓先验——口沿保底、最大腹径以下严格单调收窄到约腹径 45% 的圈足，杜绝下腹局部外凸「分成两端」",
+    "撇口内壁的椭圆透视伪影用颈部蕉叶段纵向延拓修复，并补两道口沿弦线",
+    "纹样策略：缠枝花卉非等距几何单元 → 照片半周平移延拓 + 循环羽化，不套 v3 的 24 枚叶纹程序化重绘，也不产生镜像对称中心",
+    "贴图最下段渐隐回釉白，圈足交给网格承担，避免双层足",
+    "器型：--blend 1.0 纯自动轮廓（撇口/细颈/垂腹/圈足），--handles off，--base ring",
+    "--all-textured：全部母线点用贴图，不露赭色素胎",
+    "纹饰层次按本器：口沿卷草 / 颈部蕉叶·回纹·卷草 / 肩部如意云头 / 腹部缠枝花卉 / 近足莲瓣 / 足墙卷草"
+  ],
+  "known_limits": [
+    "单张正面照看不到背面，背面为正面半周的平移延拓（合理推断，非实物扫描）",
+    "口沿与圈足的椭圆透视展开后仍有轻微弧线分层感",
+    "图库水印已基本清除，最底部仍有极淡残留"
+  ],
+  "differences_vs_painted": [
+    "配色反转：白地蓝花 vs 黑地赭黄留白",
+    "器型：撇口细长颈垂腹圈足 vs 短颈鼓腹双耳罐",
+    "附件：无双耳 vs 对称环形双耳",
+    "母题：缠枝花卉（藤蔓+花叶） vs 两排等距素面梭形留白叶纹",
+    "周期：非等距散点连续 vs 24 枚按 2π/24 整除排布",
+    "分层：颈部三层 + 肩 + 腹 + 近足 + 足墙，比彩陶更密"
+  ],
+  "photo_size": [
+    633,
+    1024
+  ],
+  "bbox_px": [
+    19,
+    18,
+    612,
+    1023
+  ],
+  "auto_profile_samples": 1006,
+  "texture_size": [
+    4096,
+    2048
+  ],
+  "blue_pixel_ratio": 0.1952,
+  "vector_paths": 1386,
+  "seam_mean_abs_diff": 0.0,
+  "normal_adjacent_col_mean_abs_diff": 2.244,
+  "normal_adjacent_col_p99": 5.995,
+  "seam_looks_like_normal_column": true,
+  "no_mirror_axis": true,
+  "note": "u=0/u=1 与半周交界均为同一相位；游目式二方连续，转一圈找不到起笔处。"
+}

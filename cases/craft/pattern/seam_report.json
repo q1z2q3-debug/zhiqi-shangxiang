@@ -1,0 +1,15 @@
+{
+  "method": "[A | mirror(A)] 镜像周期块；矢量线稿用 <use> + scale(-1,1) 同步镜像",
+  "ai_natural_units": 20,
+  "unit_shift_error": 27.566,
+  "vector_paths": 7267,
+  "texture_size": [
+    4096,
+    2048
+  ],
+  "seam_mean_abs_diff": 0.0,
+  "normal_adjacent_col_mean_abs_diff": 11.722,
+  "normal_adjacent_col_p99": 17.71,
+  "seam_looks_like_normal_column": true,
+  "note": "周期块内 A 末列==镜像首列，镜像末列==A 首列，块内与块间均无断层；首尾列显式锁定同一像素，u=0/u=1 完全同相，360° 找不到起笔处。"
+}

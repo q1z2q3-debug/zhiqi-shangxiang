@@ -1,0 +1,23 @@
+# 中文文件名按 UTF-8 处理，避免 git 显示为八进制转义
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.svg text eol=lf
+*.csv text eol=lf
+
+# 二进制资源，禁止 diff / 禁止换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.ttc binary
+*.woff binary
+*.woff2 binary
+
+# 体量较大的内联数据源不参与 diff，避免 PR 页面卡死
+assets/_inline.js -diff
+vendor/three.min.js -diff

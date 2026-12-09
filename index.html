@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>制器尚象 · 三渲二青花器形适配器</title>
-<meta name="description" content="任意一张瓷器正面照 → 实测轮廓 → 展开长卷 → 弧长 UV 网格 → 单文件 toon 3D 页。V13 支持正 n 棱与复杂曲线。">
+<title>制器尚象 · 青花器形三渲二复原（形 · 象 · 工）</title>
+<meta name="description" content="制器尚象：引擎轨（任意瓷照 → 多棱角器形 3D）与案例轨（青花缠枝菊纹玉壶春瓶四阶段复原）。纯器无字、零外链、单文件离线。">
 <style>
   :root{
-    --ink:#12171c; --ink2:#1b2229; --paper:#f3f0e8; --paper2:#e8e2d5;
-    --qing:#2c4a6e; --qing-lt:#4d7ea8; --line:rgba(243,240,232,.14);
+    --ink:#12171c; --paper:#f3f0e8; --qing:#2c4a6e; --qing-lt:#4d7ea8; --line:rgba(243,240,232,.14);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -19,39 +18,49 @@
   }
   a{color:var(--qing-lt);text-decoration:none}
   a:hover{color:#8fb6d6}
-  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
 
-  header{padding:84px 0 54px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  header{padding:80px 0 50px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
   header::after{
-    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+    content:"";position:absolute;right:-140px;top:-140px;width:440px;height:440px;border-radius:50%;
     background:radial-gradient(circle,rgba(77,126,168,.28),transparent 68%);pointer-events:none
   }
-  h1{font-size:clamp(38px,7vw,62px);letter-spacing:.14em;margin:0 0 14px;font-weight:500}
+  h1{font-size:clamp(38px,7vw,60px);letter-spacing:.14em;margin:0 0 14px;font-weight:500}
   .epi{color:#9aa6b2;font-size:15px;letter-spacing:.06em;margin:0 0 6px}
-  .lead{font-size:17px;color:#cfd6dd;max-width:640px;margin:22px 0 0}
+  .lead{font-size:17px;color:#cfd6dd;max-width:660px;margin:22px 0 0}
   .lead b{color:#fff;font-weight:500}
 
-  section{padding:56px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:15px;letter-spacing:.32em;color:#8b98a5;font-weight:500;margin:0 0 26px;text-transform:uppercase}
+  section{padding:54px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:14px;letter-spacing:.3em;color:#8b98a5;font-weight:500;margin:0 0 22px}
+  .track{font-size:13px;letter-spacing:.08em;color:#7f8d9b;margin:0 0 12px}
 
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:680px){.cards{grid-template-columns:1fr}}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
   .card{
-    display:block;padding:26px 24px;border:1px solid var(--line);border-radius:3px;
+    display:block;padding:24px 22px;border:1px solid var(--line);border-radius:3px;
     background:linear-gradient(160deg,rgba(77,126,168,.10),rgba(255,255,255,.015));
     transition:border-color .2s,transform .2s,background .2s
   }
   .card:hover{border-color:rgba(77,126,168,.55);transform:translateY(-2px);background:linear-gradient(160deg,rgba(77,126,168,.18),rgba(255,255,255,.03))}
-  .card .k{font-size:22px;letter-spacing:.06em;color:#fff;display:block;margin-bottom:6px}
+  .card .k{font-size:21px;letter-spacing:.05em;color:#fff;display:block;margin-bottom:6px}
   .card .m{font-size:13px;color:#9aa6b2;letter-spacing:.04em}
   .keys{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#7f8d9b}
+  .card.hl{border-color:rgba(77,126,168,.42)}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  @media(max-width:720px){.two{grid-template-columns:1fr}}
+  .two p{margin:0 0 12px;font-size:15px;color:#cfd6dd}
+  .two strong{color:#fff;font-weight:500}
+
+  ol.rules{margin:0;padding-left:22px;color:#cfd6dd;font-size:15px}
+  ol.rules li{margin:6px 0}
 
   figure{margin:0}
   figure img{width:100%;display:block;border:1px solid var(--line);border-radius:3px;background:#0c1014}
   figcaption{font-size:13px;color:#8b98a5;margin-top:10px;letter-spacing:.03em}
 
   ul.links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
-  @media(max-width:680px){ul.links{grid-template-columns:1fr}}
+  @media(max-width:720px){ul.links{grid-template-columns:1fr}}
   ul.links li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
   ul.links span{color:#7f8d9b;font-size:13px;margin-left:8px}
 
@@ -66,13 +75,14 @@
   <div class="wrap">
     <p class="epi">《周易·系辞上》：以制器者尚其象</p>
     <h1>制器尚象</h1>
-    <p class="lead">三渲二青花器形适配器：一张瓷器正面照 → <b>实测轮廓</b> → <b>展开长卷</b> → <b>弧长 UV 网格</b> → <b>手写 toon shader 单文件 3D 页</b>。纯器无字、零外链、无后处理。V13 起支持正 n 棱与双鼓／收腰。</p>
+    <p class="lead">青花器形的三渲二复原：一张瓷器正面照 → <b>实测轮廓</b> → <b>展开长卷</b> → <b>弧长 UV 网格</b> → <b>手写 toon shader 单文件 3D 页</b>。一条引擎轨管任意器形，一条案例轨把一件瓶做到底，一条工序轨按真实制瓷顺序把颜色与接缝说清楚。</p>
   </div>
 </header>
 
 <section>
   <div class="wrap">
     <h2>成品 · 点开即转</h2>
+    <p class="track">引擎轨 · 器形适配器 V13</p>
     <div class="cards">
       <a class="card" href="examples/八方梅瓶_突破版3D.html">
         <span class="k">八方梅瓶</span>
@@ -85,7 +95,83 @@
         <span class="keys">X 四档 · N 圆棱对照 · V 五态 · A 自检</span>
       </a>
     </div>
-    <p class="keys" style="margin-top:16px">拖拽旋转 / 滚轮缩放 · X 切四档（①观感·圆 ②准形·圆 ③折中·圆 ④棱角）· N 在第四档切圆棱 · 空格暂停自转</p>
+
+    <p class="track" style="margin-top:26px">案例轨 · 玉壶春瓶 v4.1</p>
+    <div class="cards">
+      <a class="card hl" href="cases/yuhuchun/青花瓷瓶3D复原.html">
+        <span class="k">青花缠枝菊纹玉壶春瓶</span>
+        <span class="m">四阶段复原 · 2.78 MB · 单文件离线</span><br>
+        <span class="keys">1–7 七视角 · T 四格三视 · ①–④ 四阶段 · B 推测区</span>
+      </a>
+      <a class="card hl" href="cases/yuhuchun/">
+        <span class="k">案例目录版</span>
+        <span class="m">同一件的工程版，可改 shader 与贴图</span><br>
+        <span class="keys">vendor/ three.js r128 · assets/ 四阶段贴图</span>
+      </a>
+    </div>
+
+    <p class="track" style="margin-top:26px">工序轨 · 彩陶与色系 v3</p>
+    <div class="cards">
+      <a class="card" href="cases/craft/ceramic-3d-statue.html">
+        <span class="k">马家窑彩陶罐</span>
+        <span class="m">黑彩为地 · 赭黄留白 · 3.04 MB</span><br>
+        <span class="keys">18 枚叶纹实测 · 24 枚平移排布 · 接缝 0.0</span>
+      </a>
+      <a class="card" href="cases/craft/blue-and-white-3d.html">
+        <span class="k">青花玉壶春瓶</span>
+        <span class="m">釉下青花 · 4.07 MB · 单文件</span><br>
+        <span class="keys">釉下青花 / 白釉素坯 / 结构线框</span>
+      </a>
+      <a class="card" href="cases/craft/underglaze-red-3d.html">
+        <span class="k">釉里红 / 龙泉青釉</span>
+        <span class="m">同器换色系 · 3.61 / 2.37 MB</span><br>
+        <span class="keys">铜红约 1350℃ · 龙泉厚釉三至四施</span>
+      </a>
+      <a class="card" href="cases/craft/octagonal-3d.html">
+        <span class="k">青花八棱瓶 · 未烧与出窑</span>
+        <span class="m">4.16 MB · 对照 1.64 / 2.01 MB</span><br>
+        <span class="keys">分段轮廓近似棱线 · 坯／成品对照</span>
+      </a>
+    </div>
+    <p class="keys" style="margin-top:16px">引擎轨：拖拽旋转 / 滚轮缩放 · X 切四档（①观感·圆 ②准形·圆 ③折中·圆 ④棱角）· N 在第四档切圆棱 · 空格暂停自转</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>三轨怎么分工</h2>
+    <div class="two">
+      <div>
+        <p><strong>引擎轨给「形」。</strong>任意一张瓷照进来，GrabCut 选轮廓、48 点 r(f)、多峰判型，再按「正 n 棱横截面 + 面恒定法线 + 按面平面展开」起网格。强项是多棱角与双鼓／收腰，弱项是自动判棱——八方会测成 6、六方会测成 8，只能给候选，n 由人定。</p>
+        <p>误差是几何的：外接圆相对真正 n 边形，正八棱 <b>7.61%</b>、正六棱 <b>13.40%</b>，换采样率消不掉，只能换截面假设。</p>
+      </div>
+      <div>
+        <p><strong>案例轨给「象」。</strong>一件玉壶春瓶从照到器走到底：四阶段表达并联切换、七视角实拍、18 次运行的参数与指标归档、逐项外部复核。强项是证据链，弱项是它只对这一件负责。</p>
+        <p>误差是表达的：颜色未标定、相机内参未知、背面半周为推断。<b>不做的是</b>把四项复核分（0.1827 / 0.2237 / 0.3861 / 0.3420）说成复原精度。</p>
+      </div>
+    </div>
+    <div class="two" style="margin-top:20px">
+      <div>
+        <p><strong>工序轨给「工」。</strong>不把成品照片当贴图，而拆成胎／彩／釉三层材质栈，再由一道「烧成」显色变换合成；绘彩、施釉、烧成的依赖不可交换。接缝改用平移二方连续：24 枚叶纹、96 周期锯齿、20 周期垂弧，整除整幅宽度，转一圈找不到起笔处。</p>
+        <p>实测接缝平均差 <b>0.0</b>（内存），普通相邻列 4.72（P99 7.48），接缝比纹样自身过渡还平滑。误差是工艺的：窑温与气氛只取考据区间内的一个显色解，不是某窑某次的实际烧成记录。</p>
+      </div>
+      <div>
+        <p><strong>三条轨一起看才成立。</strong>引擎轨解棱面的压缩，工序轨解圆周的断裂，案例轨解证据与裁决。三者的「不许吹」互为参照，任何一边夸大，另两边都显得突兀。</p>
+      </div>
+    </div>
+    <p style="font-size:15px;color:#cfd6dd;margin-top:8px">合一说明与各自的「不许吹」清单：<a href="docs/05-三轨合一.md">docs/05-三轨合一.md</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>共同底线</h2>
+    <ol class="rules">
+      <li>纯器无字：任一档、任一阶段，字层非透明像素为零。</li>
+      <li>零外链：单文件内 <span class="keys">http</span> 字面为零，贴图与 three.js 全部内嵌，断网可开。</li>
+      <li>数字可复算：页面上的指标必须能从 <span class="keys">runs/</span> 或实测 JSON 反算，不许手写。</li>
+      <li>边界写在明面上：不可靠处标注，不藏、不补成好看的样子。</li>
+    </ol>
   </div>
 </section>
 
@@ -94,7 +180,7 @@
     <h2>突破前后 · 对照</h2>
     <figure>
       <img src="figures/V13_突破升级_对照板.png" alt="V13 突破升级对照板：圆截面基线 vs 正 n 棱">
-      <figcaption>外接圆相对真正 n 边形的棱面中心误差：正八棱 7.61%、正六棱 13.40%。V13 以「正 n 棱横截面 + 面恒定法线 + 按面平面展开」补齐。</figcaption>
+      <figcaption>引擎轨：外接圆相对真正 n 边形的棱面中心误差，正八棱 7.61%、正六棱 13.40%。V13 以「正 n 棱横截面 + 面恒定法线 + 按面平面展开」补齐。案例轨的实拍证据见 <a href="cases/yuhuchun/shots/06_三视图.png">shots/06_三视图</a> 与 <a href="cases/yuhuchun/docs/侧视穿帮修复对照.png">侧视穿帮修复对照</a>。</figcaption>
     </figure>
   </div>
 </section>
@@ -103,11 +189,17 @@
   <div class="wrap">
     <h2>仓库</h2>
     <ul class="links">
-      <li><a href="README.md">README</a><span>用法与结构</span></li>
+      <li><a href="README.md">README</a><span>三轨总述与用法</span></li>
+      <li><a href="docs/05-三轨合一.md">05 三轨合一</a><span>形·象·工的分工与不许吹</span></li>
       <li><a href="DISCUSSION.md">DISCUSSION</a><span>两轮讨论与结论矩阵</span></li>
       <li><a href="docs/02-V13突破升级报告.md">V13 突破报告</a><span>七项改动</span></li>
       <li><a href="docs/03-验收记录.md">验收记录</a><span>10/10 × 四档</span></li>
       <li><a href="docs/04-边界与后续路线.md">边界与路线</a><span>判棱不可靠等</span></li>
+      <li><a href="cases/yuhuchun/README.md">案例轨 README</a><span>玉壶春瓶 v4.1</span></li>
+      <li><a href="cases/yuhuchun/docs/修订与再评估.md">修订与再评估</a><span>裁决与遗留清单</span></li>
+      <li><a href="cases/yuhuchun/docs/项目技术说明.md">项目技术说明</a><span>复跑步骤与依赖</span></li>
+      <li><a href="cases/craft/README.md">工序轨 README</a><span>彩陶与色系 v3</span></li>
+      <li><a href="cases/craft/CRAFT.md">CRAFT 工序考据</a><span>九阶段数字工序</span></li>
       <li><a href="https://github.com/q1z2q3-debug/zhiqi-shangxiang">GitHub 源</a><span>MIT</span></li>
     </ul>
   </div>
@@ -115,8 +207,8 @@
 
 <footer>
   <div class="wrap">
-    <p>制器尚象 <span class="dot">·</span> zhiqi-shangxiang <span class="dot">·</span> v13.0 <span class="dot">·</span> MIT</p>
-    <p>全部为当代数字转译，非馆藏复原、非机构参与、不作断代依据。单张正面照仅含可见半圈，另半圈为镜像补全。</p>
+    <p>制器尚象 <span class="dot">·</span> zhiqi-shangxiang <span class="dot">·</span> 引擎轨 v13.0 · 案例轨 v4.1 · 工序轨 v3 <span class="dot">·</span> MIT</p>
+    <p>全部为当代数字转译，非馆藏复原、非机构参与、不作断代依据。单张正面照仅含可见半圈，另半圈为镜像或平铺推断。</p>
   </div>
 </footer>
 

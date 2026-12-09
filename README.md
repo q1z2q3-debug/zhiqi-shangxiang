@@ -1,8 +1,16 @@
-# 制器尚象 · 三渲二青花器形适配器
+# 制器尚象 · 青花器形三渲二复原
 
 > 「《易》有圣人之道四焉……以制器者尚其象。」——《周易·系辞上》
 >
 > 名取「制器尚象」：造器者先取其象。这里取的是瓷器正面照上的那道轮廓——实测、展开、骨法、上色、上器，一路走回三维。
+
+本仓三条轨，一套方法论：**形 · 象 · 工**。
+
+- **引擎轨 · 器形适配器（V13）** — 面向任意一张瓷器正面照的流水线，专治多棱角（正 n 棱）与复杂曲线（双鼓／收腰）。成品：八方梅瓶、六方瓶。
+- **案例轨 · 玉壶春瓶复原（v4.1）** — 一件青花缠枝菊纹玉壶春瓶做到底：四阶段表达、外部复核、runs／shots 证据链、诚实性分级披露。在 `cases/yuhuchun/`。
+- **工序轨 · 彩陶与色系（v3）** — 按真实制瓷工序重排管线：胎／彩／釉三层材质栈＋一道烧成显色，平移二方连续做通体无缝，泛化出青花、釉里红、龙泉青釉、八棱与"未烧／出窑"对照。在 `cases/craft/`。
+
+三轨共同的底线：纯器无字、零外链、单文件可离线、数字可复算、边界写在明面上。合一说明见 [`docs/05-三轨合一.md`](docs/05-三轨合一.md)。
 
 任意一张瓷器正面照 → 实测轮廓 → 展开长卷 → 适量骨法／上色 → 弧长 UV 网格 → 手写 toon shader 单文件 3D 页。
 纯器无字、零外链、无后处理。V13 起支持**多棱角器形**（正 n 棱）与**复杂曲线**（双鼓／收腰）。
@@ -19,13 +27,25 @@
 
 **在线看（GitHub Pages，点开即转）**：<https://q1z2q3-debug.github.io/zhiqi-shangxiang/>
 
-- [八方梅瓶 · 突破版 3D](https://q1z2q3-debug.github.io/zhiqi-shangxiang/examples/八方梅瓶_突破版3D.html) — 正八棱
-- [六方瓶 · 突破版 3D](https://q1z2q3-debug.github.io/zhiqi-shangxiang/examples/六方瓶_突破版3D.html) — 正六棱
+| 成品 | 轨 | 特点 | 在线 |
+|---|---|---|---|
+| 八方梅瓶 突破版 | 引擎 | 正八棱，19.39 MB | [打开](https://q1z2q3-debug.github.io/zhiqi-shangxiang/examples/八方梅瓶_突破版3D.html) |
+| 六方瓶 突破版 | 引擎 | 正六棱，21.73 MB | [打开](https://q1z2q3-debug.github.io/zhiqi-shangxiang/examples/六方瓶_突破版3D.html) |
+| 青花缠枝菊纹玉壶春瓶 | 案例 | 四阶段复原，2.78 MB | [打开](https://q1z2q3-debug.github.io/zhiqi-shangxiang/cases/yuhuchun/青花瓷瓶3D复原.html) |
+| 马家窑彩陶罐 | 工序 | 黑彩为地·赭黄留白，3.04 MB | [打开](https://q1z2q3-debug.github.io/zhiqi-shangxiang/cases/craft/ceramic-3d-statue.html) |
+| 青花玉壶春瓶 | 工序 | 釉下青花，4.07 MB | [打开](https://q1z2q3-debug.github.io/zhiqi-shangxiang/cases/craft/blue-and-white-3d.html) |
+| 釉里红／龙泉青釉 | 工序 | 同器换色系，3.61 / 2.37 MB | [釉里红](https://q1z2q3-debug.github.io/zhiqi-shangxiang/cases/craft/underglaze-red-3d.html) · [青釉](https://q1z2q3-debug.github.io/zhiqi-shangxiang/cases/craft/celadon-3d.html) |
+| 青花八棱瓶 | 工序 | 分段轮廓近似棱线，4.16 MB | [打开](https://q1z2q3-debug.github.io/zhiqi-shangxiang/cases/craft/octagonal-3d.html) |
+| 未烧坯／出窑成品 | 工序 | 同一器型对照烧成前后 | [坯](https://q1z2q3-debug.github.io/zhiqi-shangxiang/cases/craft/craft-blue-unfired-3d.html) · [成品](https://q1z2q3-debug.github.io/zhiqi-shangxiang/cases/craft/craft-blue-fired-3d.html) |
 
 也可下载后本地打开（无需服务器、无需联网）：
 
 - [`examples/八方梅瓶_突破版3D.html`](examples/八方梅瓶_突破版3D.html) — 19.39 MB，正八棱
 - [`examples/六方瓶_突破版3D.html`](examples/六方瓶_突破版3D.html) — 21.73 MB，正六棱
+- [`cases/yuhuchun/青花瓷瓶3D复原.html`](cases/yuhuchun/青花瓷瓶3D复原.html) — 2.78 MB，玉壶春瓶，`1`–`7` 七视角、`T` 四格三视、`①`–`④` 四阶段、`B` 推测区
+- `cases/craft/` 下 7 个单文件 — 彩陶罐与四色系玉壶春瓶、未烧／出窑对照（交互见 [`cases/craft/README.md`](cases/craft/README.md)）
+
+以下是引擎轨的操作说明（案例轨见 [`cases/yuhuchun/README.md`](cases/yuhuchun/README.md)，工序轨见 [`cases/craft/README.md`](cases/craft/README.md) 与 [`cases/craft/CRAFT.md`](cases/craft/CRAFT.md)）：
 
 默认 ① 观感·圆；按 `X` 循环四档，**第四档按 `N` 在「正 n 棱」与「圆瓶对照」间切换**——网格、贴图、描边、toon、面板、自检基准一次全换，能直接看出突破前后差别。
 
@@ -129,7 +149,26 @@ zhiqi-shangxiang/
 │   ├── 八方梅瓶_突破版3D.html  正八棱成品（单文件）
 │   ├── 六方瓶_突破版3D.html    正六棱成品（单文件）
 │   └── workspace/            可离线复现的一整套实测资产
-├── docs/                     基线实测报告、压力测试评估、V13 报告、验收记录、边界与路线
+├── docs/                     基线实测报告、压力测试评估、V13 报告、验收记录、边界与路线、两轨合一
+├── cases/yuhuchun/           案例轨：玉壶春瓶 v4.1（自成一体，可单独复跑）
+│   ├── 青花瓷瓶3D复原.html    单文件离线成品（2.78 MB）
+│   ├── index.html            案例目录版页面
+│   ├── assets/               原图、四阶段贴图、SVG、数据源、评估记录
+│   ├── vendor/               three.js r128（本地，含许可）
+│   ├── tools/                生成 / 评估 / 截图 / 构建 / 验证 / 备份清单，脚本物理分离
+│   ├── runs/                 18 次运行的参数、指标、provenance
+│   ├── shots/                01–09 全视角实拍
+│   ├── docs/                 评审报告、修订与再评估、实验对比、技术说明
+│   └── archive/              v4.1 发布整包（离线备份）
+├── cases/craft/              工序轨：彩陶与色系 v3（九阶段工序、三层材质栈、平移二方连续）
+│   ├── ceramic-3d-statue.html 彩陶罐单文件（3.04 MB）
+│   ├── blue-and-white-3d.html 及其余 6 个单文件（色系 / 棱器 / 未烧出窑）
+│   ├── CRAFT.md              工序考据与九阶段数字工序表
+│   ├── assets/ model*/       原图、软掩膜、四阶段贴图、STL 与 profile
+│   ├── pattern/              线描比对、差距诊断、实测叶纹、矢量稿、接缝与审计 JSON
+│   ├── preview/              实拍与对照图
+│   ├── src/                  自写 WebGL1 渲染、矩阵、轨道控制
+│   └── tools/                重建、适配、打包、审计、截图脚本
 └── tests/
     ├── verify_repo.py        静态校验（语法 / JSON / HTML / 数字一致性）
     └── e2e_browser.py        Playwright 四档 × 桌面/移动端终验
@@ -186,7 +225,26 @@ zhiqi-shangxiang/
 |---|---|
 | 仓库 | <https://github.com/q1z2q3-debug/zhiqi-shangxiang> |
 | 站点 | <https://q1z2q3-debug.github.io/zhiqi-shangxiang/>（Pages：`main` / 根目录） |
-| 许可 | MIT（见 `LICENSE`） |
-| 版本 | v13.0 |
+| 许可 | MIT（见 `LICENSE`；案例轨另附 `cases/yuhuchun/LICENSE` 与 `NOTICE.md`） |
+| 版本 | 引擎轨 v13.0 · 案例轨 v4.1 · 工序轨 v3 |
 
-> 两个成品 HTML 合计约 41 MB（base64 内嵌贴图），单文件均 < GitHub 100 MB 上限，可直接随仓托管；若希望仓库轻量，可把 `examples/*.html` 加入 `.gitignore`，用 `make repro8` 本地重建。
+> 十份成品 HTML 合计约 96 MB（base64 内嵌贴图），单文件均 < GitHub 100 MB 上限，可直接随仓托管；若希望仓库轻量，可把 `examples/*.html` 加入 `.gitignore`，用 `make repro8` 本地重建。
+
+---
+
+## 三轨怎么用
+
+| 你要做的事 | 走哪条 | 入口 |
+|---|---|---|
+| 手上有张多棱／异形瓷器照，想快速出个可转的 3D 页 | 引擎轨 | `make repro8`／`python3 src/adapt_v13.py --n 8` |
+| 想看清复原每一步怎么来的、证据与裁决在哪 | 案例轨 | `cases/yuhuchun/docs/修订与再评估.md` |
+| 想做釉色／纹样变体，或解释"颜色为什么不能直接当贴图" | 工序轨 | `cases/craft/CRAFT.md`、`tools/craft_pipeline.py` |
+| 想让通体纹样转一圈找不到接缝 | 工序轨 | `tools/unified_band.py`、`tools/seam_lock.py` |
+| 想照坑位改自己的项目 | 都行 | 引擎轨看 `src/`，案例轨看 `tools/` 与 `runs/`，工序轨看 `tools/` 与 `pattern/*.json` |
+
+两条案例轨各自带静态自检：
+
+```bash
+cd cases/yuhuchun && python3 tools/ci_check.py     # 12 组
+python3 tests/verify_repo.py                       # 全仓（含三轨文件与零外链）
+```

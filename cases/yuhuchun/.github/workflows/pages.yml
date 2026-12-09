@@ -1,0 +1,63 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - '青花瓷瓶3D复原.html'
+      - '预览.png'
+      - 'assets/**'
+      - 'vendor/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/assets _site/vendor
+          cp index.html                 _site/
+          cp 青花瓷瓶3D复原.html         _site/
+          cp 预览.png                   _site/
+          cp assets/*                   _site/assets/
+          cp vendor/*                   _site/vendor/
+          # Pages 入口校验：目录版只依赖这两个本地文件，不得出现 CDN
+          grep -q 'vendor/three.min.js' _site/index.html
+          grep -q 'assets/_inline.js'   _site/index.html
+          if grep -Eq '(src|href)="https?://' _site/index.html; then
+            echo "ERROR: index.html 出现外部引用" >&2; exit 1
+          fi
+          echo "静态站点文件数: $(find _site -type f | wc -l)"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

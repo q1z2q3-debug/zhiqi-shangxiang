@@ -130,8 +130,53 @@ def main():
         chk(any(x.startswith('P%d_' % i) and x.endswith('.json') for x in pfiles),
             '压力测试 P%d 实测 JSON' % i)
 
-    # 6) MANIFEST
-    print('\n[6] MANIFEST')
+    # 6) 三轨：案例轨与工序轨
+    print('\n[6] 三轨文件与零外链')
+    track_need = [
+        'cases/yuhuchun/青花瓷瓶3D复原.html', 'cases/yuhuchun/assets/_inline.js',
+        'cases/yuhuchun/vendor/three.min.js', 'cases/yuhuchun/tools/ci_check.py',
+        'cases/yuhuchun/docs/修订与再评估.md', 'cases/yuhuchun/NOTICE.md',
+        'cases/craft/ceramic-3d-statue.html', 'cases/craft/blue-and-white-3d.html',
+        'cases/craft/underglaze-red-3d.html', 'cases/craft/celadon-3d.html',
+        'cases/craft/octagonal-3d.html', 'cases/craft/craft-blue-unfired-3d.html',
+        'cases/craft/craft-blue-fired-3d.html', 'cases/craft/CRAFT.md',
+        'cases/craft/pattern/seam_report_v3.json', 'cases/craft/pattern/craft_report.json',
+        'docs/05-三轨合一.md',
+    ]
+    missing = [f for f in track_need if not os.path.exists(rp(f))]
+    chk(not missing, '案例轨 / 工序轨关键文件 %d 项' % len(track_need),
+        '缺失: %s' % missing if missing else '齐全')
+
+    # 单文件页面：外链属性必须为零（base64 / data: 不算外链）
+    pages = [f for f in track_need if f.endswith('.html')]
+    pages += ['examples/八方梅瓶_突破版3D.html', 'examples/六方瓶_突破版3D.html']
+    bad = {}
+    for f in pages:
+        s = rd(f)
+        ext = re.findall(r'(?:src|href)="(?!data:|#)([^"]+)"', s)
+        ext = [u for u in ext if u.startswith(('http://', 'https://', '//'))]
+        if ext: bad[f] = ext[:3]
+    chk(not bad, '单文件零外链（%d 页）' % len(pages), bad if bad else '全部零外链')
+
+    # 工序轨：实测叶纹与接缝，接缝差须低于普通相邻列
+    seam = json.loads(rd('cases/craft/pattern/seam_report_v3.json'))
+    m = seam['measured']
+    chk(m['detected'] == 18 and abs(m['aspect'] - 3.09) < 0.01,
+        '工序轨叶纹实测 18 枚 / 长宽比 3.09', (m['detected'], m['aspect']))
+    chk(abs(m['upper_median_angle'] + 39.0) < 0.1, '工序轨上排倾角 −39°', m['upper_median_angle'])
+    chk(seam['leaves_per_360'] == 24, '工序轨 24 枚平移二方连续', seam['leaves_per_360'])
+    sm, adj = seam['seam_mean_abs_diff'], seam['normal_adjacent_col_mean_abs_diff']
+    chk(sm < adj, '工序轨接缝差低于普通相邻列', '%s < %s' % (sm, adj))
+
+    # 案例轨：四项外部复核与文档数字一致
+    ext4 = json.loads(rd('cases/yuhuchun/assets/外部复核.json'))
+    want4 = [('正面纹理SSIM', 0.1827), ('结构SSIM', 0.2237),
+             ('边界IoU', 0.3861), ('青花覆盖率偏差', 0.342)]
+    chk(all(abs(float(ext4[k]) - v) < 5e-4 for k, v in want4),
+        '案例轨外部复核四项一致', [ext4[k] for k, _ in want4])
+
+    # 7) MANIFEST
+    print('\n[7] MANIFEST')
     man = json.loads(rd('MANIFEST.json'))
     actual = []
     for dp, dns, fns in os.walk(REPO):

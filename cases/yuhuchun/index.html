@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AETHER VASE · 青花缠枝菊纹玉壶春瓶 · 三渲二复原</title>
+<meta name="description" content="A cel-shaded (三渲二) blue-and-white vase study rendered with hand-written Three.js toon shaders, no post-processing." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1730'/%3E%3Cpath d='M12 5h8l-1 5h-6z' fill='%239ae08a'/%3E%3Cpath d='M10 10h12l-2 4c3 4 3 9-1 12h-6c-4-3-4-8-1-12z' fill='%23eaf3ff'/%3E%3C/svg%3E" />
+<style>
+/* HUD chrome 严格对照 AETHER ISLE / styles.css 的排版 token */
+:root{
+  --ink:#1b1730; --ink-soft:rgba(27,23,48,.62); --paper:#fff6e8;
+  --accent:#ffca7a; --accent-2:#9ae08a; --accent-3:#8fd0ff;
+  --panel:rgba(16,13,30,.52); --panel-border:rgba(255,245,230,.22);
+  --sans:"Inter","Helvetica Neue","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --display:"Iowan Old Style","Palatino Linotype","Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#9ed4f2;font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;color:var(--paper)}
+#app{position:fixed;inset:0}
+#app canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#app canvas.grabbing{cursor:grabbing}
+.grade{position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(120% 90% at 20% 8%,rgba(255,214,160,.35),transparent 60%),
+             radial-gradient(100% 80% at 90% 90%,rgba(78,60,130,.4),transparent 62%);opacity:.26}
+.vignette{position:fixed;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(22,18,42,.42) 0%,rgba(22,18,42,.12) 18%,transparent 34%),
+             radial-gradient(115% 95% at 50% 46%,transparent 42%,rgba(24,18,44,.42) 100%)}
+.hud{position:fixed;z-index:5}
+.hud-top{top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;
+  gap:16px;padding:clamp(18px,3.2vw,40px) clamp(18px,3.4vw,48px);pointer-events:none}
+.brand .kicker{display:inline-block;font-size:10px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--accent);opacity:.9}
+.brand h1{margin:6px 0 4px;font-family:var(--display);font-weight:500;
+  font-size:clamp(26px,4.4vw,46px);letter-spacing:.14em;line-height:1;color:#fffaf1;
+  text-shadow:0 2px 22px rgba(20,14,40,.6),0 1px 3px rgba(20,14,40,.4)}
+.brand .sub{margin:0;max-width:38ch;font-size:clamp(10px,1.05vw,12.5px);line-height:1.7;
+  letter-spacing:.05em;color:rgba(255,248,236,.86);text-shadow:0 1px 10px rgba(20,14,40,.65)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--panel-border);
+  border-radius:999px;background:var(--panel);backdrop-filter:blur(10px);font-size:10px;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(255,246,232,.9);white-space:nowrap}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2)}
+.badge.dusk .dot{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.panel{right:clamp(18px,3.4vw,48px);bottom:clamp(52px,7vw,84px);display:flex;flex-direction:column;
+  gap:6px;padding:8px;border:1px solid var(--panel-border);border-radius:14px;background:var(--panel);
+  backdrop-filter:blur(12px) saturate(120%);box-shadow:0 10px 34px rgba(20,14,40,.24)}
+.panel button{appearance:none;border:0;border-radius:9px;padding:9px 14px;min-width:132px;text-align:left;
+  font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:rgba(255,246,232,.88);
+  background:transparent;cursor:pointer;transition:background 140ms ease,color 140ms ease,transform 140ms ease}
+.panel button:hover{background:rgba(255,246,232,.14);color:#fffaf1}
+.panel button:active{transform:translateY(1px)}
+.panel button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.hud-bottom{left:0;right:0;bottom:0;padding:0 clamp(18px,3.4vw,48px) clamp(16px,2.4vw,26px);
+  display:flex;flex-wrap:wrap;gap:8px;font-size:10.5px;letter-spacing:.1em;
+  color:rgba(255,248,236,.7);text-shadow:0 1px 8px rgba(20,14,40,.6);pointer-events:none}
+.hud-bottom .sep{opacity:.4}
+#fallback{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;
+  background:#1b1730;z-index:20}
+#fallback.show{display:grid}
+#fallback h2{font-family:var(--display);font-weight:500;letter-spacing:.1em}
+#fallback p{font-size:12.5px;color:rgba(255,246,232,.7)}
+
+/* 附加面板：与 .panel 同一套玻璃 / 字距，不破坏参考页构图 */
+.evidence{left:clamp(18px,3.4vw,48px);top:clamp(168px,14vw,196px);width:264px;padding:12px 14px;
+  border:1px solid var(--panel-border);border-radius:14px;background:var(--panel);
+  backdrop-filter:blur(12px) saturate(120%);box-shadow:0 10px 34px rgba(20,14,40,.2);pointer-events:none;
+  max-height:calc(100vh - 250px);overflow:hidden}
+.ev-sep{margin:10px 0 8px;border-top:1px solid rgba(255,245,230,.14)}
+.ev-title{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);opacity:.9;margin-bottom:9px}
+.ev-row{display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.06em;
+  line-height:1.9;color:rgba(255,248,236,.72)}
+.ev-row b{font-weight:500;font-size:9px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.ev-row b.ok{color:var(--accent-2)} .ev-row b.warn{color:var(--accent)}
+.ev-note{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,245,230,.14);
+  font-size:9px;letter-spacing:.08em;line-height:1.6;color:rgba(255,248,236,.5)}
+.tools{left:clamp(18px,3.4vw,48px);bottom:clamp(52px,7vw,84px);width:238px;padding:12px 14px;
+  border:1px solid var(--panel-border);border-radius:14px;background:var(--panel);
+  backdrop-filter:blur(12px) saturate(120%);box-shadow:0 10px 34px rgba(20,14,40,.2)}
+.tools-label{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-3);opacity:.85;margin:2px 0 7px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}
+.chips:last-child{margin-bottom:0}
+.chip{appearance:none;border:1px solid rgba(255,245,230,.2);border-radius:999px;padding:4px 9px;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.08em;color:rgba(255,246,232,.78);
+  background:transparent;cursor:pointer;transition:background 140ms,color 140ms,border 140ms}
+.chip:hover{background:rgba(255,246,232,.12)}
+.chip.on{background:rgba(154,224,138,.18);border-color:rgba(154,224,138,.55);color:#eaffdf}
+.help{position:fixed;inset:0;z-index:12;display:none;place-items:center;background:rgba(16,13,30,.72);
+  backdrop-filter:blur(6px);padding:24px}
+.help.show{display:grid}
+.help-card{max-width:460px;width:100%;padding:22px 24px;border:1px solid var(--panel-border);
+  border-radius:16px;background:rgba(16,13,30,.9);font-size:11px;line-height:2;letter-spacing:.06em}
+.help-card h3{margin:0 0 12px;font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:19px}
+.help-card .k{display:inline-block;min-width:78px;color:var(--accent);letter-spacing:.12em}
+.help-card .close{margin-top:14px;font-size:10px;opacity:.6}
+/* 三视图：四格必须完整可读。大标题/证据卡收起，控制面板半透明但保留可点，
+   悬停或聚焦时恢复——这样既不全遮挡，也不丢失视角与阶段切换能力。 */
+body.tri-mode .hud-top{display:none!important}
+body.tri-mode .evidence{display:none!important}
+body.tri-mode .panel,body.tri-mode .tools{opacity:.26!important;transition:opacity 180ms ease}
+body.tri-mode .panel:hover,body.tri-mode .tools:hover,
+body.tri-mode .panel:focus-within,body.tri-mode .tools:focus-within{opacity:1!important}
+body.tri-mode .hud-bottom{opacity:.30!important}
+#triLabels{position:fixed;inset:0;z-index:5;display:none;pointer-events:none;
+  grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+#triLabels.show{display:grid}
+#triLabels span{display:flex;align-items:flex-start;padding:14px 18px;font-size:9.5px;
+  letter-spacing:.24em;text-transform:uppercase;color:rgba(255,246,232,.82);
+  text-shadow:0 1px 8px rgba(20,14,40,.7)}
+#triLabels span:nth-child(odd){border-right:1px solid rgba(255,245,230,.18)}
+#triLabels span:nth-child(-n+2){border-bottom:1px solid rgba(255,245,230,.18)}
+#loading{position:fixed;right:clamp(18px,3.4vw,48px);top:clamp(18px,3.2vw,40px);z-index:6;
+  transform:translateY(40px);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,246,232,.75);background:var(--panel);border:1px solid var(--panel-border);
+  border-radius:999px;padding:6px 12px;backdrop-filter:blur(10px)}
+
+#app,.grade,.vignette{opacity:0;transition:opacity 700ms ease}
+body.ready #app,body.ready .grade,body.ready .vignette{opacity:1}
+body.ready .hud-top,body.ready .panel,body.ready .evidence,body.ready .tools{
+  animation:rise 700ms cubic-bezier(.22,.8,.28,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:720px){
+  .badge{display:none}
+  .panel{right:12px;bottom:58px;flex-direction:row;flex-wrap:wrap;max-width:62vw}
+  .panel button{min-width:0;padding:8px 10px;font-size:10px}
+  .evidence{display:none}
+  .tools{left:12px;bottom:118px;width:min(52vw,220px);padding:9px 10px}
+  .tools-label{margin-bottom:5px}.chips{margin-bottom:7px;gap:4px}
+  .chip{padding:3px 7px;font-size:9px}
+  .hud-bottom{font-size:9.5px;letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){
+  body.ready .hud-top,body.ready .panel,body.ready .evidence,body.ready .tools{animation:none}
+  #app,.grade,.vignette{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="app" aria-hidden="true"></div>
+<div class="grade" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="hud hud-top">
+  <div class="brand">
+    <span class="kicker">CEL-SHADED STUDY / 三渲二</span>
+    <h1>AETHER VASE</h1>
+    <p class="sub">一件悬于云海之上的青花玉壶春瓶 · hand-written toon shaders, no post-processing</p>
+  </div>
+  <div class="badge" id="badge"><span class="dot"></span><span id="state-line">DAYLIGHT</span></div>
+</header>
+
+<div id="triLabels"><span>01 / FRONT 正视</span><span>02 / SIDE 侧视</span>
+  <span>03 / TOP 俯视</span><span>04 / BOTTOM 底视</span></div>
+
+<div class="hud evidence" id="evidence">
+  <div class="ev-title">EVIDENCE / 证据分级</div>
+  <div class="ev-row"><span>实测半周 · 相机可见</span><b class="ok">Observed</b></div>
+  <div class="ev-row"><span>推测半周 · 背面</span><b class="warn">Inferred · 平移</b></div>
+  <div class="ev-row"><span>圈足 / 口沿</span><b class="warn">Low-conf / 先验</b></div>
+  <div class="ev-row"><span>色彩管理</span><b class="warn">Uncalibrated</b></div>
+  <div class="ev-row"><span>推测区可视化</span><b class="warn" id="evToggle">OFF · B</b></div>
+  <div class="ev-note">UV 口径：u=0 正对相机；实测半周 u∈[0.75,1]∪[0,0.25]，推测半周 u∈[0.25,0.75]（周期延拓，无实物依据）。|θ|&gt;0.90rad 边缘弧段为低置信，仅 B 键以淡斜纹标注、不淡化贴图（避免侧视洗白竖带）。按 B 叠加降饱和斜纹标出推测区。页面不展示同源合成分。</div>
+  <div class="ev-sep"></div>
+  <div class="ev-title">EXTERNAL CHECK / 独立外证</div>
+  <div class="ev-row"><span>正面纹理 SSIM</span><b id="exTex">—</b></div>
+  <div class="ev-row"><span>结构 SSIM</span><b id="exStruct">—</b></div>
+  <div class="ev-row"><span>边界 IoU</span><b id="exEdge">—</b></div>
+  <div class="ev-row"><span>青花覆盖率偏差</span><b id="exCov">—</b></div>
+  <div class="ev-note">参考 = 用户原图，由独立脚本复算，不引用生成侧代码。数值偏低是 toon 分阶光照与摄影原片的固有差异；与流水线内部「展开图配准后诊断分」口径不同，不可互相比较或合成。仅作同版本回归基线。</div>
+</div>
+
+<div class="hud panel" role="group" aria-label="场景控制">
+  <button type="button" data-act="mood">白昼 · DAY</button>
+  <button type="button" data-act="outline">描边 · ON</button>
+  <button type="button" data-act="auto">自转 · ON</button>
+  <button type="button" data-act="reset">重置视角</button>
+</div>
+
+<div class="hud tools" id="tools">
+  <div class="tools-label">VIEW / 视角</div>
+  <div class="chips" id="views">
+    <button class="chip on" data-v="free">自由</button><button class="chip" data-v="front">正视</button>
+    <button class="chip" data-v="back">背视</button><button class="chip" data-v="left">左视</button>
+    <button class="chip" data-v="right">右视</button><button class="chip" data-v="top">俯视</button>
+    <button class="chip" data-v="bottom">底视</button><button class="chip" data-v="tri">三视图</button>
+  </div>
+  <div class="tools-label">STEP / 复原表达</div>
+  <div class="chips" id="steps">
+    <button class="chip" data-s="复刻">① 复刻</button><button class="chip" data-s="素描">② 素描</button>
+    <button class="chip" data-s="矢量">③ 矢量</button><button class="chip on" data-s="上色">④ 上色</button>
+  </div>
+</div>
+
+<footer class="hud hud-bottom">
+  <span>拖拽旋转 · 滚轮缩放</span>
+  <span class="sep">/</span>
+  <span>按 D 切换昼夜 · O 开关描边 · 空格暂停自转 · B 证据 · ? 帮助</span>
+</footer>
+
+<div id="loading">LOADING · GEOMETRY 1/2</div>
+<div class="help" id="help"><div class="help-card">
+  <h3>操作 / CONTROLS</h3>
+  <div><span class="k">拖拽 / 单指</span>旋转（带惯性）</div>
+  <div><span class="k">滚轮 / 双指</span>缩放</div>
+  <div><span class="k">D / M</span>白昼 ↔ 黄昏</div>
+  <div><span class="k">O</span>描边开关</div>
+  <div><span class="k">空格</span>自转开关</div>
+  <div><span class="k">B</span>背面推测区可视化</div>
+  <div><span class="k">1–7</span>自由 / 正 / 背 / 左 / 右 / 俯 / 底</div>
+  <div><span class="k">T</span>三视图四联屏（各格可独立旋转缩放）</div>
+  <div><span class="k">Q / E</span>切换复原表达阶段</div>
+  <div><span class="k">R</span>重置视角</div>
+  <div><span class="k">? / H</span>本帮助</div>
+  <div class="close">再按一次 ? 或点击空白处关闭</div>
+</div></div>
+
+<div id="fallback"><div><h2>需要 WebGL</h2><p>当前浏览器未启用 WebGL，无法渲染这个 3D 场景。</p></div></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="assets/_inline.js"></script>
+<script>
+(function(){
+'use strict';
+var R = window.__RESTORATION__;
+var app = document.getElementById('app');
+var params = new URLSearchParams(location.search);
+
+/* 与参考页一致：关掉色彩管理，十六进制调色板原样上屏，保住平涂插画感 */
+if (THREE.ColorManagement) THREE.ColorManagement.enabled = false;
+var renderer;
+try { renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'}); }
+catch (err) { document.getElementById('fallback').classList.add('show'); throw err; }
+if (THREE.LinearSRGBColorSpace !== undefined) renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+else renderer.outputEncoding = THREE.LinearEncoding;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor('#9ed4f2', 1);
+app.appendChild(renderer.domElement);
+
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(34, innerWidth/innerHeight, 0.1, 900);
+var HEIGHT = 3.2, RAD = 1.0;
+
+/* ------------------------------------------------------------------ toon kit（手写，无后处理） */
+var PALETTES = {
+  day:{
+    vase:['#cfdce8','#f0f6fa','#ffffff'], cloud:['#ccdbf0','#eef5ff','#ffffff'],
+    stone:['#5a5568','#8d879b','#c6bfcd'], rock:['#544669','#7d688b','#ab9a9c'],
+    haze:['#a9c8de','#c9e0f0','#eaf5fc'], stand:['#5f6d80','#8d9fb2','#b9cbdc'],
+    foot:['#8c7a63','#c3ac8d','#e6d8bd']
+  },
+  dusk:{
+    vase:['#b9a6b4','#e8d6cd','#fff1dd'], cloud:['#b993a8','#efc7b9','#fff0dc'],
+    stone:['#463c52','#6e6172','#a2929c'], rock:['#47335a','#6d4a68','#b58080'],
+    haze:['#8f7a9b','#ac93ab','#d3bb96'], stand:['#574164','#84627e','#c09a95'],
+    foot:['#6b4f48','#a98066','#d8b391']
+  }
+};
+var MOODS = {
+  day:{ lightDir:[0.7,0.52,0.42], skyTop:'#4c92d4', skyHigh:'#6fb3e4', skyMid:'#a8d0ef',
+        skyLow:'#e6f1fb', warm:'#ffd9a0', fog:'#dbeaf6', fogNear:34, fogFar:150,
+        rim:'#e3eeff', rimStrength:.42, outline:'#241d38', sun:'#fff8e6', sunSize:900,
+        sunGlow:.55, stars:0, tint:'#ffffff' },
+  dusk:{ lightDir:[0.88,0.34,0.38], skyTop:'#26265c', skyHigh:'#5b4a86', skyMid:'#a98fb4',
+         skyLow:'#ecc4ae', warm:'#ff9e6b', fog:'#8e6d8f', fogNear:26, fogFar:130,
+         rim:'#ffb27a', rimStrength:.82, outline:'#171024', sun:'#ffd9a0', sunSize:260,
+         sunGlow:1.0, stars:1, tint:'#ffdcc0' }
+};
+var shared = {
+  uTime:{value:0}, uAspect:{value:1},
+  uLightWorld:{value:new THREE.Vector3(.7,.52,.42).normalize()},
+  uLightDir:{value:new THREE.Vector3(.7,.52,.42).normalize()},
+  uFogColor:{value:new THREE.Color('#dbeaf6')}, uFogNear:{value:34}, uFogFar:{value:150},
+  uRimColor:{value:new THREE.Color('#e3eeff')},
+  uOutlinePx:{value:1.35}
+};
+
+var VERT = [
+'varying vec3 vN; varying vec3 vV; varying float vDepth; varying vec2 vUvOut;',
+'void main(){',
+'  vec4 mv = modelViewMatrix * vec4(position,1.0);',
+'  vN = normalize(normalMatrix * normal); vV = -mv.xyz; vDepth = -mv.z; vUvOut = uv;',
+'  gl_Position = projectionMatrix * mv;',
+'}'].join('\n');
+
+var FRAG = [
+'uniform sampler2D uMap; uniform float uHasMap;',
+'uniform vec3 uShadow, uMid, uLit, uRimColor, uFogColor, uLightDir, uTint;',
+'uniform float uRimStrength, uRimPower, uSpecStrength, uSpecSharp, uFogNear, uFogFar;',
+'uniform float uSkyBounce, uShadeLow, uShadeHigh, uOpacity, uTime, uBackStart, uBackEnd, uEvidence;',
+'uniform vec2 uLowA, uLowB;',
+'varying vec3 vN; varying vec3 vV; varying float vDepth; varying vec2 vUvOut;',
+'float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }',
+'float inRange(vec2 r, float u){ return step(r.x,u)*(1.0-step(r.y,u)); }',
+'void main(){',
+'  vec3 N=normalize(vN), V=normalize(vV);',
+'  float ndl=dot(N,uLightDir);',
+'  float b1=smoothstep(uShadeLow-0.015,uShadeLow+0.015,ndl);',
+'  float b2=smoothstep(uShadeHigh-0.03,uShadeHigh+0.03,ndl);',
+'  /* 两段式 ramp 真正参与着色：三色调色板不再是「注册了却不生效」 */',
+'  vec3 ramp = mix(uShadow,uMid,b1); ramp = mix(ramp,uLit,b2);',
+'  vec3 base = uHasMap>0.5 ? texture2D(uMap,vUvOut).rgb : uMid;',
+'  /* 推测区区间与生成侧 UV 口径一致：u∈[uBackStart,uBackEnd] 为背面半周 */',
+'  float back = step(uBackStart,vUvOut.x)*(1.0-step(uBackEnd,vUvOut.x))*uEvidence;',
+'  float lum = dot(base,vec3(0.299,0.587,0.114));',
+'  base = mix(base, mix(vec3(lum),base,0.34), back*0.85);',
+'  float hatch = step(0.5,fract((vUvOut.x+vUvOut.y)*90.0));',
+'  base = mix(base, base*0.86, back*hatch*0.28);',
+'  /* 低置信弧段：与「推测区」分开表达——只叠淡斜纹、不降饱和，默认完全不可见。',
+'     区间由 assets/_inline.js 的 uv.lowConf 下发，避免把渐隐写进贴图造成侧视洗白竖带。 */',
+'  float low = clamp(inRange(uLowA,vUvOut.x)+inRange(uLowB,vUvOut.x),0.0,1.0)*uEvidence;',
+'  float hatch2 = step(0.5,fract((vUvOut.x*1.3+vUvOut.y)*70.0));',
+'  base = mix(base, base*0.90, low*hatch2*0.34);',
+'  /* 有贴图：ramp 作相对增益，保住纹饰细节；无贴图：直接取 ramp 平涂色块 */',
+'  vec3 gain = clamp(ramp/max(uMid,vec3(0.05)), vec3(0.55), vec3(1.45));',
+'  vec3 col = uHasMap>0.5 ? base*gain : ramp;',
+'  col += uSkyBounce*pow(clamp(N.y*0.5+0.5,0.0,1.0),3.0)*vec3(0.16,0.20,0.26);',
+'  float fres=pow(1.0-clamp(dot(N,V),0.0,1.0),uRimPower);',
+'  col=mix(col,uRimColor,clamp(fres*uRimStrength,0.0,1.0));',
+'  vec3 H=normalize(uLightDir+V); float sp=pow(max(dot(N,H),0.0),uSpecSharp);',
+'  col += smoothstep(0.72,0.78,sp)*uSpecStrength;',
+'  col *= uTint;',
+'  float grain=hash(vUvOut*vec2(1024.0,1536.0)+fract(uTime)*vec2(13.0,7.0));',
+'  col += (grain-0.5)*0.016;',
+'  float fog=smoothstep(uFogNear,uFogFar,vDepth);',
+'  col=mix(col,uFogColor,fog);',
+'  gl_FragColor=vec4(col,uOpacity);',
+'}'].join('\n');
+
+var OUTLINE_VERT = [
+'uniform float uThickness; uniform float uAspect; varying float vDepth;',
+'void main(){',
+'  vec3 n=normalize(normalMatrix*normal);',
+'  vec4 mv=modelViewMatrix*vec4(position,1.0); vec4 clip=projectionMatrix*mv;',
+'  clip.xy += vec2(n.x/uAspect,n.y)*uThickness*clip.w;  /* 恒定像素宽度 */',
+'  vDepth=-mv.z; gl_Position=clip;',
+'}'].join('\n');
+var OUTLINE_FRAG = [
+'uniform vec3 uColor,uFogColor; uniform float uFogNear,uFogFar; varying float vDepth;',
+'void main(){ float f=smoothstep(uFogNear,uFogFar,vDepth);',
+'  gl_FragColor=vec4(mix(uColor,uFogColor,f*0.85),1.0); }'].join('\n');
+
+var toonMats=[], outlineMats=[], moodListeners=[], currentMood='day';
+/* 低置信弧段（照片侧面 foreshorten 区）：唯一来源是 assets/_inline.js 的 uv.lowConf，
+   与生成侧 merge_uv_ranges() 同源；这里只给证据层用，绝不参与贴图生成。 */
+var LOWCONF=(R.uv&&R.uv.lowConf&&R.uv.lowConf.length>=2)?R.uv.lowConf:[[0.20,0.30],[0.70,0.80]];
+function C(h){ return new THREE.Color(h); }
+var blankTex=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+blankTex.needsUpdate=true;
+function toon(role, opts){
+  opts=opts||{};
+  var p=PALETTES[currentMood][role]||PALETTES[currentMood].stone;
+  var m=new THREE.ShaderMaterial({
+    vertexShader:VERT, fragmentShader:FRAG,
+    side:opts.side||THREE.FrontSide, transparent:!!opts.transparent,
+    depthWrite:opts.depthWrite!==false,
+    uniforms:{
+      uMap:{value:opts.map||blankTex}, uHasMap:{value:opts.map?1:0},
+      uShadow:{value:C(p[0])}, uMid:{value:C(p[1])}, uLit:{value:C(p[2])},
+      uRimColor:shared.uRimColor, uFogColor:shared.uFogColor, uLightDir:shared.uLightDir,
+      uTint:{value:C(MOODS[currentMood].tint)},
+      uRimPower:{value:opts.rimPower||3.2},
+      uRimStrength:{value:opts.rimStrength!==undefined?opts.rimStrength:.45},
+      uSpecStrength:{value:opts.specStrength||0}, uSpecSharp:{value:opts.specSharp||120},
+      uFogNear:shared.uFogNear, uFogFar:shared.uFogFar,
+      uSkyBounce:{value:opts.skyBounce||.35}, uShadeLow:{value:opts.shadeLow||.08},
+      uShadeHigh:{value:opts.shadeHigh||.58}, uOpacity:{value:opts.opacity||1},
+      uTime:shared.uTime,
+      uBackStart:{value:(R.uv&&typeof R.uv.backStart==='number')?R.uv.backStart:.25},
+      uBackEnd:{value:(R.uv&&typeof R.uv.backEnd==='number')?R.uv.backEnd:.75},
+      uLowA:{value:new THREE.Vector2(LOWCONF[0][0],LOWCONF[0][1])},
+      uLowB:{value:new THREE.Vector2(LOWCONF[1][0],LOWCONF[1][1])},
+      uEvidence:{value:0}
+    }
+  });
+  m.userData.role=role; m.userData.evidence=!!opts.evidence;
+  m.userData.rimBase=opts.rimStrength!==undefined?opts.rimStrength:.45;
+  toonMats.push(m); return m;
+}
+function smoothNormalGeometry(geo,tol){
+  tol=tol||0.0015;
+  var g=geo.index?geo.toNonIndexed():geo.clone();
+  var pos=g.attributes.position, acc=new Map();
+  function key(i){return Math.round(pos.getX(i)/tol)+'|'+Math.round(pos.getY(i)/tol)+'|'+Math.round(pos.getZ(i)/tol);}
+  var a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),fn=new THREE.Vector3();
+  for(var i=0;i<pos.count;i+=3){
+    a.fromBufferAttribute(pos,i); b.fromBufferAttribute(pos,i+1); c.fromBufferAttribute(pos,i+2);
+    fn.copy(b).sub(a).cross(c.clone().sub(a)).normalize();
+    for(var j=0;j<3;j++){var k=key(i+j),v=acc.get(k); if(v)v.add(fn); else acc.set(k,fn.clone());}
+  }
+  var n=new Float32Array(pos.count*3);
+  for(var q=0;q<pos.count;q++){var nn=acc.get(key(q)); if(nn){nn.normalize();n[q*3]=nn.x;n[q*3+1]=nn.y;n[q*3+2]=nn.z;}}
+  g.setAttribute('normal',new THREE.BufferAttribute(n,3)); return g;
+}
+var outlineMeshes=[];
+function addOutline(mesh,width,simpleGeo){
+  var m=new THREE.ShaderMaterial({
+    vertexShader:OUTLINE_VERT, fragmentShader:OUTLINE_FRAG, side:THREE.BackSide,
+    uniforms:{uThickness:{value:.0022*(width||1)}, uAspect:shared.uAspect,
+      uColor:{value:C(MOODS[currentMood].outline)}, uFogColor:shared.uFogColor,
+      uFogNear:shared.uFogNear, uFogFar:shared.uFogFar}
+  });
+  m.userData.width=width||1; outlineMats.push(m);
+  var o=new THREE.Mesh(smoothNormalGeometry(simpleGeo||mesh.geometry),m);
+  o.name='outline'; o.matrixAutoUpdate=false; mesh.add(o); outlineMeshes.push(o); return o;
+}
+function setOutlinePixelWidth(px,h){
+  shared.uOutlinePx.value=(px*2)/h;
+  for(var i=0;i<outlineMats.length;i++)
+    outlineMats[i].uniforms.uThickness.value=shared.uOutlinePx.value*outlineMats[i].userData.width;
+}
+function setOutlineVisible(v){ for(var i=0;i<outlineMats.length;i++) outlineMats[i].visible=v; }
+
+/* mood lerp：所有注册材质 + 天空 + 雾 + 光方向 + 描边色同步过渡 */
+var moodT=1,moodFrom='day',moodTo='day',moodStart=0;
+function setMood(name,instant){
+  if(name===moodTo&&!instant)return;
+  moodFrom=currentMood; moodTo=name; currentMood=name; moodT=instant?1:0;
+  moodStart=performance.now();
+  if(instant)applyMood(1);
+}
+function applyMood(k){
+  var A=MOODS[moodFrom],B=MOODS[moodTo];
+  var dir=new THREE.Vector3(A.lightDir[0],A.lightDir[1],A.lightDir[2])
+    .lerp(new THREE.Vector3(B.lightDir[0],B.lightDir[1],B.lightDir[2]),k).normalize();
+  shared.uLightWorld.value.copy(dir); shared.uLightDir.value.copy(dir);
+  shared.uFogColor.value.set(A.fog).lerp(C(B.fog),k);
+  shared.uFogNear.value=A.fogNear+(B.fogNear-A.fogNear)*k;
+  shared.uFogFar.value=A.fogFar+(B.fogFar-A.fogFar)*k;
+  shared.uRimColor.value.set(A.rim).lerp(C(B.rim),k);
+  var pa=PALETTES[moodFrom],pb=PALETTES[moodTo];
+  for(var i=0;i<toonMats.length;i++){
+    var m=toonMats[i],role=m.userData.role,ca=pa[role]||pa.stone,cb=pb[role]||pb.stone;
+    m.uniforms.uShadow.value.set(ca[0]).lerp(C(cb[0]),k);
+    m.uniforms.uMid.value.set(ca[1]).lerp(C(cb[1]),k);
+    m.uniforms.uLit.value.set(ca[2]).lerp(C(cb[2]),k);
+    m.uniforms.uTint.value.set(A.tint).lerp(C(B.tint),k);
+    /* 昼夜只给 rim 一个统一倍率，每个材质保留自己的 rimBase，不再被整体覆盖 */
+    var moodRim=A.rimStrength+(B.rimStrength-A.rimStrength)*k;
+    m.uniforms.uRimStrength.value=Math.min(1.25,
+      m.userData.rimBase*(moodRim/MOODS.day.rimStrength));
+  }
+  var oa=C(A.outline),ob=C(B.outline);
+  for(var j=0;j<outlineMats.length;j++) outlineMats[j].uniforms.uColor.value.copy(oa).lerp(ob,k);
+  for(var f=0;f<moodListeners.length;f++) moodListeners[f](k,A,B);
+}
+function updateMood(){ if(moodT>=1)return;
+  /* 用墙钟时间而非 dt：dt 被 clamp 到 .05，低帧率下累加会让过渡拖不完 */
+  moodT=Math.min(1,(performance.now()-moodStart)/900);
+  applyMood(moodT*moodT*(3-2*moodT)); }
+
+/* ------------------------------------------------------------------ sky（四段气动渐变） */
+function buildSky(){
+  var u={uTop:{value:C(MOODS.day.skyTop)},uHigh:{value:C(MOODS.day.skyHigh)},
+    uMid:{value:C(MOODS.day.skyMid)},uLow:{value:C(MOODS.day.skyLow)},
+    uWarm:{value:C(MOODS.day.warm)},uSunColor:{value:C(MOODS.day.sun)},
+    uSunDir:{value:new THREE.Vector3(.7,.52,.42).normalize()},
+    uSunSize:{value:900},uSunGlow:{value:.55},uStars:{value:0},uTime:shared.uTime};
+  var mat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:u,
+    vertexShader:'varying vec3 vDir; void main(){ vDir=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader:[
+'uniform vec3 uTop,uHigh,uMid,uLow,uSunColor,uSunDir,uWarm;',
+'uniform float uSunSize,uSunGlow,uStars,uTime; varying vec3 vDir;',
+'float hash(vec3 p){ p=fract(p*0.3183099+vec3(0.1,0.2,0.3)); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }',
+'void main(){ vec3 d=normalize(vDir); float h=clamp(d.y,-1.0,1.0);',
+' vec3 col=mix(uLow,uMid,smoothstep(-0.85,0.12,h));',
+' col=mix(col,uHigh,smoothstep(0.0,0.5,h)); col=mix(col,uTop,smoothstep(0.35,0.95,h));',
+' float sd=max(dot(d,normalize(uSunDir)),0.0);',
+' col+=uWarm*pow(sd,6.0)*0.16*uSunGlow; col+=uSunColor*pow(sd,uSunSize)*1.1;',
+' col+=uSunColor*pow(sd,12.0)*0.2*uSunGlow;',
+' vec3 cell=floor(d*260.0); float n=hash(cell); float tw=0.6+0.4*sin(uTime*1.5+n*30.0);',
+' float st=smoothstep(0.9975,1.0,n)*uStars*smoothstep(0.02,0.25,h);',
+' col+=vec3(1.0,0.96,0.9)*st*tw*1.2; gl_FragColor=vec4(col,1.0); }'].join('\n')});
+  var mesh=new THREE.Mesh(new THREE.SphereGeometry(320,40,24),mat);
+  mesh.frustumCulled=false; mesh.renderOrder=-10; scene.add(mesh);
+  moodListeners.push(function(k,A,B){
+    u.uTop.value.set(A.skyTop).lerp(C(B.skyTop),k); u.uHigh.value.set(A.skyHigh).lerp(C(B.skyHigh),k);
+    u.uMid.value.set(A.skyMid).lerp(C(B.skyMid),k); u.uLow.value.set(A.skyLow).lerp(C(B.skyLow),k);
+    u.uWarm.value.set(A.warm).lerp(C(B.warm),k); u.uSunColor.value.set(A.sun).lerp(C(B.sun),k);
+    u.uSunSize.value=A.sunSize+(B.sunSize-A.sunSize)*k; u.uSunGlow.value=A.sunGlow+(B.sunGlow-A.sunGlow)*k;
+    u.uStars.value=A.stars+(B.stars-A.stars)*k;
+    u.uSunDir.value.copy(new THREE.Vector3(A.lightDir[0],A.lightDir[1],A.lightDir[2]).normalize())
+      .lerp(new THREE.Vector3(B.lightDir[0],B.lightDir[1],B.lightDir[2]).normalize(),k).normalize();
+  });
+  return mesh;
+}
+var sky=buildSky();
+
+/* ------------------------------------------------------------------ 主体：等弧长 Lathe + 贴图 */
+var pts=R.profile.map(function(p){return new THREE.Vector2(p[0]*RAD,p[1]*HEIGHT);});
+var geo=new THREE.LatheGeometry(pts,160); geo.computeVertexNormals();
+var loader=new THREE.TextureLoader(), textures={};
+['复刻','素描','矢量','上色'].forEach(function(k){
+  var t=loader.load(R.textures[k]);
+  // 生成侧已把导出贴图循环平移 -1/4 周，与几何 UV 同坐标系。
+  // 严禁再加 texture.offset：那会让 UV 口径在渲染侧二次漂移。
+  t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); textures[k]=t;
+});
+var bodyMat=toon('vase',{map:textures['上色'],side:THREE.DoubleSide,shadeLow:.06,shadeHigh:.60,
+  rimStrength:.55,specStrength:.16,specSharp:96,skyBounce:.30,evidence:true});
+var body=new THREE.Mesh(geo,bodyMat); scene.add(body);
+// 描边壳体用 1/3 轮廓点 + 96 段即可，避免 78k 三角形逐顶点焊接拖慢首帧
+var outlinePts=pts.filter(function(p,i){return i%3===0||i>=240;});
+addOutline(body,1.15,new THREE.LatheGeometry(outlinePts,96));
+
+/* 圈足胎色 / 底面弦纹 / 瓶腔（俯视与底视有内容） */
+var r0=pts[0].x, rTop=pts[239]?pts[239].x:pts[pts.length-5].x;
+var footMat=toon('foot',{side:THREE.DoubleSide,shadeHigh:.5});
+var footRing=new THREE.Mesh(new THREE.TorusGeometry(r0*.97,.035,10,80),footMat);
+footRing.rotation.x=Math.PI/2; footRing.position.y=.012; scene.add(footRing);
+var bc=document.createElement('canvas'); bc.width=bc.height=256;
+var bx=bc.getContext('2d'); bx.fillStyle='#eae4d5'; bx.fillRect(0,0,256,256);
+bx.strokeStyle='rgba(46,92,184,.72)'; bx.lineWidth=3;
+[104,88].forEach(function(r){bx.beginPath();bx.arc(128,128,r,0,Math.PI*2);bx.stroke();});
+var btex=new THREE.CanvasTexture(bc);
+var bottom=new THREE.Mesh(new THREE.CircleGeometry(r0*.95,80),
+  new THREE.MeshBasicMaterial({map:btex,side:THREE.DoubleSide}));
+bottom.rotation.x=Math.PI/2; bottom.position.y=.004; scene.add(bottom);
+var innerWall=new THREE.Mesh(new THREE.CylinderGeometry(rTop*.88,rTop*.30,HEIGHT*.38,64,1,true),
+  toon('vase',{side:THREE.BackSide,shadeHigh:.5,rimStrength:.08,skyBounce:.12}));
+innerWall.position.y=HEIGHT*.81; scene.add(innerWall);
+// 俯视时瓶腔中心不该是一个突兀的深色小圆点：用径向渐变从深处蓝灰
+// 过渡到内壁浅色，硬边消失，但「瓶口有深度」的暗示仍在。
+var ic=document.createElement('canvas'); ic.width=ic.height=128;
+var ix=ic.getContext('2d');
+var ig=ix.createRadialGradient(64,64,0,64,64,64);
+ig.addColorStop(0,'#22364f'); ig.addColorStop(.52,'#42618a'); ig.addColorStop(1,'#c6d6e8');
+ix.fillStyle=ig; ix.fillRect(0,0,128,128);
+var itex=new THREE.CanvasTexture(ic);
+var inner=new THREE.Mesh(new THREE.CircleGeometry(rTop*.30,64),
+  new THREE.MeshBasicMaterial({map:itex,side:THREE.DoubleSide}));
+inner.rotation.x=-Math.PI/2; inner.position.y=HEIGHT*.62; scene.add(inner);
+
+/* ------------------------------------------------------------------ 舞台：云海 / 承托 / 浮尘 / 碎石 */
+function radialTexture(){
+  var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d');
+  var g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,248,230,1)');g.addColorStop(1,'rgba(255,248,230,0)');
+  x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);
+}
+var rand=(function(){var s=20261209;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();
+var clouds=new THREE.Group(); scene.add(clouds); var cloudSpecs=[];
+for(var ci=0;ci<14;ci++){
+  var far=ci>9,a=rand()*Math.PI*2,rr=far?26+rand()*14:9+rand()*10;
+  var yy=far?-7+rand()*6:-4.2+rand()*5.5;
+  var g=new THREE.Group(),size=far?2.4+rand()*1.6:.62+rand()*.85,puffs=4+Math.floor(rand()*3);
+  for(var p=0;p<puffs;p++){
+    var puff=new THREE.Mesh(new THREE.SphereGeometry(size*(.5+rand()*.5),12,8),
+      toon('cloud',{shadeLow:-.1,shadeHigh:.4,rimStrength:.7,skyBounce:.2}));
+    puff.position.set((p-puffs/2)*size*.55,rand()*size*.2,(rand()-.5)*size*.45);
+    puff.scale.y=.66; g.add(puff);
+  }
+  g.position.set(Math.cos(a)*rr,yy,Math.sin(a)*rr);
+  g.userData={phase:rand()*6.28,speed:far?.004:.012+rand()*.03,baseAngle:a,radius:rr};
+  clouds.add(g); cloudSpecs.push(g);
+}
+var standMat=toon('stand',{side:THREE.DoubleSide,shadeHigh:.42,rimStrength:.6});
+var stand=new THREE.Mesh(new THREE.CylinderGeometry(1.20,1.04,.14,64),standMat);
+stand.position.y=-.11; scene.add(stand); addOutline(stand,.8);
+var halo=new THREE.Mesh(new THREE.CircleGeometry(1.7,64),
+  new THREE.MeshBasicMaterial({color:0x2a3450,transparent:true,opacity:.12,depthWrite:false}));
+halo.rotation.x=-Math.PI/2; halo.position.y=-.205; scene.add(halo);
+var debris=[];
+for(var di=0;di<7;di++){
+  var d=new THREE.Mesh(new THREE.IcosahedronGeometry(.13+rand()*.16,0),
+    toon('rock',{shadeHigh:.55,rimStrength:.5}));
+  var da=rand()*6.28,dr=3.6+rand()*3.2;
+  d.position.set(Math.cos(da)*dr,-.6+rand()*2.6,Math.sin(da)*dr);
+  d.userData={base:d.position.y,phase:rand()*6.28,speed:.3+rand()*.5,spin:(rand()-.5)*.4};
+  scene.add(d); addOutline(d,.8); debris.push(d);
+}
+var moteCount=130,motePos=new Float32Array(moteCount*3),moteSeed=[];
+for(var mi=0;mi<moteCount;mi++)moteSeed.push({a:rand()*6.28,r:1.4+rand()*4.2,y:-2.2+rand()*4.8,s:.3+rand()*.8,ph:rand()*6.28});
+var moteGeo=new THREE.BufferGeometry();moteGeo.setAttribute('position',new THREE.BufferAttribute(motePos,3));
+var motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({size:.055,map:radialTexture(),
+  transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(motes);
+var stageParts=[clouds,motes,stand,halo].concat(debris);
+function setStage(v){state.stage=!!v;for(var i=0;i<stageParts.length;i++)stageParts[i].visible=!!v;}
+
+/* ------------------------------------------------------------------ orbit（带惯性，照抄参考页） */
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var orbit={theta:.62,phi:1.28,radius:8.6,target:new THREE.Vector3(0,HEIGHT*.47,0),
+  vTheta:0,vPhi:0,auto:params.get('auto')!=='0'&&!reduced};
+var AUTO_SPEED=.062;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function applyCamera(){
+  var sp=Math.sin(orbit.phi);
+  camera.position.set(orbit.target.x+orbit.radius*sp*Math.sin(orbit.theta),
+    orbit.target.y+orbit.radius*Math.cos(orbit.phi),
+    orbit.target.z+orbit.radius*sp*Math.cos(orbit.theta));
+  camera.lookAt(orbit.target); camera.updateMatrixWorld();
+}
+applyCamera();
+
+/* ------------------------------------------------------------------ 视角预设 / 三视图 */
+var PRESETS={
+  free:{theta:.62,phi:1.28,radius:8.6},
+  front:{theta:0,phi:1.28,radius:8.4}, back:{theta:Math.PI,phi:1.28,radius:8.4},
+  left:{theta:-Math.PI/2,phi:1.28,radius:8.4}, right:{theta:Math.PI/2,phi:1.28,radius:8.4},
+  top:{theta:0,phi:.16,radius:9.6}, bottom:{theta:0,phi:2.96,radius:9.6}
+};
+var state={mood:params.get('mood')==='dusk'?'dusk':'day',outline:params.get('outline')!=='0',
+  view:'free',step:'上色',evidence:false,stage:true,fly:null,help:false};
+function flyTo(v){
+  state.fly={from:{theta:orbit.theta,phi:orbit.phi,radius:orbit.radius},
+    to:{theta:v.theta,phi:v.phi,radius:v.radius},t0:performance.now(),ms:820};
+}
+function setView(v){
+  state.fly=null;                       // 切视角先清掉上一段缓动，避免相机停在中途
+  state.view=v;
+  document.querySelectorAll('#views .chip').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
+  document.getElementById('triLabels').classList.toggle('show',v==='tri');
+  document.body.classList.toggle('tri-mode',v==='tri');
+  // 固定正交机位下，漂浮碎石容易贴到瓶身上；自由视角保留云海舞台
+  var clean=(v!=='free');
+  for(var i=0;i<debris.length;i++)debris[i].visible=(!clean)&&state.stage;
+  motes.visible=(!clean)&&state.stage;   // motes 是单个 Points 对象
+  if(v==='tri'){triInit();}
+  else if(PRESETS[v]){flyTo(PRESETS[v]);}
+}
+var triOrbits=[],triActive=0;
+function triInit(){
+  if(triOrbits.length)return;
+  // 正 / 侧 / 俯 / 底：四个正交机位，各自独立可旋转缩放
+  var cfg=[
+    {theta:0,        phi:Math.PI/2, radius:10, zoom:1, up:[0,1,0]},
+    {theta:Math.PI/2,phi:Math.PI/2, radius:10, zoom:1, up:[0,1,0]},
+    {theta:0,        phi:0.001,     radius:11, zoom:1, up:[0,0,-1]},
+    {theta:0,        phi:Math.PI-0.001,radius:11,zoom:1,up:[0,0,1]}
+  ];
+  for(var i=0;i<4;i++)triOrbits.push(cfg[i]);
+}
+var ortho=new THREE.OrthographicCamera(-2.4,2.4,2.4,-2.4,.1,100);
+function renderTri(){
+  var W=renderer.domElement.width/renderer.getPixelRatio(),H=renderer.domElement.height/renderer.getPixelRatio();
+  var hw=Math.floor(W/2),hh=Math.floor(H/2);
+  var boxes=[{x:0,y:hh,w:hw,h:hh},{x:hw,y:hh,w:W-hw,h:hh},
+             {x:0,y:0,w:hw,h:hh},{x:hw,y:0,w:W-hw,h:hh}];
+  // 三视图只渲染器物本体（含口沿/圈足/内壁/描边）：云、浮尘、漂浮碎石、
+  // 承托台、接触光晕全部收起。正交机位下碎石会贴到瓶身上、halo 在俯视
+  // 会变成一个大浅灰圆盘，都是穿帮；自由视角才需要舞台。
+  var saved=[];
+  for(var q=0;q<stageParts.length;q++){saved.push(stageParts[q].visible);stageParts[q].visible=false;}
+  renderer.setScissorTest(true);
+  for(var i=0;i<4;i++){
+    var o=triOrbits[i],b=boxes[i];
+    var aspect=b.w/b.h,ext=2.4/o.zoom;
+    ortho.left=-ext*aspect;ortho.right=ext*aspect;ortho.top=ext;ortho.bottom=-ext;
+    var sp=Math.sin(o.phi);
+    ortho.position.set(o.radius*sp*Math.sin(o.theta),HEIGHT*.47+o.radius*Math.cos(o.phi),o.radius*sp*Math.cos(o.theta));
+    ortho.up.set(o.up[0],o.up[1],o.up[2]);
+    ortho.lookAt(0,HEIGHT*.47,0);ortho.updateProjectionMatrix();
+    renderer.setViewport(b.x,b.y,b.w,b.h);renderer.setScissor(b.x,b.y,b.w,b.h);
+    renderer.render(scene,ortho);
+  }
+  renderer.setScissorTest(false);
+  for(var q2=0;q2<stageParts.length;q2++)stageParts[q2].visible=saved[q2];
+}
+function triHit(x,y){
+  var W=innerWidth,H=innerHeight;
+  /* WebGL viewport 的 y 从底部算：boxes[0..1] 画在上半屏，boxes[2..3] 在下半屏。
+     CSS 指针 y 从顶部算，故下半屏(y>=H/2)才 +2。此前写反，导致拖拽串格。 */
+  return (x>=W/2?1:0)+(y>=H/2?2:0);
+}
+
+/* ------------------------------------------------------------------ 交互 */
+var canvas=renderer.domElement,dragging=false,lastX=0,lastY=0;
+canvas.addEventListener('pointerdown',function(e){
+  dragging=true;lastX=e.clientX;lastY=e.clientY;
+  canvas.setPointerCapture(e.pointerId);canvas.classList.add('grabbing');
+  if(state.view==='tri')triActive=triHit(e.clientX,e.clientY);
+});
+canvas.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
+  if(state.view==='tri'){
+    var o=triOrbits[triActive];
+    o.theta-=dx*.0055;o.phi=clamp(o.phi-dy*.0045,.12,3.02);
+  }else{
+    state.fly=null;
+    orbit.theta-=dx*.0055;orbit.phi=clamp(orbit.phi-dy*.0045,.12,3.02);
+    orbit.vTheta=-dx*.0055;orbit.vPhi=-dy*.0045;
+  }
+});
+function endDrag(e){if(!dragging)return;dragging=false;canvas.classList.remove('grabbing');
+  if(e&&e.pointerId!==undefined&&canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);}
+canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('wheel',function(e){
+  e.preventDefault();
+  if(state.view==='tri'){var o=triOrbits[triHit(e.clientX,e.clientY)];
+    o.zoom=clamp(o.zoom*(1-e.deltaY*.0011),.55,2.6);}
+  else{state.fly=null;orbit.radius=clamp(orbit.radius*(1+e.deltaY*.0011),4.2,17);}
+},{passive:false});
+
+/* HUD */
+var hud={mood:document.querySelector('[data-act="mood"]'),outline:document.querySelector('[data-act="outline"]'),
+  auto:document.querySelector('[data-act="auto"]'),reset:document.querySelector('[data-act="reset"]'),
+  state:document.getElementById('state-line'),badge:document.getElementById('badge')};
+function syncHud(){
+  hud.mood.textContent=state.mood==='day'?'白昼 · DAY':'黄昏 · DUSK';
+  hud.outline.textContent=state.outline?'描边 · ON':'描边 · OFF';
+  hud.auto.textContent=orbit.auto?'自转 · ON':'自转 · OFF';
+  hud.state.textContent=state.mood==='day'?'DAYLIGHT':'GOLDEN HOUR';
+  hud.badge.classList.toggle('dusk',state.mood==='dusk');
+}
+hud.mood.onclick=function(){state.mood=state.mood==='day'?'dusk':'day';setMood(state.mood);syncHud();};
+hud.outline.onclick=function(){state.outline=!state.outline;setOutlineVisible(state.outline);syncHud();};
+hud.auto.onclick=function(){orbit.auto=!orbit.auto;syncHud();};
+hud.reset.onclick=function(){setView('free');state.fly=null;
+  orbit.theta=.62;orbit.phi=1.28;orbit.radius=8.6;orbit.vTheta=0;orbit.vPhi=0;};
+document.querySelectorAll('#views .chip').forEach(function(b){b.onclick=function(){setView(b.dataset.v);};});
+function setStep(s){
+  state.step=s;bodyMat.uniforms.uMap.value=textures[s];bodyMat.uniforms.uHasMap.value=1;
+  document.querySelectorAll('#steps .chip').forEach(function(b){b.classList.toggle('on',b.dataset.s===s);});
+}
+document.querySelectorAll('#steps .chip').forEach(function(b){b.onclick=function(){setStep(b.dataset.s);};});
+function toggleEvidence(){
+  state.evidence=!state.evidence;
+  for(var i=0;i<toonMats.length;i++)
+    if(toonMats[i].userData.evidence)toonMats[i].uniforms.uEvidence.value=state.evidence?1:0;
+  var t=document.getElementById('evToggle');
+  t.textContent=state.evidence?'ON · B':'OFF · B';t.className=state.evidence?'ok':'warn';
+}
+function setEvidence(v){ if(state.evidence!==v)toggleEvidence(); }
+function toggleHelp(){state.help=!state.help;document.getElementById('help').classList.toggle('show',state.help);}
+document.getElementById('help').onclick=function(e){if(e.target===this)toggleHelp();};
+var order=['free','front','back','left','right','top','bottom'],steps=['复刻','素描','矢量','上色'];
+addEventListener('keydown',function(e){
+  var k=e.key.toLowerCase();
+  if(k==='d'||k==='m'){state.mood=state.mood==='day'?'dusk':'day';setMood(state.mood);syncHud();}
+  else if(e.code==='Space'){e.preventDefault();orbit.auto=!orbit.auto;syncHud();}
+  else if(k==='o'){state.outline=!state.outline;setOutlineVisible(state.outline);syncHud();}
+  else if(k==='b'){toggleEvidence();}
+  else if(k==='r'){hud.reset.onclick();}
+  else if(k==='t'){setView(state.view==='tri'?'free':'tri');}
+  else if(k>='1'&&k<='7'){setView(order[parseInt(k,10)-1]);}
+  else if(k==='q'||k==='e'){var i=steps.indexOf(state.step);setStep(steps[(i+(k==='e'?1:3))%4]);}
+  else if(k==='?'||k==='h'||k==='/'){toggleHelp();}
+  else if(k==='escape'&&state.help){toggleHelp();}
+});
+
+/* 外部复核（由独立 evaluate.py 生成，参考对象=原图，非同源合成分） */
+(function(){
+  var E=R.external, ids={exTex:'正面纹理SSIM',exStruct:'结构SSIM',exEdge:'边界IoU',exCov:'青花覆盖率偏差'};
+  Object.keys(ids).forEach(function(id){
+    var el=document.getElementById(id), v=E&&E[ids[id]];
+    if(typeof v==='number'){el.textContent=v.toFixed(4);el.className='ok';}
+    else{el.textContent='待复核';el.className='warn';}
+  });
+})();
+
+/* resize / 降级 / 上下文丢失 */
+function resize(){
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  shared.uAspect.value=innerWidth/innerHeight;
+  setOutlinePixelWidth(1.35,innerHeight);
+}
+addEventListener('resize',resize);
+canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();
+  document.getElementById('loading').textContent='CONTEXT LOST · 正在恢复';});
+canvas.addEventListener('webglcontextrestored',function(){location.reload();});
+
+resize();
+setMood('dusk',true);setMood('day',true);setMood(state.mood,true);
+setOutlineVisible(state.outline);syncHud();
+
+/* ------------------------------------------------------------------ loop */
+var clock=new THREE.Clock(),firstFrame=true,viewDir=new THREE.Vector3();
+var frozen=false,frozenT=0;
+/* 冻结仿真时间：云、浮尘、颗粒噪声、星光全部是 t 的函数，
+   固定 t 后外部复核基准帧逐像素可复现（评估可复算的前提）。 */
+function setFreeze(v,at){frozen=!!v;frozenT=(typeof at==='number')?at:clock.elapsedTime;
+  shared.uTime.value=frozen?frozenT:clock.elapsedTime;}
+function tick(){
+  var dt=Math.min(clock.getDelta(),.05),t=frozen?frozenT:clock.elapsedTime;
+  shared.uTime.value=t;
+  if(state.fly){
+    var f=state.fly,q=Math.min(1,(performance.now()-f.t0)/f.ms),e=1-Math.pow(1-q,3);
+    orbit.theta=f.from.theta+(f.to.theta-f.from.theta)*e;
+    orbit.phi=f.from.phi+(f.to.phi-f.from.phi)*e;
+    orbit.radius=f.from.radius+(f.to.radius-f.from.radius)*e;
+    if(q>=1)state.fly=null;
+  }
+  if(orbit.auto&&!dragging&&state.view!=='tri'&&!state.fly)orbit.theta+=AUTO_SPEED*dt;
+  if(!dragging&&!state.fly&&state.view!=='tri'){
+    orbit.theta+=orbit.vTheta;orbit.phi=clamp(orbit.phi+orbit.vPhi,.12,3.02);
+    orbit.vTheta*=.86;orbit.vPhi*=.86;
+  }
+  applyCamera();
+  viewDir.copy(shared.uLightWorld.value).transformDirection(camera.matrixWorldInverse);
+  shared.uLightDir.value.copy(viewDir);
+  updateMood();
+  sky.position.copy(camera.position);
+  for(var c=0;c<cloudSpecs.length;c++){
+    var d=cloudSpecs[c].userData,a=d.baseAngle+t*d.speed;
+    cloudSpecs[c].position.x=Math.cos(a)*d.radius;
+    cloudSpecs[c].position.z=Math.sin(a)*d.radius;
+  }
+  for(var j=0;j<debris.length;j++){
+    var dd=debris[j].userData;
+    debris[j].position.y=dd.base+Math.sin(t*dd.speed+dd.phase)*.24;
+    debris[j].rotation.x+=dt*dd.spin;debris[j].rotation.y+=dt*dd.spin*.7;
+  }
+  var mp=moteGeo.attributes.position;
+  for(var m=0;m<moteCount;m++){
+    var s=moteSeed[m],aa=s.a+t*.08*s.s;
+    mp.setXYZ(m,Math.cos(aa)*s.r,s.y+Math.sin(t*.5*s.s+s.ph)*.35,Math.sin(aa)*s.r);
+  }
+  mp.needsUpdate=true;
+  if(state.view==='tri')renderTri();
+  else{
+    var below=(state.view==='bottom')||(state.view==='free'&&orbit.phi>2.35);
+    stand.visible=halo.visible=(!below&&state.stage);
+    renderer.setViewport(0,0,innerWidth,innerHeight);renderer.render(scene,camera);
+  }
+  if(firstFrame){
+    firstFrame=false;document.body.classList.add('ready');
+    var ld=document.getElementById('loading');ld.textContent='READY · '+R.provenance.run_id;
+    setTimeout(function(){ld.style.display='none';},1600);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* 工具句柄：与参考页一致，供截图 / 自检使用 */
+window.AETHER={
+  setMood:function(m){state.mood=m;setMood(m);syncHud();},
+  setOutline:function(v){state.outline=v;setOutlineVisible(v);syncHud();},
+  setAutoRotate:function(v){orbit.auto=v;syncHud();},
+  setView:setView,setStep:setStep,setEvidence:setEvidence,setStage:setStage,
+  setFreeze:setFreeze,toggleEvidence:toggleEvidence,
+  camera:camera,scene:scene,orbit:orbit,state:state,ready:true
+};
+})();
+</script>
+</body>
+</html>

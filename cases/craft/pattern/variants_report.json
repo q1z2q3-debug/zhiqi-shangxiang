@@ -1,0 +1,160 @@
+{
+  "test": "第三轮泛化：三种其他类型的玉壶春瓶",
+  "note": "测试图为按各类型特征合成的干净产品照（非真实文物照片），仅用于验证管线适配能力；类型依据见 README 与故宫/佳士得/清华图书馆资料。",
+  "reused_zero_change": [
+    "radius_curve 平滑轮廓",
+    "lathe_mesh 回转体 / 棱化网格",
+    "fix_winding 绕序修正",
+    "write_stl / write_obj / write_glb 三种导出",
+    "src/*.js WebGL renderer / Orbit / 三模式 / 截图",
+    "build_single_html.py 单文件离线打包",
+    "render_preview.py 软件光栅化",
+    "build_from_photo.py 的 --mask 回灌机制"
+  ],
+  "auto_detected_instead_of_hardcoded": [
+    "色系由像素统计自动判别：铜红 / 钴蓝 / 单色青釉，未写死第几张图",
+    "地色自动取：白釉常量 或 单色釉前景中位色",
+    "纹样 mask 按色系切换：红彩 / 蓝彩 / 开片暗纹",
+    "棱数由 --facets 传入，前端 geometry.js 同步棱化",
+    "轮廓按玉壶春瓶先验规范化：口沿保底、腹部沿用照片、下腹 smoothstep 收窄到圈足",
+    "高宽比按 bbox 实测传入 --aspect，R_MAX 自动重算，修长器型不再被压成矮胖",
+    "逐行低频光照拉平：单色釉消除 3D 层纹，彩绘类温和去梯度"
+  ],
+  "boundary_findings": [
+    "单色青釉没有彩绘二方连续纹样，『纹饰连贯』这一维度不适用；管线自动退化为釉色+开片+刻花暗纹的平移延拓，接缝仍成立",
+    "八棱瓶不是回转体：靠 --facets 8 把圆周极径按正八边形调制、法线按棱面取平，才得到棱面平整的造型；贴图仍是柱面展开，单张正面照无法还原每个棱面的独立开光",
+    "三张图的撇口内壁椭圆透视都被展开成 V 形条纹，统一用颈部横带纵向延拓修复"
+  ],
+  "results": [
+    {
+      "key": "red",
+      "title": "明洪武釉里红缠枝菊纹玉壶春瓶",
+      "motif": "缠枝扁菊 / 蕉叶·回纹·卷草 / 如意云头 / 变形莲瓣 / 足墙卷草",
+      "facets": 0,
+      "palette": {
+        "kind": "red",
+        "name": "underglaze-red",
+        "ratios": {
+          "red": 0.0858,
+          "blue": 0.0015,
+          "green": 0.0169
+        }
+      },
+      "photo_size": [
+        1328,
+        1776
+      ],
+      "bbox_px": [
+        273,
+        199,
+        1054,
+        1682
+      ],
+      "auto_profile_samples": 1484,
+      "texture": "assets/texture_red.jpg",
+      "mask": "assets/mask_red.png",
+      "texture_size": [
+        4096,
+        2048
+      ],
+      "vector_paths": 2822,
+      "motif_pixel_ratio": 0.1847,
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 2.661,
+      "normal_adjacent_col_p99": 5.335,
+      "seam_looks_like_normal_column": true,
+      "no_mirror_axis": true,
+      "html": "underglaze-red-3d.html",
+      "mode": "釉里红",
+      "modes": "釉里红,白釉素坯,结构线框",
+      "subtitle": "白地铜红彩 / 自动判色系 / 缠枝平移延拓 / 单文件离线 360° 查看"
+    },
+    {
+      "key": "celadon",
+      "title": "宋龙泉窑梅子青釉玉壶春瓶",
+      "motif": "素面单色釉 / 开片 / 刻划缠枝暗花（无彩绘二方连续）",
+      "facets": 0,
+      "palette": {
+        "kind": "celadon",
+        "name": "monochrome-celadon",
+        "ratios": {
+          "red": 0.0002,
+          "blue": 0.0741,
+          "green": 0.2419
+        }
+      },
+      "photo_size": [
+        1328,
+        1776
+      ],
+      "bbox_px": [
+        335,
+        201,
+        992,
+        1659
+      ],
+      "auto_profile_samples": 1459,
+      "texture": "assets/texture_celadon.jpg",
+      "mask": "assets/mask_celadon.png",
+      "texture_size": [
+        4096,
+        2048
+      ],
+      "vector_paths": 3301,
+      "motif_pixel_ratio": 0.1805,
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 1.059,
+      "normal_adjacent_col_p99": 1.978,
+      "seam_looks_like_normal_column": true,
+      "no_mirror_axis": true,
+      "html": "celadon-3d.html",
+      "mode": "梅子青釉",
+      "modes": "梅子青釉,素坯,结构线框",
+      "subtitle": "单色釉 / 无彩绘纹样 / 釉色与开片平移延拓 / 单文件离线 360° 查看"
+    },
+    {
+      "key": "octagonal",
+      "title": "明永乐青花八棱玉壶春瓶",
+      "motif": "八棱开光折枝花卉 / 八棱蕉叶·回纹 / 如意云头 / 仰莲瓣",
+      "facets": 8,
+      "palette": {
+        "kind": "blue",
+        "name": "blue-and-white",
+        "ratios": {
+          "red": 0.0001,
+          "blue": 0.1801,
+          "green": 0.0165
+        }
+      },
+      "photo_size": [
+        1328,
+        1776
+      ],
+      "bbox_px": [
+        286,
+        198,
+        1041,
+        1686
+      ],
+      "auto_profile_samples": 1489,
+      "texture": "assets/texture_octagonal.jpg",
+      "mask": "assets/mask_octagonal.png",
+      "texture_size": [
+        4096,
+        2048
+      ],
+      "vector_paths": 2636,
+      "motif_pixel_ratio": 0.2294,
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 2.465,
+      "normal_adjacent_col_p99": 5.463,
+      "seam_looks_like_normal_column": true,
+      "no_mirror_axis": true,
+      "html": "octagonal-3d.html",
+      "mode": "釉下青花",
+      "modes": "釉下青花,白釉素坯,结构线框",
+      "subtitle": "正八棱网格 / 非回转体 / 棱面平整 / 单文件离线 360° 查看"
+    }
+  ],
+  "all_pass": true
+}
