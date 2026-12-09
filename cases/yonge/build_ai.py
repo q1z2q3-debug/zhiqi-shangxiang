@@ -41,10 +41,16 @@ CX, TOP, HPX = OW / 2, 96.0, 1180.0
 
 
 # ------------------------------------------------------------------ 基础
+# 母本四周有白边（左 24、右 21 px），直贴会在器身留一道白缝。
+# 裁到两侧的纯白列（x=20 与 x=2162），让接缝落在空白处，缝内只余笔画断口。
+CROP = (18, 1070, 20, 2162)      # top, bottom, left, right
+
+
 def load_tex(path, w=2172):
     im = Image.open(path).convert('RGB')
     if im.width != w:
         im = im.resize((w, int(round(w * im.height / im.width))), Image.LANCZOS)
+    im = im.crop((CROP[2], CROP[0], CROP[3], CROP[1]))
     return np.asarray(im).astype(np.float32) / 255.0
 
 
@@ -111,7 +117,7 @@ def finish(page):
               fill=(86, 101, 126, 255))
     rr2 = B.r_of(1.0) * (HPX / B.H)
     d.ellipse([CX - rr2, TOP + HPX - rr2 * 0.13, CX + rr2, TOP + HPX + rr2 * 0.13],
-              fill=(236, 231, 221, 255), outline=(38, 60, 92, 255), width=2)
+              fill=(250, 247, 240, 255), outline=(38, 60, 92, 255), width=2)
     return page
 
 
