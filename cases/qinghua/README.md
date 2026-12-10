@@ -194,3 +194,35 @@ python3 工具代码/生成浏览页.py       # 单文件 HTML 浏览页重出
 - **海兽江崖 1.28 → 1.06**、**山水楼阁 1.23 → 1.21**：加宽交叉淡化到 380 列。
 
 覆盖偏低的几卷（19.1%、15.8%、70.3%）不是空行，是淡分水区域被阈值判成"无墨" —— 线稿档里能看出笔是连续的。
+
+---
+
+## 七、冷存与瘦身（2026-12-10）
+
+原图与超大页已移出仓库，仓内只留可用件。
+
+**冷存位置**：GitHub Release `v-coldstore-2026-12-10`
+https://github.com/q1z2q3-debug/zhiqi-shangxiang/releases/tag/v-coldstore-2026-12-10
+
+附件 `zhiqi-shangxiang-coldstore-2026-12-10.zip`（281 MB，sha256
+`fad5094d230a8d7e6e9a906b665912b5513a8f28d2d5a2d8cd50d25fc1f77566`），内含：
+
+- 二十卷 `母本/` 原图（jpg 原字节，2160×1088）
+- 两份单文件浏览页的原始版本
+- 旧大型 3D 页（六方瓶、八方梅瓶、玉壶春视觉效果谱、鸮尊）与玉壶春 v4.1 发布包
+
+还原：
+
+    curl -L -o coldstore.zip https://github.com/q1z2q3-debug/zhiqi-shangxiang/releases/download/v-coldstore-2026-12-10/zhiqi-shangxiang-coldstore-2026-12-10.zip
+    sha256sum -c SHA256SUMS.coldstore.txt
+    unzip coldstore.zip
+
+**仓内改了什么**：
+
+| 项 | 处理 |
+|---|---|
+| `母本/*.jpg` | 移出（原图在冷存） |
+| `展开长卷/*.jpg`、`缩略`、`图版` | 转 WebP q82，体积 29.2 → 21.2 MB |
+| 上器 `01_展开贴图`／`02_线稿`（PNG） | 转 WebP q86，210.1 → 35.1 MB |
+| 各 `03_*.html` 内嵌贴图 | JPEG q92 → q80，29 页 171.8 → 119.9 MB |
+| 两份单文件浏览页 | 内嵌 JPEG 缩至 760 宽 WebP，39 → 36.6 MB（余下是 20 段矢量 SVG，属内容本体，不压） |

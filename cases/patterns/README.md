@@ -53,8 +53,8 @@
 
 ## 产物与目录页
 
-- `01_展开贴图.png`：上器实际用的那一张（宽 = 2048 − 220，接缝已数学闭合）
-- `02_线稿.png`：同一母本压成墨线，查疏密
+- `01_展开贴图.webp`：上器实际用的那一张（宽 = 2048 − 220，接缝已数学闭合）
+- `02_线稿.webp`：同一母本压成墨线，查疏密
 - `03_<名>.html`：单文件三维页，内嵌 three，零外链
 - `04_上器.png`：chromium 截图，1240×1560
 
@@ -66,5 +66,5 @@
 2. `spec.json` 的 `designs` 里加一条（key / title / sub / file / master / leaves / neck_frac / note1 / note2）
 3. `python3 cases/patterns/gen.py --key <key>`
 
-产出四件：`01_展开贴图.png`、`02_线稿.png`、`03_<名>.html`、`04_上器.png`，并写 `metrics.json`。
+产出四件：`01_展开贴图.webp`、`02_线稿.webp`、`03_<名>.html`、`04_上器.png`，并写 `metrics.json`。
 目录页 `cases/patterns/index.html` 可重跑 `scripts/mkindex.py` 刷新，或直接改卡片。

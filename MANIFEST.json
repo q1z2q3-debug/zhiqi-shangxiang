@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 997,
- "total_bytes": 1065503476,
+ "files": 976,
+ "total_bytes": 727724792,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -48,7 +48,7 @@
   },
   {
    "path": "MANIFEST.json",
-   "size": 65953
+   "size": 80329
   },
   {
    "path": "Makefile",
@@ -827,16 +827,16 @@
    "size": 3612811
   },
   {
-   "path": "cases/hulu/01_展开贴图.png",
-   "size": 3637863
+   "path": "cases/hulu/01_展开贴图.webp",
+   "size": 391136
   },
   {
-   "path": "cases/hulu/02_线稿.png",
-   "size": 2713139
+   "path": "cases/hulu/02_线稿.webp",
+   "size": 410282
   },
   {
    "path": "cases/hulu/03_葫芦娃.html",
-   "size": 4641525
+   "size": 3319053
   },
   {
    "path": "cases/hulu/04_上器.png",
@@ -864,19 +864,19 @@
   },
   {
    "path": "cases/patterns/README.md",
-   "size": 3591
+   "size": 3595
   },
   {
-   "path": "cases/patterns/chanzhilian/01_展开贴图.png",
-   "size": 3174464
+   "path": "cases/patterns/chanzhilian/01_展开贴图.webp",
+   "size": 309110
   },
   {
-   "path": "cases/patterns/chanzhilian/02_线稿.png",
-   "size": 2522667
+   "path": "cases/patterns/chanzhilian/02_线稿.webp",
+   "size": 336282
   },
   {
    "path": "cases/patterns/chanzhilian/03_缠枝莲.html",
-   "size": 4116548
+   "size": 2938492
   },
   {
    "path": "cases/patterns/chanzhilian/04_上器.png",
@@ -895,16 +895,16 @@
    "size": 1000256
   },
   {
-   "path": "cases/patterns/mdt_nei/01_展开贴图.png",
-   "size": 3285828
+   "path": "cases/patterns/mdt_nei/01_展开贴图.webp",
+   "size": 360992
   },
   {
-   "path": "cases/patterns/mdt_nei/02_线稿.png",
-   "size": 2552587
+   "path": "cases/patterns/mdt_nei/02_线稿.webp",
+   "size": 360774
   },
   {
    "path": "cases/patterns/mdt_nei/03_曼陀罗内.html",
-   "size": 4369887
+   "size": 3124795
   },
   {
    "path": "cases/patterns/mdt_nei/04_上器.png",
@@ -915,16 +915,16 @@
    "size": 4093097
   },
   {
-   "path": "cases/patterns/mdt_wai/01_展开贴图.png",
-   "size": 3599153
+   "path": "cases/patterns/mdt_wai/01_展开贴图.webp",
+   "size": 687374
   },
   {
-   "path": "cases/patterns/mdt_wai/02_线稿.png",
-   "size": 2073266
+   "path": "cases/patterns/mdt_wai/02_线稿.webp",
+   "size": 726598
   },
   {
    "path": "cases/patterns/mdt_wai/03_曼陀罗外.html",
-   "size": 6980402
+   "size": 4686370
   },
   {
    "path": "cases/patterns/mdt_wai/04_上器.png",
@@ -935,16 +935,16 @@
    "size": 4568246
   },
   {
-   "path": "cases/patterns/mdt_zhong/01_展开贴图.png",
-   "size": 3715832
+   "path": "cases/patterns/mdt_zhong/01_展开贴图.webp",
+   "size": 467106
   },
   {
-   "path": "cases/patterns/mdt_zhong/02_线稿.png",
-   "size": 2688413
+   "path": "cases/patterns/mdt_zhong/02_线稿.webp",
+   "size": 532522
   },
   {
    "path": "cases/patterns/mdt_zhong/03_曼陀罗中.html",
-   "size": 5256006
+   "size": 3733654
   },
   {
    "path": "cases/patterns/mdt_zhong/04_上器.png",
@@ -963,16 +963,16 @@
    "size": 3778
   },
   {
-   "path": "cases/patterns/suihan/01_展开贴图.png",
-   "size": 3333338
+   "path": "cases/patterns/suihan/01_展开贴图.webp",
+   "size": 378980
   },
   {
-   "path": "cases/patterns/suihan/02_线稿.png",
-   "size": 2669311
+   "path": "cases/patterns/suihan/02_线稿.webp",
+   "size": 419100
   },
   {
    "path": "cases/patterns/suihan/03_岁寒三友.html",
-   "size": 4511796
+   "size": 3229116
   },
   {
    "path": "cases/patterns/suihan/04_上器.png",
@@ -987,16 +987,16 @@
    "size": 12366
   },
   {
-   "path": "cases/patterns/yunchuan/01_展开贴图.png",
-   "size": 3341922
+   "path": "cases/patterns/yunchuan/01_展开贴图.webp",
+   "size": 360130
   },
   {
-   "path": "cases/patterns/yunchuan/02_线稿.png",
-   "size": 2312575
+   "path": "cases/patterns/yunchuan/02_线稿.webp",
+   "size": 340174
   },
   {
    "path": "cases/patterns/yunchuan/03_云龙.html",
-   "size": 4246707
+   "size": 3039659
   },
   {
    "path": "cases/patterns/yunchuan/04_上器.png",
@@ -1008,7 +1008,7 @@
   },
   {
    "path": "cases/qinghua/README.md",
-   "size": 11194
+   "size": 12553
   },
   {
    "path": "cases/qinghua/batch2/README.md",
@@ -1103,72 +1103,72 @@
    "size": 1049304
   },
   {
-   "path": "cases/qinghua/batch2/图版/三态对照.jpg",
-   "size": 710974
+   "path": "cases/qinghua/batch2/图版/三态对照.webp",
+   "size": 579950
   },
   {
-   "path": "cases/qinghua/batch2/图版/浏览页_卷20上色.jpg",
-   "size": 531355
+   "path": "cases/qinghua/batch2/图版/浏览页_卷20上色.webp",
+   "size": 397808
   },
   {
-   "path": "cases/qinghua/batch2/图版/浏览页_桌面.jpg",
-   "size": 619514
+   "path": "cases/qinghua/batch2/图版/浏览页_桌面.webp",
+   "size": 467628
   },
   {
-   "path": "cases/qinghua/batch2/图版/浏览页_移动端.jpg",
-   "size": 55302
+   "path": "cases/qinghua/batch2/图版/浏览页_移动端.webp",
+   "size": 37852
   },
   {
-   "path": "cases/qinghua/batch2/图版/浏览页_移动端总览.jpg",
-   "size": 107898
+   "path": "cases/qinghua/batch2/图版/浏览页_移动端总览.webp",
+   "size": 74196
   },
   {
-   "path": "cases/qinghua/batch2/图版/浏览页_第二批总图.jpg",
-   "size": 209538
+   "path": "cases/qinghua/batch2/图版/浏览页_第二批总图.webp",
+   "size": 140820
   },
   {
-   "path": "cases/qinghua/batch2/图版/第二批总图.jpg",
-   "size": 1297606
+   "path": "cases/qinghua/batch2/图版/第二批总图.webp",
+   "size": 1049876
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/11_百花不露地.jpg",
-   "size": 1035667
+   "path": "cases/qinghua/batch2/展开长卷/11_百花不露地.webp",
+   "size": 660356
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/12_海兽江崖.jpg",
-   "size": 1064042
+   "path": "cases/qinghua/batch2/展开长卷/12_海兽江崖.webp",
+   "size": 725434
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/13_梵式莲瓣.jpg",
-   "size": 1089380
+   "path": "cases/qinghua/batch2/展开长卷/13_梵式莲瓣.webp",
+   "size": 732752
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/14_八仙暗八仙.jpg",
-   "size": 1076812
+   "path": "cases/qinghua/batch2/展开长卷/14_八仙暗八仙.webp",
+   "size": 708452
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/15_渔樵耕读.jpg",
-   "size": 942723
+   "path": "cases/qinghua/batch2/展开长卷/15_渔樵耕读.webp",
+   "size": 579366
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/16_婴戏百子.jpg",
-   "size": 981397
+   "path": "cases/qinghua/batch2/展开长卷/16_婴戏百子.webp",
+   "size": 622620
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/17_海棠开光.jpg",
-   "size": 952268
+   "path": "cases/qinghua/batch2/展开长卷/17_海棠开光.webp",
+   "size": 593324
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/18_瓜瓞绵绵.jpg",
-   "size": 945414
+   "path": "cases/qinghua/batch2/展开长卷/18_瓜瓞绵绵.webp",
+   "size": 577268
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/19_云鹤仙山.jpg",
-   "size": 1002319
+   "path": "cases/qinghua/batch2/展开长卷/19_云鹤仙山.webp",
+   "size": 651330
   },
   {
-   "path": "cases/qinghua/batch2/展开长卷/20_十二章纹.jpg",
-   "size": 1029357
+   "path": "cases/qinghua/batch2/展开长卷/20_十二章纹.webp",
+   "size": 671636
   },
   {
    "path": "cases/qinghua/batch2/工具代码/生成图版.py",
@@ -1203,84 +1203,44 @@
    "size": 12456
   },
   {
-   "path": "cases/qinghua/batch2/母本/11_百花不露地.jpg",
-   "size": 4937503
+   "path": "cases/qinghua/batch2/缩略/11.webp",
+   "size": 186850
   },
   {
-   "path": "cases/qinghua/batch2/母本/12_海兽江崖.jpg",
-   "size": 5011866
+   "path": "cases/qinghua/batch2/缩略/12.webp",
+   "size": 194308
   },
   {
-   "path": "cases/qinghua/batch2/母本/13_梵式莲瓣.jpg",
-   "size": 5270381
+   "path": "cases/qinghua/batch2/缩略/13.webp",
+   "size": 185908
   },
   {
-   "path": "cases/qinghua/batch2/母本/14_八仙暗八仙.jpg",
-   "size": 5118606
+   "path": "cases/qinghua/batch2/缩略/14.webp",
+   "size": 179574
   },
   {
-   "path": "cases/qinghua/batch2/母本/15_渔樵耕读.jpg",
-   "size": 4620175
+   "path": "cases/qinghua/batch2/缩略/15.webp",
+   "size": 165424
   },
   {
-   "path": "cases/qinghua/batch2/母本/16_婴戏百子.jpg",
-   "size": 4823951
+   "path": "cases/qinghua/batch2/缩略/16.webp",
+   "size": 170758
   },
   {
-   "path": "cases/qinghua/batch2/母本/17_海棠开光.jpg",
-   "size": 4729518
+   "path": "cases/qinghua/batch2/缩略/17.webp",
+   "size": 171716
   },
   {
-   "path": "cases/qinghua/batch2/母本/18_瓜瓞绵绵.jpg",
-   "size": 4623512
+   "path": "cases/qinghua/batch2/缩略/18.webp",
+   "size": 164900
   },
   {
-   "path": "cases/qinghua/batch2/母本/19_云鹤仙山.jpg",
-   "size": 4904497
+   "path": "cases/qinghua/batch2/缩略/19.webp",
+   "size": 176620
   },
   {
-   "path": "cases/qinghua/batch2/母本/20_十二章纹.jpg",
-   "size": 4958736
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/11.jpg",
-   "size": 163733
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/12.jpg",
-   "size": 170300
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/13.jpg",
-   "size": 159972
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/14.jpg",
-   "size": 155769
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/15.jpg",
-   "size": 147296
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/16.jpg",
-   "size": 150623
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/17.jpg",
-   "size": 150716
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/18.jpg",
-   "size": 146966
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/19.jpg",
-   "size": 152230
-  },
-  {
-   "path": "cases/qinghua/batch2/缩略/20.jpg",
-   "size": 163870
+   "path": "cases/qinghua/batch2/缩略/20.webp",
+   "size": 187396
   },
   {
    "path": "cases/qinghua/batch2/配置/卷目.json",
@@ -1288,7 +1248,7 @@
   },
   {
    "path": "cases/qinghua/batch2/青花纹饰谱_第二批.html",
-   "size": 39386696
+   "size": 36656828
   },
   {
    "path": "cases/qinghua/index.html",
@@ -1399,320 +1359,320 @@
    "size": 3646733
   },
   {
-   "path": "cases/qinghua/上器/qh_baihua/01_展开贴图.png",
-   "size": 4996404
+   "path": "cases/qinghua/上器/qh_baihua/01_展开贴图.webp",
+   "size": 718256
   },
   {
-   "path": "cases/qinghua/上器/qh_baihua/02_线稿.png",
-   "size": 3787551
+   "path": "cases/qinghua/上器/qh_baihua/02_线稿.webp",
+   "size": 795246
   },
   {
    "path": "cases/qinghua/上器/qh_baihua/03_百花不露地上器.html",
-   "size": 6718466
+   "size": 4658710
   },
   {
    "path": "cases/qinghua/上器/qh_baihua/04_上器.png",
    "size": 1247037
   },
   {
-   "path": "cases/qinghua/上器/qh_baxian/01_展开贴图.png",
-   "size": 5121700
+   "path": "cases/qinghua/上器/qh_baxian/01_展开贴图.webp",
+   "size": 769822
   },
   {
-   "path": "cases/qinghua/上器/qh_baxian/02_线稿.png",
-   "size": 4319838
+   "path": "cases/qinghua/上器/qh_baxian/02_线稿.webp",
+   "size": 914648
   },
   {
    "path": "cases/qinghua/上器/qh_baxian/03_八仙暗八仙上器.html",
-   "size": 7099756
+   "size": 4892716
   },
   {
    "path": "cases/qinghua/上器/qh_baxian/04_上器.png",
    "size": 1231852
   },
   {
-   "path": "cases/qinghua/上器/qh_bogu/01_展开贴图.png",
-   "size": 4948238
+   "path": "cases/qinghua/上器/qh_bogu/01_展开贴图.webp",
+   "size": 732394
   },
   {
-   "path": "cases/qinghua/上器/qh_bogu/02_线稿.png",
-   "size": 3601369
+   "path": "cases/qinghua/上器/qh_bogu/02_线稿.webp",
+   "size": 798572
   },
   {
    "path": "cases/qinghua/上器/qh_bogu/03_博古清供上器.html",
-   "size": 6680673
+   "size": 4646113
   },
   {
    "path": "cases/qinghua/上器/qh_bogu/04_上器.png",
    "size": 1292640
   },
   {
-   "path": "cases/qinghua/上器/qh_chanzhi/01_展开贴图.png",
-   "size": 4557144
+   "path": "cases/qinghua/上器/qh_chanzhi/01_展开贴图.webp",
+   "size": 606378
   },
   {
-   "path": "cases/qinghua/上器/qh_chanzhi/02_线稿.png",
-   "size": 3373103
+   "path": "cases/qinghua/上器/qh_chanzhi/02_线稿.webp",
+   "size": 683716
   },
   {
    "path": "cases/qinghua/上器/qh_chanzhi/03_缠枝花卉上器.html",
-   "size": 5995765
+   "size": 4183077
   },
   {
    "path": "cases/qinghua/上器/qh_chanzhi/04_上器.png",
    "size": 1209316
   },
   {
-   "path": "cases/qinghua/上器/qh_fanshi/01_展开贴图.png",
-   "size": 5104621
+   "path": "cases/qinghua/上器/qh_fanshi/01_展开贴图.webp",
+   "size": 763310
   },
   {
-   "path": "cases/qinghua/上器/qh_fanshi/02_线稿.png",
-   "size": 3887556
+   "path": "cases/qinghua/上器/qh_fanshi/02_线稿.webp",
+   "size": 842850
   },
   {
    "path": "cases/qinghua/上器/qh_fanshi/03_梵式莲瓣上器.html",
-   "size": 6962498
+   "size": 4830534
   },
   {
    "path": "cases/qinghua/上器/qh_fanshi/04_上器.png",
    "size": 1288725
   },
   {
-   "path": "cases/qinghua/上器/qh_guadie/01_展开贴图.png",
-   "size": 4645053
+   "path": "cases/qinghua/上器/qh_guadie/01_展开贴图.webp",
+   "size": 626284
   },
   {
-   "path": "cases/qinghua/上器/qh_guadie/02_线稿.png",
-   "size": 3579699
+   "path": "cases/qinghua/上器/qh_guadie/02_线稿.webp",
+   "size": 719220
   },
   {
    "path": "cases/qinghua/上器/qh_guadie/03_瓜瓞绵绵上器.html",
-   "size": 6216026
+   "size": 4330734
   },
   {
    "path": "cases/qinghua/上器/qh_guadie/04_上器.png",
    "size": 1200654
   },
   {
-   "path": "cases/qinghua/上器/qh_haishou/01_展开贴图.png",
-   "size": 4847027
+   "path": "cases/qinghua/上器/qh_haishou/01_展开贴图.webp",
+   "size": 718824
   },
   {
-   "path": "cases/qinghua/上器/qh_haishou/02_线稿.png",
-   "size": 3569220
+   "path": "cases/qinghua/上器/qh_haishou/02_线稿.webp",
+   "size": 805338
   },
   {
    "path": "cases/qinghua/上器/qh_haishou/03_海兽江崖上器.html",
-   "size": 6531009
+   "size": 4521561
   },
   {
    "path": "cases/qinghua/上器/qh_haishou/04_上器.png",
    "size": 1246900
   },
   {
-   "path": "cases/qinghua/上器/qh_haitang/01_展开贴图.png",
-   "size": 4398123
+   "path": "cases/qinghua/上器/qh_haitang/01_展开贴图.webp",
+   "size": 596286
   },
   {
-   "path": "cases/qinghua/上器/qh_haitang/02_线稿.png",
-   "size": 3259415
+   "path": "cases/qinghua/上器/qh_haitang/02_线稿.webp",
+   "size": 659964
   },
   {
    "path": "cases/qinghua/上器/qh_haitang/03_海棠开光上器.html",
-   "size": 5816279
+   "size": 4056723
   },
   {
    "path": "cases/qinghua/上器/qh_haitang/04_上器.png",
    "size": 1205783
   },
   {
-   "path": "cases/qinghua/上器/qh_jihe/01_展开贴图.png",
-   "size": 5108787
+   "path": "cases/qinghua/上器/qh_jihe/01_展开贴图.webp",
+   "size": 785566
   },
   {
-   "path": "cases/qinghua/上器/qh_jihe/02_线稿.png",
-   "size": 3943888
+   "path": "cases/qinghua/上器/qh_jihe/02_线稿.webp",
+   "size": 892062
   },
   {
    "path": "cases/qinghua/上器/qh_jihe/03_几何锦地上器.html",
-   "size": 7020411
+   "size": 4856051
   },
   {
    "path": "cases/qinghua/上器/qh_jihe/04_上器.png",
    "size": 1286873
   },
   {
-   "path": "cases/qinghua/上器/qh_jixiang/01_展开贴图.png",
-   "size": 4650399
+   "path": "cases/qinghua/上器/qh_jixiang/01_展开贴图.webp",
+   "size": 692800
   },
   {
-   "path": "cases/qinghua/上器/qh_jixiang/02_线稿.png",
-   "size": 3627124
+   "path": "cases/qinghua/上器/qh_jixiang/02_线稿.webp",
+   "size": 807648
   },
   {
    "path": "cases/qinghua/上器/qh_jixiang/03_八吉祥杂宝上器.html",
-   "size": 6559054
+   "size": 4546830
   },
   {
    "path": "cases/qinghua/上器/qh_jixiang/04_上器.png",
    "size": 1239881
   },
   {
-   "path": "cases/qinghua/上器/qh_longfeng/01_展开贴图.png",
-   "size": 5111500
+   "path": "cases/qinghua/上器/qh_longfeng/01_展开贴图.webp",
+   "size": 761758
   },
   {
-   "path": "cases/qinghua/上器/qh_longfeng/02_线稿.png",
-   "size": 3908263
+   "path": "cases/qinghua/上器/qh_longfeng/02_线稿.webp",
+   "size": 863818
   },
   {
    "path": "cases/qinghua/上器/qh_longfeng/03_龙凤瑞兽上器.html",
-   "size": 7028581
+   "size": 4852925
   },
   {
    "path": "cases/qinghua/上器/qh_longfeng/04_上器.png",
    "size": 1260066
   },
   {
-   "path": "cases/qinghua/上器/qh_qinniao/01_展开贴图.png",
-   "size": 4910560
+   "path": "cases/qinghua/上器/qh_qinniao/01_展开贴图.webp",
+   "size": 711292
   },
   {
-   "path": "cases/qinghua/上器/qh_qinniao/02_线稿.png",
-   "size": 3809280
+   "path": "cases/qinghua/上器/qh_qinniao/02_线稿.webp",
+   "size": 796170
   },
   {
    "path": "cases/qinghua/上器/qh_qinniao/03_禽鸟鱼藻上器.html",
-   "size": 6584589
+   "size": 4565309
   },
   {
    "path": "cases/qinghua/上器/qh_qinniao/04_上器.png",
    "size": 1226782
   },
   {
-   "path": "cases/qinghua/上器/qh_renwu/01_展开贴图.png",
-   "size": 4775370
+   "path": "cases/qinghua/上器/qh_renwu/01_展开贴图.webp",
+   "size": 667264
   },
   {
-   "path": "cases/qinghua/上器/qh_renwu/02_线稿.png",
-   "size": 3424434
+   "path": "cases/qinghua/上器/qh_renwu/02_线稿.webp",
+   "size": 714486
   },
   {
    "path": "cases/qinghua/上器/qh_renwu/03_人物故事上器.html",
-   "size": 6230702
+   "size": 4339642
   },
   {
    "path": "cases/qinghua/上器/qh_renwu/04_上器.png",
    "size": 1248859
   },
   {
-   "path": "cases/qinghua/上器/qh_shanshui/01_展开贴图.png",
-   "size": 4300013
+   "path": "cases/qinghua/上器/qh_shanshui/01_展开贴图.webp",
+   "size": 591792
   },
   {
-   "path": "cases/qinghua/上器/qh_shanshui/02_线稿.png",
-   "size": 3260231
+   "path": "cases/qinghua/上器/qh_shanshui/02_线稿.webp",
+   "size": 660598
   },
   {
    "path": "cases/qinghua/上器/qh_shanshui/03_山水楼阁上器.html",
-   "size": 5674849
+   "size": 3963613
   },
   {
    "path": "cases/qinghua/上器/qh_shanshui/04_上器.png",
    "size": 1183141
   },
   {
-   "path": "cases/qinghua/上器/qh_shizhang/01_展开贴图.png",
-   "size": 4948285
+   "path": "cases/qinghua/上器/qh_shizhang/01_展开贴图.webp",
+   "size": 713554
   },
   {
-   "path": "cases/qinghua/上器/qh_shizhang/02_线稿.png",
-   "size": 3475260
+   "path": "cases/qinghua/上器/qh_shizhang/02_线稿.webp",
+   "size": 752918
   },
   {
    "path": "cases/qinghua/上器/qh_shizhang/03_十二章纹上器.html",
-   "size": 6490844
+   "size": 4506508
   },
   {
    "path": "cases/qinghua/上器/qh_shizhang/04_上器.png",
    "size": 1263625
   },
   {
-   "path": "cases/qinghua/上器/qh_suihan/01_展开贴图.png",
-   "size": 4509991
+   "path": "cases/qinghua/上器/qh_suihan/01_展开贴图.webp",
+   "size": 597106
   },
   {
-   "path": "cases/qinghua/上器/qh_suihan/02_线稿.png",
-   "size": 3202406
+   "path": "cases/qinghua/上器/qh_suihan/02_线稿.webp",
+   "size": 643318
   },
   {
    "path": "cases/qinghua/上器/qh_suihan/03_岁寒四友上器.html",
-   "size": 5846829
+   "size": 4086769
   },
   {
    "path": "cases/qinghua/上器/qh_suihan/04_上器.png",
    "size": 1218735
   },
   {
-   "path": "cases/qinghua/上器/qh_yingxi/01_展开贴图.png",
-   "size": 4795831
+   "path": "cases/qinghua/上器/qh_yingxi/01_展开贴图.webp",
+   "size": 660060
   },
   {
-   "path": "cases/qinghua/上器/qh_yingxi/02_线稿.png",
-   "size": 3655470
+   "path": "cases/qinghua/上器/qh_yingxi/02_线稿.webp",
+   "size": 751428
   },
   {
    "path": "cases/qinghua/上器/qh_yingxi/03_婴戏百子上器.html",
-   "size": 6358354
+   "size": 4421194
   },
   {
    "path": "cases/qinghua/上器/qh_yingxi/04_上器.png",
    "size": 1244958
   },
   {
-   "path": "cases/qinghua/上器/qh_yunhe/01_展开贴图.png",
-   "size": 4898048
+   "path": "cases/qinghua/上器/qh_yunhe/01_展开贴图.webp",
+   "size": 696138
   },
   {
-   "path": "cases/qinghua/上器/qh_yunhe/02_线稿.png",
-   "size": 3750778
+   "path": "cases/qinghua/上器/qh_yunhe/02_线稿.webp",
+   "size": 785432
   },
   {
    "path": "cases/qinghua/上器/qh_yunhe/03_云鹤仙山上器.html",
-   "size": 6458496
+   "size": 4481580
   },
   {
    "path": "cases/qinghua/上器/qh_yunhe/04_上器.png",
    "size": 1224575
   },
   {
-   "path": "cases/qinghua/上器/qh_yuqiao/01_展开贴图.png",
-   "size": 4624986
+   "path": "cases/qinghua/上器/qh_yuqiao/01_展开贴图.webp",
+   "size": 625246
   },
   {
-   "path": "cases/qinghua/上器/qh_yuqiao/02_线稿.png",
-   "size": 3380427
+   "path": "cases/qinghua/上器/qh_yuqiao/02_线稿.webp",
+   "size": 676428
   },
   {
    "path": "cases/qinghua/上器/qh_yuqiao/03_渔樵耕读上器.html",
-   "size": 6070722
+   "size": 4240450
   },
   {
    "path": "cases/qinghua/上器/qh_yuqiao/04_上器.png",
    "size": 1181272
   },
   {
-   "path": "cases/qinghua/上器/qh_zhezhi/01_展开贴图.png",
-   "size": 4771769
+   "path": "cases/qinghua/上器/qh_zhezhi/01_展开贴图.webp",
+   "size": 667062
   },
   {
-   "path": "cases/qinghua/上器/qh_zhezhi/02_线稿.png",
-   "size": 3637314
+   "path": "cases/qinghua/上器/qh_zhezhi/02_线稿.webp",
+   "size": 741606
   },
   {
    "path": "cases/qinghua/上器/qh_zhezhi/03_折枝花果上器.html",
-   "size": 6346085
+   "size": 4404625
   },
   {
    "path": "cases/qinghua/上器/qh_zhezhi/04_上器.png",
@@ -1807,60 +1767,60 @@
    "size": 2346
   },
   {
-   "path": "cases/qinghua/图版/三态对照.jpg",
-   "size": 525432
+   "path": "cases/qinghua/图版/三态对照.webp",
+   "size": 424270
   },
   {
-   "path": "cases/qinghua/图版/十卷总图.jpg",
-   "size": 1278769
+   "path": "cases/qinghua/图版/十卷总图.webp",
+   "size": 1031812
   },
   {
-   "path": "cases/qinghua/图版/浏览页_桌面.jpg",
-   "size": 586575
+   "path": "cases/qinghua/图版/浏览页_桌面.webp",
+   "size": 432934
   },
   {
-   "path": "cases/qinghua/图版/浏览页_移动端.jpg",
-   "size": 56002
+   "path": "cases/qinghua/图版/浏览页_移动端.webp",
+   "size": 37834
   },
   {
-   "path": "cases/qinghua/展开长卷/01_折枝花果.jpg",
-   "size": 980975
+   "path": "cases/qinghua/展开长卷/01_折枝花果.webp",
+   "size": 615666
   },
   {
-   "path": "cases/qinghua/展开长卷/02_博古清供.jpg",
-   "size": 1026428
+   "path": "cases/qinghua/展开长卷/02_博古清供.webp",
+   "size": 686248
   },
   {
-   "path": "cases/qinghua/展开长卷/03_缠枝花卉.jpg",
-   "size": 918021
+   "path": "cases/qinghua/展开长卷/03_缠枝花卉.webp",
+   "size": 567776
   },
   {
-   "path": "cases/qinghua/展开长卷/04_岁寒四友.jpg",
-   "size": 909884
+   "path": "cases/qinghua/展开长卷/04_岁寒四友.webp",
+   "size": 555396
   },
   {
-   "path": "cases/qinghua/展开长卷/05_禽鸟鱼藻.jpg",
-   "size": 1027854
+   "path": "cases/qinghua/展开长卷/05_禽鸟鱼藻.webp",
+   "size": 667670
   },
   {
-   "path": "cases/qinghua/展开长卷/06_龙凤瑞兽.jpg",
-   "size": 1071641
+   "path": "cases/qinghua/展开长卷/06_龙凤瑞兽.webp",
+   "size": 707510
   },
   {
-   "path": "cases/qinghua/展开长卷/07_人物故事.jpg",
-   "size": 974906
+   "path": "cases/qinghua/展开长卷/07_人物故事.webp",
+   "size": 623866
   },
   {
-   "path": "cases/qinghua/展开长卷/08_山水楼阁.jpg",
-   "size": 939724
+   "path": "cases/qinghua/展开长卷/08_山水楼阁.webp",
+   "size": 597120
   },
   {
-   "path": "cases/qinghua/展开长卷/09_几何锦地.jpg",
-   "size": 1084649
+   "path": "cases/qinghua/展开长卷/09_几何锦地.webp",
+   "size": 741686
   },
   {
-   "path": "cases/qinghua/展开长卷/10_八吉祥杂宝.jpg",
-   "size": 1061458
+   "path": "cases/qinghua/展开长卷/10_八吉祥杂宝.webp",
+   "size": 689560
   },
   {
    "path": "cases/qinghua/展开长卷/index.html",
@@ -1903,88 +1863,44 @@
    "size": 10794
   },
   {
-   "path": "cases/qinghua/母本/01_折枝花果.jpg",
-   "size": 4731366
+   "path": "cases/qinghua/缩略/01.webp",
+   "size": 174058
   },
   {
-   "path": "cases/qinghua/母本/02_博古清供.jpg",
-   "size": 5022813
+   "path": "cases/qinghua/缩略/02.webp",
+   "size": 179106
   },
   {
-   "path": "cases/qinghua/母本/03_缠枝花卉.jpg",
-   "size": 4600125
+   "path": "cases/qinghua/缩略/03.webp",
+   "size": 169490
   },
   {
-   "path": "cases/qinghua/母本/04_岁寒四友.jpg",
-   "size": 4494321
+   "path": "cases/qinghua/缩略/04.webp",
+   "size": 163050
   },
   {
-   "path": "cases/qinghua/母本/05_禽鸟鱼藻.jpg",
-   "size": 4970645
+   "path": "cases/qinghua/缩略/05.webp",
+   "size": 172726
   },
   {
-   "path": "cases/qinghua/母本/06_龙凤瑞兽.jpg",
-   "size": 5087612
+   "path": "cases/qinghua/缩略/06.webp",
+   "size": 187416
   },
   {
-   "path": "cases/qinghua/母本/07_人物故事.jpg",
-   "size": 4806383
+   "path": "cases/qinghua/缩略/07.webp",
+   "size": 172178
   },
   {
-   "path": "cases/qinghua/母本/08_山水楼阁.jpg",
-   "size": 4678152
+   "path": "cases/qinghua/缩略/08.webp",
+   "size": 161814
   },
   {
-   "path": "cases/qinghua/母本/09_几何锦地.jpg",
-   "size": 5240305
+   "path": "cases/qinghua/缩略/09.webp",
+   "size": 187452
   },
   {
-   "path": "cases/qinghua/母本/10_八吉祥杂宝.jpg",
-   "size": 4957380
-  },
-  {
-   "path": "cases/qinghua/母本/index.html",
-   "size": 3674
-  },
-  {
-   "path": "cases/qinghua/缩略/01.jpg",
-   "size": 153208
-  },
-  {
-   "path": "cases/qinghua/缩略/02.jpg",
-   "size": 153778
-  },
-  {
-   "path": "cases/qinghua/缩略/03.jpg",
-   "size": 150448
-  },
-  {
-   "path": "cases/qinghua/缩略/04.jpg",
-   "size": 147617
-  },
-  {
-   "path": "cases/qinghua/缩略/05.jpg",
-   "size": 151876
-  },
-  {
-   "path": "cases/qinghua/缩略/06.jpg",
-   "size": 164689
-  },
-  {
-   "path": "cases/qinghua/缩略/07.jpg",
-   "size": 150880
-  },
-  {
-   "path": "cases/qinghua/缩略/08.jpg",
-   "size": 141791
-  },
-  {
-   "path": "cases/qinghua/缩略/09.jpg",
-   "size": 159100
-  },
-  {
-   "path": "cases/qinghua/缩略/10.jpg",
-   "size": 164355
+   "path": "cases/qinghua/缩略/10.webp",
+   "size": 186506
   },
   {
    "path": "cases/qinghua/缩略/index.html",
@@ -1992,7 +1908,7 @@
   },
   {
    "path": "cases/qinghua/青花纹饰谱.html",
-   "size": 39079634
+   "size": 36575694
   },
   {
    "path": "cases/qinyuanchun/01_展开贴图.png",
@@ -2004,7 +1920,7 @@
   },
   {
    "path": "cases/qinyuanchun/03_沁园春雪.html",
-   "size": 4226373
+   "size": 3025341
   },
   {
    "path": "cases/qinyuanchun/04_上器.png",
@@ -2016,7 +1932,7 @@
   },
   {
    "path": "cases/qinyuanchun/README.md",
-   "size": 3604
+   "size": 3606
   },
   {
    "path": "cases/qinyuanchun/build.py",
@@ -2044,7 +1960,7 @@
   },
   {
    "path": "cases/xiaoqiao/03_小桥流水人家.html",
-   "size": 4788258
+   "size": 3391698
   },
   {
    "path": "cases/xiaoqiao/04_上器.png",
@@ -2052,7 +1968,7 @@
   },
   {
    "path": "cases/xiaoqiao/README.md",
-   "size": 1186
+   "size": 1188
   },
   {
    "path": "cases/xiaoqiao/build.py",
