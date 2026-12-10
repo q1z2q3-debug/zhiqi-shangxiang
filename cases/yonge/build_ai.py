@@ -44,6 +44,18 @@ CX, TOP, HPX = OW / 2, 96.0, 1180.0
 # 母本四周有白边（左 24、右 21 px），直贴会在器身留一道白缝。
 # 裁到两侧的纯白列（x=20 与 x=2162），让接缝落在空白处，缝内只余笔画断口。
 CROP = (18, 1070, 20, 2162)      # top, bottom, left, right
+WRAP = 150                       # 接缝交叉淡入的宽度（px）
+
+
+def wrap_blend(a, k=WRAP):
+    """把首尾 k 列交叉淡化再裁掉尾部 k 列 —— 拼成真正闭合的环，接缝只剩图样自身的连续性。"""
+    a = a.astype(np.float32)
+    H, W = a.shape[:2]
+    k = min(k, W // 6)
+    t = np.linspace(0, 1, k, dtype=np.float32)[None, :, None]
+    out = a[:, :W - k].copy()
+    out[:, :k] = a[:, :k] * t + a[:, W - k:] * (1 - t)
+    return out
 
 
 def load_tex(path, w=2172):
@@ -51,7 +63,7 @@ def load_tex(path, w=2172):
     if im.width != w:
         im = im.resize((w, int(round(w * im.height / im.width))), Image.LANCZOS)
     im = im.crop((CROP[2], CROP[0], CROP[3], CROP[1]))
-    return np.asarray(im).astype(np.float32) / 255.0
+    return wrap_blend(np.asarray(im)) / 255.0
 
 
 def _bilinear(ta, fx, fy):
@@ -272,6 +284,7 @@ def _ink_alpha(w=1500):
     im = Image.open(LINE_PNG).convert('L').crop((CROP[2], CROP[0], CROP[3], CROP[1]))
     im = im.resize((w, int(round(w * im.height / im.width))), Image.LANCZOS)
     a = 255.0 - np.asarray(im).astype(np.float32)
+    a = wrap_blend(a[..., None])[..., 0]
     a = np.clip((a - 26) * 2.0, 0, 255).astype(np.uint8)
     out = Image.fromarray(a, 'L')
     buf = io.BytesIO(); out.save(buf, 'JPEG', quality=92)
