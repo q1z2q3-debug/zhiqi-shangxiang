@@ -1,0 +1,32 @@
+{
+  "chanzhilian": {
+    "seam_joint": 6.0,
+    "seam_median": 5.28,
+    "seam_ratio": 1.136,
+    "body_cover_min": 99.9,
+    "body_cover_median": 100.0,
+    "gap_rows": 0,
+    "horizon": 0.978,
+    "phi_gap": 0.02
+  },
+  "yunchuan": {
+    "seam_joint": 5.53,
+    "seam_median": 5.98,
+    "seam_ratio": 0.925,
+    "body_cover_min": 99.9,
+    "body_cover_median": 100.0,
+    "gap_rows": 0,
+    "horizon": 0.99,
+    "phi_gap": 0.02
+  },
+  "suihan": {
+    "seam_joint": 5.36,
+    "seam_median": 6.73,
+    "seam_ratio": 0.797,
+    "body_cover_min": 81.0,
+    "body_cover_median": 100.0,
+    "gap_rows": 0,
+    "horizon": 0.236,
+    "phi_gap": 0.02
+  }
+}

@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 700,
- "total_bytes": 344321590,
+ "files": 724,
+ "total_bytes": 392643556,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -827,6 +827,90 @@
    "size": 3612811
   },
   {
+   "path": "cases/patterns/README.md",
+   "size": 2168
+  },
+  {
+   "path": "cases/patterns/chanzhilian/01_展开贴图.png",
+   "size": 3174464
+  },
+  {
+   "path": "cases/patterns/chanzhilian/02_线稿.png",
+   "size": 2522667
+  },
+  {
+   "path": "cases/patterns/chanzhilian/03_缠枝莲.html",
+   "size": 4116548
+  },
+  {
+   "path": "cases/patterns/chanzhilian/04_上器.png",
+   "size": 1033075
+  },
+  {
+   "path": "cases/patterns/chanzhilian/ref/master.jpg",
+   "size": 3993416
+  },
+  {
+   "path": "cases/patterns/gen.py",
+   "size": 9617
+  },
+  {
+   "path": "cases/patterns/index.html",
+   "size": 227166
+  },
+  {
+   "path": "cases/patterns/metrics.json",
+   "size": 649
+  },
+  {
+   "path": "cases/patterns/spec.json",
+   "size": 1811
+  },
+  {
+   "path": "cases/patterns/suihan/01_展开贴图.png",
+   "size": 3333338
+  },
+  {
+   "path": "cases/patterns/suihan/02_线稿.png",
+   "size": 2669311
+  },
+  {
+   "path": "cases/patterns/suihan/03_岁寒三友.html",
+   "size": 4511796
+  },
+  {
+   "path": "cases/patterns/suihan/04_上器.png",
+   "size": 1051735
+  },
+  {
+   "path": "cases/patterns/suihan/ref/master.jpg",
+   "size": 4169281
+  },
+  {
+   "path": "cases/patterns/template.html",
+   "size": 11938
+  },
+  {
+   "path": "cases/patterns/yunchuan/01_展开贴图.png",
+   "size": 3341922
+  },
+  {
+   "path": "cases/patterns/yunchuan/02_线稿.png",
+   "size": 2312575
+  },
+  {
+   "path": "cases/patterns/yunchuan/03_云龙.html",
+   "size": 4246707
+  },
+  {
+   "path": "cases/patterns/yunchuan/04_上器.png",
+   "size": 1064240
+  },
+  {
+   "path": "cases/patterns/yunchuan/ref/master.jpg",
+   "size": 4166958
+  },
+  {
    "path": "cases/qinyuanchun/01_展开贴图.png",
    "size": 2929993
   },
@@ -837,6 +921,14 @@
   {
    "path": "cases/qinyuanchun/03_沁园春雪.html",
    "size": 4226373
+  },
+  {
+   "path": "cases/qinyuanchun/04_上器.png",
+   "size": 975035
+  },
+  {
+   "path": "cases/qinyuanchun/05_颈部.png",
+   "size": 296532
   },
   {
    "path": "cases/qinyuanchun/README.md",
@@ -869,6 +961,10 @@
   {
    "path": "cases/xiaoqiao/03_小桥流水人家.html",
    "size": 4788258
+  },
+  {
+   "path": "cases/xiaoqiao/04_上器.png",
+   "size": 1089017
   },
   {
    "path": "cases/xiaoqiao/README.md",
