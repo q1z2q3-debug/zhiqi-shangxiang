@@ -1,0 +1,36 @@
+name: Repo Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile all Python sources
+        run: python -m compileall -q src
+      - name: Check deliverables
+        run: |
+          test -f index.html
+          test -f .nojekyll
+          test -f README.md
+          test -f src/yuhuchun/run_workflow.py
+          test -f playbook/README.md
+          test -f prompts/README.md
+          test -f examples/README.md
+          echo "OK: repo skeleton complete"
+      - name: Verify index matches workflow output
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib
+          a = pathlib.Path('index.html').read_bytes()
+          b = pathlib.Path('src/yuhuchun/矢量诗器_玉壶春·视觉效果谱.html').read_bytes()
+          assert hashlib.md5(a).hexdigest() == hashlib.md5(b).hexdigest(), 'index.html 与工作流产物不一致'
+          print('OK: index.html == workflow output')
+          PY
