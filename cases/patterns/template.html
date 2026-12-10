@@ -124,7 +124,13 @@
     pts.forEach(function(p){ mx = Math.max(mx, p.x); my = Math.max(my, Math.abs(p.y)); });
     return [mx, my, mx];
   })();
-  var base = 2280, zoom = 1, yaw = Math.PI + 0.30, pitch = 0.05, spin = true;
+  // 允许用 ?a=角度(度)&spin=0 指定初始朝向，供批量绕器截图
+  var QS = (function(){ var o = {}, q = location.search.replace(/^\?/, '').split('&');
+    q.forEach(function(kv){ var a = kv.split('='); if (a[0]) o[a[0]] = a[1]; }); return o; })();
+  var base = 2280, zoom = 1,
+      yaw = QS.a !== undefined ? Math.PI + (+QS.a) * Math.PI / 180 : Math.PI + 0.30,
+      pitch = QS.p !== undefined ? (+QS.p) * Math.PI / 180 : 0.05,
+      spin = QS.spin === undefined ? true : QS.spin === '1';
 
   function avail(){
     var narrow = innerWidth < 761;

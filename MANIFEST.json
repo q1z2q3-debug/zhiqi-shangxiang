@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 740,
- "total_bytes": 444145490,
+ "files": 749,
+ "total_bytes": 463942063,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -48,7 +48,7 @@
   },
   {
    "path": "MANIFEST.json",
-   "size": 56936
+   "size": 58237
   },
   {
    "path": "Makefile",
@@ -827,6 +827,42 @@
    "size": 3612811
   },
   {
+   "path": "cases/hulu/01_展开贴图.png",
+   "size": 4375960
+  },
+  {
+   "path": "cases/hulu/02_线稿.png",
+   "size": 3233421
+  },
+  {
+   "path": "cases/hulu/03_葫芦娃.html",
+   "size": 4916430
+  },
+  {
+   "path": "cases/hulu/04_上器.png",
+   "size": 939704
+  },
+  {
+   "path": "cases/hulu/05_绕器七角度.png",
+   "size": 1841097
+  },
+  {
+   "path": "cases/hulu/06_七子记.html",
+   "size": 258106
+  },
+  {
+   "path": "cases/hulu/README.md",
+   "size": 2830
+  },
+  {
+   "path": "cases/hulu/ref/master.jpg",
+   "size": 4224957
+  },
+  {
+   "path": "cases/hulu/spec.json",
+   "size": 931
+  },
+  {
    "path": "cases/patterns/README.md",
    "size": 3591
   },
@@ -852,7 +888,7 @@
   },
   {
    "path": "cases/patterns/gen.py",
-   "size": 13542
+   "size": 13871
   },
   {
    "path": "cases/patterns/index.html",
@@ -920,7 +956,7 @@
   },
   {
    "path": "cases/patterns/metrics.json",
-   "size": 1298
+   "size": 1509
   },
   {
    "path": "cases/patterns/spec.json",
@@ -948,7 +984,7 @@
   },
   {
    "path": "cases/patterns/template.html",
-   "size": 11938
+   "size": 12366
   },
   {
    "path": "cases/patterns/yunchuan/01_展开贴图.png",
@@ -1744,7 +1780,7 @@
   },
   {
    "path": "core/profile.py",
-   "size": 4018
+   "size": 4886
   },
   {
    "path": "core/svgpath.py",
