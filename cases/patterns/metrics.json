@@ -10,14 +10,15 @@
     "phi_gap": 0.02
   },
   "hulu": {
-    "seam_joint": 6.5,
-    "seam_median": 6.51,
-    "seam_ratio": 0.998,
-    "body_cover_min": 20.6,
-    "body_cover_median": 91.8,
-    "gap_rows": 3,
-    "horizon": 0.412,
-    "phi_gap": 15.98
+    "seam_joint": 6.0,
+    "seam_median": 6.25,
+    "seam_ratio": 0.961,
+    "body_cover_min": 71.2,
+    "body_cover_median": 91.7,
+    "gap_rows": 0,
+    "horizon": 0.406,
+    "phi_gap": 9.58,
+    "shot": true
   },
   "mdt_nei": {
     "seam_joint": 5.13,
