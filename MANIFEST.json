@@ -1,17 +1,26 @@
 {
  "name": "zhiqi-shangxiang",
- "version": "v13.0+case-v4.1+craft-v3",
+ "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
- "files": 372,
- "total_bytes": 202406364,
+ "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
+ "files": 683,
+ "total_bytes": 310144596,
  "items": [
+  {
+   "path": ".github/workflows/check.yml",
+   "size": 1120
+  },
+  {
+   "path": ".github/workflows/pages.yml",
+   "size": 637
+  },
   {
    "path": ".github/workflows/verify.yml",
    "size": 397
   },
   {
    "path": ".gitignore",
-   "size": 189
+   "size": 308
   },
   {
    "path": ".nojekyll",
@@ -19,7 +28,11 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 2120
+   "size": 3795
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "size": 1890
   },
   {
    "path": "DISCUSSION.md",
@@ -30,16 +43,28 @@
    "size": 1069
   },
   {
+   "path": "LICENSE.md",
+   "size": 1517
+  },
+  {
    "path": "MANIFEST.json",
-   "size": 29864
+   "size": 53799
   },
   {
    "path": "Makefile",
-   "size": 1595
+   "size": 1836
   },
   {
    "path": "README.md",
-   "size": 14999
+   "size": 15800
+  },
+  {
+   "path": "assets/README.md",
+   "size": 955
+  },
+  {
+   "path": "assets/index.html",
+   "size": 2910
   },
   {
    "path": "assets/references/P1_八方梅瓶.jpg",
@@ -92,6 +117,206 @@
   {
    "path": "assets/references/baseline_参考图.jpg",
    "size": 313654
+  },
+  {
+   "path": "assets/references/index.html",
+   "size": 4443
+  },
+  {
+   "path": "assets/内容/index.html",
+   "size": 2094
+  },
+  {
+   "path": "assets/内容/四支上_三层声律谱式_结构化.json",
+   "size": 18047
+  },
+  {
+   "path": "assets/内容/矢量诗器_内容.json",
+   "size": 2824
+  },
+  {
+   "path": "assets/内容/诗经_商颂_长发_全诗.md",
+   "size": 3939
+  },
+  {
+   "path": "assets/字体/MaShanZheng-Regular.ttf",
+   "size": 5857052
+  },
+  {
+   "path": "assets/字体/README.md",
+   "size": 167
+  },
+  {
+   "path": "assets/字体/index.html",
+   "size": 1865
+  },
+  {
+   "path": "assets/字体/许可说明.txt",
+   "size": 1708
+  },
+  {
+   "path": "assets/成品/index.html",
+   "size": 1855
+  },
+  {
+   "path": "assets/成品/成品_四支.jpg",
+   "size": 713852
+  },
+  {
+   "path": "assets/成品/成品_毛诗.jpg",
+   "size": 451632
+  },
+  {
+   "path": "assets/数据/index.html",
+   "size": 1919
+  },
+  {
+   "path": "assets/数据/书法字层统计.json",
+   "size": 521
+  },
+  {
+   "path": "assets/数据/描摹统计.json",
+   "size": 113
+  },
+  {
+   "path": "assets/数据/矢量诗器_内容.json",
+   "size": 2824
+  },
+  {
+   "path": "assets/模型/index.html",
+   "size": 2057
+  },
+  {
+   "path": "assets/模型/梅瓶_模型.obj",
+   "size": 501151
+  },
+  {
+   "path": "assets/模型/梅瓶_网格.json",
+   "size": 318095
+  },
+  {
+   "path": "assets/模型/玉壶春瓶_v10.obj",
+   "size": 391186
+  },
+  {
+   "path": "assets/模型/玉壶春瓶_模型.obj",
+   "size": 329590
+  },
+  {
+   "path": "assets/母本/index.html",
+   "size": 2323
+  },
+  {
+   "path": "assets/母本/三视设计线稿.jpg",
+   "size": 367529
+  },
+  {
+   "path": "assets/母本/参考图.jpg",
+   "size": 94258
+  },
+  {
+   "path": "assets/母本/母本_原图展开.jpg",
+   "size": 607267
+  },
+  {
+   "path": "assets/母本/母本_磁吸.jpg",
+   "size": 1013478
+  },
+  {
+   "path": "assets/矢量/index.html",
+   "size": 4608
+  },
+  {
+   "path": "assets/矢量/上色_v10.svg",
+   "size": 235761
+  },
+  {
+   "path": "assets/矢量/上色_四支.svg",
+   "size": 442104
+  },
+  {
+   "path": "assets/矢量/上色_毛诗.svg",
+   "size": 336138
+  },
+  {
+   "path": "assets/矢量/上色_缠枝菊.svg",
+   "size": 211692
+  },
+  {
+   "path": "assets/矢量/书法字_四支.svg",
+   "size": 102914
+  },
+  {
+   "path": "assets/矢量/书法字_梅瓶_四支.svg",
+   "size": 102913
+  },
+  {
+   "path": "assets/矢量/书法字_梅瓶_毛诗.svg",
+   "size": 65062
+  },
+  {
+   "path": "assets/矢量/书法字_毛诗.svg",
+   "size": 65063
+  },
+  {
+   "path": "assets/矢量/梅瓶_矢量诗字.svg",
+   "size": 281620
+  },
+  {
+   "path": "assets/矢量/梅瓶_矢量长卷.svg",
+   "size": 226282
+  },
+  {
+   "path": "assets/矢量/素描_v10.svg",
+   "size": 229453
+  },
+  {
+   "path": "assets/矢量/素描_四支.svg",
+   "size": 391780
+  },
+  {
+   "path": "assets/矢量/素描_毛诗.svg",
+   "size": 274972
+  },
+  {
+   "path": "assets/矢量/素描_缠枝菊.svg",
+   "size": 206188
+  },
+  {
+   "path": "assets/设计稿/index.html",
+   "size": 1706
+  },
+  {
+   "path": "assets/设计稿/梅瓶_三视设计线稿.jpg",
+   "size": 275048
+  },
+  {
+   "path": "assets/长卷母本/0_0.jpg",
+   "size": 407185
+  },
+  {
+   "path": "assets/长卷母本/0_1.jpg",
+   "size": 350023
+  },
+  {
+   "path": "assets/长卷母本/0_2.jpg",
+   "size": 390476
+  },
+  {
+   "path": "assets/长卷母本/1_0.jpg",
+   "size": 530098
+  },
+  {
+   "path": "assets/长卷母本/1_1.jpg",
+   "size": 510343
+  },
+  {
+   "path": "assets/长卷母本/1_2.jpg",
+   "size": 622981
+  },
+  {
+   "path": "assets/长卷母本/index.html",
+   "size": 2403
   },
   {
    "path": "cases/craft/CRAFT.md",
@@ -600,6 +825,158 @@
   {
    "path": "cases/craft/underglaze-red-3d.html",
    "size": 3612811
+  },
+  {
+   "path": "cases/yonge/01_平面线稿.png",
+   "size": 1939915
+  },
+  {
+   "path": "cases/yonge/01_平面线稿.svg",
+   "size": 616589
+  },
+  {
+   "path": "cases/yonge/02_立体线稿.png",
+   "size": 374676
+  },
+  {
+   "path": "cases/yonge/02_立体线稿.svg",
+   "size": 117198
+  },
+  {
+   "path": "cases/yonge/03_上色.png",
+   "size": 827554
+  },
+  {
+   "path": "cases/yonge/03_展开贴图.png",
+   "size": 3510890
+  },
+  {
+   "path": "cases/yonge/04_咏鹅梅瓶.html",
+   "size": 3688436
+  },
+  {
+   "path": "cases/yonge/05_咏鹅梅瓶_拓扑浮绘.html",
+   "size": 3922958
+  },
+  {
+   "path": "cases/yonge/README.md",
+   "size": 4389
+  },
+  {
+   "path": "cases/yonge/ai_band_2.jpg",
+   "size": 807505
+  },
+  {
+   "path": "cases/yonge/ai_color_2.jpg",
+   "size": 759603
+  },
+  {
+   "path": "cases/yonge/build.py",
+   "size": 30446
+  },
+  {
+   "path": "cases/yonge/build_ai.py",
+   "size": 12317
+  },
+  {
+   "path": "cases/yonge/geo.py",
+   "size": 500
+  },
+  {
+   "path": "cases/yonge/math/01_平面线稿.png",
+   "size": 846852
+  },
+  {
+   "path": "cases/yonge/math/01_平面线稿.svg",
+   "size": 288448
+  },
+  {
+   "path": "cases/yonge/math/02_立体线稿.png",
+   "size": 174947
+  },
+  {
+   "path": "cases/yonge/math/02_立体线稿.svg",
+   "size": 32627
+  },
+  {
+   "path": "cases/yonge/math/03_上色.png",
+   "size": 298334
+  },
+  {
+   "path": "cases/yonge/math/03_展开贴图.png",
+   "size": 275440
+  },
+  {
+   "path": "cases/yonge/math/06_咏鹅梅瓶_数理.html",
+   "size": 1998030
+  },
+  {
+   "path": "cases/yonge/math/build_math.py",
+   "size": 2665
+  },
+  {
+   "path": "cases/yonge/math/ke_math.py",
+   "size": 14636
+  },
+  {
+   "path": "cases/yonge/math/math_color.png",
+   "size": 187174
+  },
+  {
+   "path": "cases/yonge/math/math_line.png",
+   "size": 289189
+  },
+  {
+   "path": "cases/yonge/math/out_math/01_平面线稿.png",
+   "size": 846852
+  },
+  {
+   "path": "cases/yonge/math/out_math/01_平面线稿.svg",
+   "size": 288448
+  },
+  {
+   "path": "cases/yonge/math/out_math/02_立体线稿.png",
+   "size": 174947
+  },
+  {
+   "path": "cases/yonge/math/out_math/02_立体线稿.svg",
+   "size": 32627
+  },
+  {
+   "path": "cases/yonge/math/out_math/03_上色.png",
+   "size": 298334
+  },
+  {
+   "path": "cases/yonge/math/out_math/03_展开贴图.png",
+   "size": 275440
+  },
+  {
+   "path": "cases/yonge/math/out_math/06_咏鹅梅瓶_数理.html",
+   "size": 1998030
+  },
+  {
+   "path": "cases/yonge/math/out_math/_solid_raster.png",
+   "size": 235938
+  },
+  {
+   "path": "cases/yonge/ref/math_color.png",
+   "size": 187174
+  },
+  {
+   "path": "cases/yonge/ref/math_line.png",
+   "size": 289189
+  },
+  {
+   "path": "cases/yonge/template.html",
+   "size": 12736
+  },
+  {
+   "path": "cases/yonge/template_topo.html",
+   "size": 17820
+  },
+  {
+   "path": "cases/yonge/数理版说明.md",
+   "size": 2967
   },
   {
    "path": "cases/yuhuchun/.gitattributes",
@@ -1130,6 +1507,30 @@
    "size": 787624
   },
   {
+   "path": "core/__init__.py",
+   "size": 844
+  },
+  {
+   "path": "core/page.py",
+   "size": 2827
+  },
+  {
+   "path": "core/paths.py",
+   "size": 1917
+  },
+  {
+   "path": "core/profile.py",
+   "size": 4018
+  },
+  {
+   "path": "core/svgpath.py",
+   "size": 5937
+  },
+  {
+   "path": "core/tex.py",
+   "size": 6840
+  },
+  {
    "path": "data/meshes/八方_棱角.obj",
    "size": 968618
   },
@@ -1202,6 +1603,46 @@
    "size": 3343
   },
   {
+   "path": "demos/README.md",
+   "size": 1200
+  },
+  {
+   "path": "demos/index.html",
+   "size": 3525
+  },
+  {
+   "path": "demos/妇好鸮尊·诗词书法.html",
+   "size": 9440650
+  },
+  {
+   "path": "demos/梅瓶_四阶段演进_素描到立体.html",
+   "size": 46297
+  },
+  {
+   "path": "demos/梅瓶_青花图文瓶_游目读书.html",
+   "size": 51115
+  },
+  {
+   "path": "demos/梅瓶·矢量诗画一体.html",
+   "size": 1687777
+  },
+  {
+   "path": "demos/梅瓶·诗纹合一满地协同.html",
+   "size": 5586965
+  },
+  {
+   "path": "demos/梅瓶·诗词书法.html",
+   "size": 6148091
+  },
+  {
+   "path": "demos/第一章_三渲二浮空岛_实验页.html",
+   "size": 30008
+  },
+  {
+   "path": "demos/第一章_梅瓶三渲二_诗词场景.html",
+   "size": 36108
+  },
+  {
    "path": "docs/00-v12基线实测报告.md",
    "size": 8001
   },
@@ -1230,6 +1671,226 @@
    "size": 8551
   },
   {
+   "path": "docs/07-内核整合.md",
+   "size": 4923
+  },
+  {
+   "path": "docs/README.md",
+   "size": 984
+  },
+  {
+   "path": "docs/index.html",
+   "size": 3476
+  },
+  {
+   "path": "docs/声律/index.html",
+   "size": 5037
+  },
+  {
+   "path": "docs/声律/zhiqi-shangxiang_审阅报告.md",
+   "size": 5267
+  },
+  {
+   "path": "docs/声律/四支上_三层工程说明.md",
+   "size": 5792
+  },
+  {
+   "path": "docs/声律/四支上_声律童谣_演唱脚本.md",
+   "size": 3641
+  },
+  {
+   "path": "docs/声律/四支上_播音朗诵_导播谱.md",
+   "size": 6958
+  },
+  {
+   "path": "docs/声律/四支上_朗读音频制作_查证与复刻.md",
+   "size": 6681
+  },
+  {
+   "path": "docs/声律/声律三十韵_完卷说明.md",
+   "size": 7263
+  },
+  {
+   "path": "docs/声律/声律三十韵_精确版说明.md",
+   "size": 5953
+  },
+  {
+   "path": "docs/声律/声律九韵_配图说明.md",
+   "size": 4090
+  },
+  {
+   "path": "docs/声律/声律动漫风_完卷说明.md",
+   "size": 6073
+  },
+  {
+   "path": "docs/声律/声律动漫风_样张说明.md",
+   "size": 3099
+  },
+  {
+   "path": "docs/声律/声律动漫风_画质审核报告.md",
+   "size": 10248
+  },
+  {
+   "path": "docs/声律/声律动漫风_第一批说明.md",
+   "size": 4356
+  },
+  {
+   "path": "docs/声律/声律动漫风_第二批说明.md",
+   "size": 4642
+  },
+  {
+   "path": "docs/声律/声律续韵_说明.md",
+   "size": 4914
+  },
+  {
+   "path": "docs/梅瓶/index.html",
+   "size": 5055
+  },
+  {
+   "path": "docs/梅瓶/梅瓶_AI画片协同_实验报告.md",
+   "size": 6142
+  },
+  {
+   "path": "docs/梅瓶/梅瓶_四阶段演进_实验报告.md",
+   "size": 8047
+  },
+  {
+   "path": "docs/梅瓶/梅瓶_彩陶缠枝_实验报告.md",
+   "size": 7103
+  },
+  {
+   "path": "docs/梅瓶/梅瓶_游目读书_实验报告.md",
+   "size": 7319
+  },
+  {
+   "path": "docs/梅瓶/梅瓶_满地协同_实验报告.md",
+   "size": 7372
+  },
+  {
+   "path": "docs/梅瓶/梅瓶_诗画一体_v2_升级报告.md",
+   "size": 8260
+  },
+  {
+   "path": "docs/梅瓶/梅瓶_诗画一体_实验报告.md",
+   "size": 6139
+  },
+  {
+   "path": "docs/梅瓶/梅瓶_诗纹合一_实验报告.md",
+   "size": 6719
+  },
+  {
+   "path": "docs/梅瓶/梅瓶_青花图文瓶_实验报告.md",
+   "size": 8227
+  },
+  {
+   "path": "docs/梅瓶/梅瓶诗画一体_专家会诊与升级路线.md",
+   "size": 40442
+  },
+  {
+   "path": "docs/梅瓶/梅瓶诗画一体_自评自审清单.md",
+   "size": 7503
+  },
+  {
+   "path": "docs/梅瓶/第一章_三渲二浮空岛_实验报告.md",
+   "size": 9224
+  },
+  {
+   "path": "docs/梅瓶/第一章_梅瓶三渲二_实验报告.md",
+   "size": 6960
+  },
+  {
+   "path": "docs/玉壶春/WORKFLOW.md",
+   "size": 10159
+  },
+  {
+   "path": "docs/玉壶春/index.html",
+   "size": 3946
+  },
+  {
+   "path": "docs/玉壶春/v10_磁吸修复报告.md",
+   "size": 8446
+  },
+  {
+   "path": "docs/玉壶春/v11_形纹突破报告.md",
+   "size": 7317
+  },
+  {
+   "path": "docs/玉壶春/v12_三档并存报告.md",
+   "size": 6514
+  },
+  {
+   "path": "docs/玉壶春/v9_专家会诊与精进报告.md",
+   "size": 9640
+  },
+  {
+   "path": "docs/玉壶春/中轴竖带_v15_报告.md",
+   "size": 4933
+  },
+  {
+   "path": "docs/玉壶春/复刻报告.md",
+   "size": 6178
+  },
+  {
+   "path": "docs/玉壶春/平面与立体_还原论.md",
+   "size": 6707
+  },
+  {
+   "path": "docs/玉壶春/环面矢量化_报告.md",
+   "size": 5555
+  },
+  {
+   "path": "docs/玉壶春/纯器版_复刻报告.md",
+   "size": 6750
+  },
+  {
+   "path": "docs/玉壶春/视觉效果谱_报告.md",
+   "size": 5666
+  },
+  {
+   "path": "docs/鸮尊/V13_突破升级报告.md",
+   "size": 6327
+  },
+  {
+   "path": "docs/鸮尊/index.html",
+   "size": 3993
+  },
+  {
+   "path": "docs/鸮尊/妇好鸮尊_复兴完整工作流_v8.md",
+   "size": 10763
+  },
+  {
+   "path": "docs/鸮尊/妇好鸮尊_技术专家会诊与精进_v6.md",
+   "size": 9162
+  },
+  {
+   "path": "docs/鸮尊/妇好鸮尊_模型细节设计会诊_v7.md",
+   "size": 9625
+  },
+  {
+   "path": "docs/鸮尊/矢量诗器_AI流水线v5_报告.md",
+   "size": 5422
+  },
+  {
+   "path": "docs/鸮尊/矢量诗器_书法v4_报告.md",
+   "size": 6170
+  },
+  {
+   "path": "docs/鸮尊/矢量诗器_实验报告.md",
+   "size": 7319
+  },
+  {
+   "path": "docs/鸮尊/矢量诗器_成品v3_报告.md",
+   "size": 5999
+  },
+  {
+   "path": "docs/鸮尊/诗经_商颂_长发_全诗.md",
+   "size": 3939
+  },
+  {
+   "path": "docs/鸮尊/适配器_实测报告.md",
+   "size": 8001
+  },
+  {
    "path": "engine/v12_页面生成.py",
    "size": 22207
   },
@@ -1244,6 +1905,66 @@
   {
    "path": "engine/页面生成_v12.py",
    "size": 53504
+  },
+  {
+   "path": "examples/01_端到端_参考图到成品.md",
+   "size": 6612
+  },
+  {
+   "path": "examples/02_输入资料/AETHER_ISLE_规格.md",
+   "size": 1077
+  },
+  {
+   "path": "examples/02_输入资料/全书目录_毛诗证境.md",
+   "size": 2085
+  },
+  {
+   "path": "examples/02_输入资料/第010课_四支上_讲义.md",
+   "size": 2408
+  },
+  {
+   "path": "examples/03_验收数据/v2_白贴片回归数据.json",
+   "size": 1246
+  },
+  {
+   "path": "examples/03_验收数据/回渲_量化.json",
+   "size": 947
+  },
+  {
+   "path": "examples/03_验收数据/接缝_矢量验收.json",
+   "size": 2927
+  },
+  {
+   "path": "examples/03_验收数据/画质审核_技术数据.json",
+   "size": 4447
+  },
+  {
+   "path": "examples/03_验收数据/视觉效果谱_谱.json",
+   "size": 7715
+  },
+  {
+   "path": "examples/04_关键对照板/01_中轴竖带修复.jpg",
+   "size": 235060
+  },
+  {
+   "path": "examples/04_关键对照板/02_环面矢量化接缝.jpg",
+   "size": 337555
+  },
+  {
+   "path": "examples/04_关键对照板/03_视觉效果谱.jpg",
+   "size": 327492
+  },
+  {
+   "path": "examples/04_关键对照板/04_三档并存.jpg",
+   "size": 286444
+  },
+  {
+   "path": "examples/04_关键对照板/05_形纹突破.jpg",
+   "size": 281025
+  },
+  {
+   "path": "examples/04_关键对照板/06_磁吸修复.jpg",
+   "size": 282102
   },
   {
    "path": "examples/README.md",
@@ -1443,11 +2164,199 @@
   },
   {
    "path": "index.html",
-   "size": 12662
+   "size": 18199
+  },
+  {
+   "path": "md.html",
+   "size": 4723
+  },
+  {
+   "path": "playbook/01_三渲二核心复刻.md",
+   "size": 1130
+  },
+  {
+   "path": "playbook/02_五态上器工作流.md",
+   "size": 1164
+  },
+  {
+   "path": "playbook/03_游目读书与图文同幅.md",
+   "size": 900
+  },
+  {
+   "path": "playbook/04_诗纹合一协同.md",
+   "size": 1168
+  },
+  {
+   "path": "playbook/05_磁吸修复技术.md",
+   "size": 1329
+  },
+  {
+   "path": "playbook/06_环面矢量化.md",
+   "size": 1722
+  },
+  {
+   "path": "playbook/07_螺旋UV相位.md",
+   "size": 1516
+  },
+  {
+   "path": "playbook/08_逆渲染闭环与视觉效果谱.md",
+   "size": 1539
+  },
+  {
+   "path": "playbook/09_专家会诊式精进.md",
+   "size": 1525
+  },
+  {
+   "path": "playbook/10_自检驱动验收.md",
+   "size": 1411
+  },
+  {
+   "path": "playbook/11_画质审核维度.md",
+   "size": 1617
+  },
+  {
+   "path": "playbook/12_复兴方法论_复与兴.md",
+   "size": 1447
+  },
+  {
+   "path": "playbook/13_照片是立体视觉效果之一.md",
+   "size": 1230
+  },
+  {
+   "path": "playbook/README.md",
+   "size": 1903
+  },
+  {
+   "path": "playbook/index.html",
+   "size": 4355
+  },
+  {
+   "path": "prompts/00_用户指令语料.md",
+   "size": 3731
+  },
+  {
+   "path": "prompts/01_AI绘图_三视白描设定稿.md",
+   "size": 1052
+  },
+  {
+   "path": "prompts/02_AI绘图_青花缠枝长卷母本.md",
+   "size": 1351
+  },
+  {
+   "path": "prompts/03_AI绘图_彩陶旋纹满地母本.md",
+   "size": 1432
+  },
+  {
+   "path": "prompts/04_AI绘图_妇好鸮尊设定稿.md",
+   "size": 1052
+  },
+  {
+   "path": "prompts/05_AI绘图_画质硬约束.md",
+   "size": 1967
+  },
+  {
+   "path": "prompts/06_专家会诊_六维度.md",
+   "size": 1437
+  },
+  {
+   "path": "prompts/07_自评自审_检查清单.md",
+   "size": 1595
+  },
+  {
+   "path": "prompts/08_自检断言_生成式提示.md",
+   "size": 1393
+  },
+  {
+   "path": "prompts/README.md",
+   "size": 1284
+  },
+  {
+   "path": "prompts/index.html",
+   "size": 3637
   },
   {
    "path": "requirements.txt",
    "size": 359
+  },
+  {
+   "path": "screenshots/01_中轴_v15_A-B对照板.jpg",
+   "size": 208202
+  },
+  {
+   "path": "screenshots/02_接缝环面矢量化.jpg",
+   "size": 300155
+  },
+  {
+   "path": "screenshots/03_视觉效果谱12格.jpg",
+   "size": 327492
+  },
+  {
+   "path": "screenshots/04_v12三档并存.jpg",
+   "size": 286444
+  },
+  {
+   "path": "screenshots/05_v11形纹突破.jpg",
+   "size": 281025
+  },
+  {
+   "path": "screenshots/06_v10磁吸修复.jpg",
+   "size": 282102
+  },
+  {
+   "path": "screenshots/07_好图回归.jpg",
+   "size": 191684
+  },
+  {
+   "path": "screenshots/08_画质审核修复.jpg",
+   "size": 212406
+  },
+  {
+   "path": "screenshots/09_金乌三翼修复.jpg",
+   "size": 62632
+  },
+  {
+   "path": "screenshots/10_纯器三视图.jpg",
+   "size": 141335
+  },
+  {
+   "path": "screenshots/11_五态大图三视图.jpg",
+   "size": 116141
+  },
+  {
+   "path": "screenshots/12_视觉效果谱面板.jpg",
+   "size": 159857
+  },
+  {
+   "path": "screenshots/13_实时接缝检视.jpg",
+   "size": 125447
+  },
+  {
+   "path": "screenshots/14_v15修复态.jpg",
+   "size": 57164
+  },
+  {
+   "path": "screenshots/15_青花交互验证.jpg",
+   "size": 226132
+  },
+  {
+   "path": "screenshots/16_四态流水线.jpg",
+   "size": 234598
+  },
+  {
+   "path": "screenshots/README.md",
+   "size": 906
+  },
+  {
+   "path": "scripts/mkindex.py",
+   "size": 4677
+  },
+  {
+   "path": "scripts/mkmanifest.py",
+   "size": 2702
+  },
+  {
+   "path": "src/README.md",
+   "size": 1898
   },
   {
    "path": "src/adapt.py",
@@ -1474,8 +2383,76 @@
    "size": 8079
   },
   {
+   "path": "src/index.html",
+   "size": 2838
+  },
+  {
    "path": "src/input_diag.py",
    "size": 7549
+  },
+  {
+   "path": "src/legacy/build_boyin.py",
+   "size": 7047
+  },
+  {
+   "path": "src/legacy/build_sanlv.py",
+   "size": 18592
+  },
+  {
+   "path": "src/legacy/draw_shenglv_all.py",
+   "size": 32643
+  },
+  {
+   "path": "src/legacy/draw_shiwuxian.py",
+   "size": 7207
+  },
+  {
+   "path": "src/legacy/make_daokedao_audio.py",
+   "size": 9855
+  },
+  {
+   "path": "src/legacy/make_index.py",
+   "size": 38389
+  },
+  {
+   "path": "src/legacy/make_index_v2.py",
+   "size": 36077
+  },
+  {
+   "path": "src/legacy/make_index_v3.py",
+   "size": 50694
+  },
+  {
+   "path": "src/legacy/make_song.py",
+   "size": 4620
+  },
+  {
+   "path": "src/legacy/patch_v3.py",
+   "size": 23081
+  },
+  {
+   "path": "src/legacy/render_wav.py",
+   "size": 2953
+  },
+  {
+   "path": "src/legacy/矢量诗器_专家精进.py",
+   "size": 12747
+  },
+  {
+   "path": "src/legacy/矢量诗器_书法字层.py",
+   "size": 8234
+  },
+  {
+   "path": "src/legacy/矢量诗器_成品页生成.py",
+   "size": 44927
+  },
+  {
+   "path": "src/legacy/矢量诗器_描摹上色.py",
+   "size": 14138
+  },
+  {
+   "path": "src/legacy/矢量诗器_资产生成.py",
+   "size": 43759
   },
   {
    "path": "src/make_board_v13.py",
@@ -1486,12 +2463,280 @@
    "size": 4423
   },
   {
+   "path": "src/yuhuchun/WORKFLOW.md",
+   "size": 10159
+  },
+  {
+   "path": "src/yuhuchun/run_workflow.py",
+   "size": 8307
+  },
+  {
+   "path": "src/yuhuchun/v10_磁吸修复报告.md",
+   "size": 8446
+  },
+  {
+   "path": "src/yuhuchun/v10_页面生成.py",
+   "size": 8855
+  },
+  {
+   "path": "src/yuhuchun/v11_形纹突破报告.md",
+   "size": 7317
+  },
+  {
+   "path": "src/yuhuchun/v11_页面生成.py",
+   "size": 13186
+  },
+  {
+   "path": "src/yuhuchun/v12_三档并存报告.md",
+   "size": 6514
+  },
+  {
+   "path": "src/yuhuchun/v12_页面生成.py",
+   "size": 39397
+  },
+  {
+   "path": "src/yuhuchun/v9_专家会诊与精进报告.md",
+   "size": 9640
+  },
+  {
+   "path": "src/yuhuchun/v9_页面生成.py",
+   "size": 11031
+  },
+  {
+   "path": "src/yuhuchun/三视设计线稿.jpg",
+   "size": 367529
+  },
+  {
+   "path": "src/yuhuchun/上色_v10.svg",
+   "size": 235761
+  },
+  {
+   "path": "src/yuhuchun/上色_缠枝菊.svg",
+   "size": 211692
+  },
+  {
+   "path": "src/yuhuchun/中轴竖带_v15_报告.md",
+   "size": 4933
+  },
+  {
+   "path": "src/yuhuchun/书法字_四支.svg",
+   "size": 102914
+  },
+  {
+   "path": "src/yuhuchun/书法字_毛诗.svg",
+   "size": 65063
+  },
+  {
+   "path": "src/yuhuchun/参考图.jpg",
+   "size": 94258
+  },
+  {
+   "path": "src/yuhuchun/回渲_轮廓叠加.png",
+   "size": 15585
+  },
+  {
+   "path": "src/yuhuchun/回渲_量化.json",
+   "size": 947
+  },
+  {
+   "path": "src/yuhuchun/回渲比对.py",
+   "size": 8219
+  },
+  {
+   "path": "src/yuhuchun/复刻_专家精进.py",
+   "size": 5646
+  },
+  {
+   "path": "src/yuhuchun/复刻_资产生成.py",
+   "size": 14234
+  },
+  {
+   "path": "src/yuhuchun/复刻_页面生成.py",
+   "size": 9806
+  },
+  {
+   "path": "src/yuhuchun/复刻报告.md",
+   "size": 6178
+  },
+  {
+   "path": "src/yuhuchun/平面与立体_还原论.md",
+   "size": 6707
+  },
+  {
+   "path": "src/yuhuchun/形纹突破.py",
+   "size": 15186
+  },
+  {
+   "path": "src/yuhuchun/接缝_矢量验收.json",
+   "size": 2927
+  },
+  {
+   "path": "src/yuhuchun/母本_原图展开.jpg",
+   "size": 607267
+  },
+  {
+   "path": "src/yuhuchun/母本_磁吸.jpg",
+   "size": 1013478
+  },
+  {
+   "path": "src/yuhuchun/玉壶春_网格.json",
+   "size": 722610
+  },
+  {
+   "path": "src/yuhuchun/玉壶春_网格_v10.json",
+   "size": 806605
+  },
+  {
+   "path": "src/yuhuchun/玉壶春瓶_v10.obj",
+   "size": 391186
+  },
+  {
+   "path": "src/yuhuchun/玉壶春瓶_模型.obj",
+   "size": 329590
+  },
+  {
+   "path": "src/yuhuchun/环面矢量化.py",
+   "size": 15035
+  },
+  {
+   "path": "src/yuhuchun/环面矢量化_报告.md",
+   "size": 5555
+  },
+  {
+   "path": "src/yuhuchun/矢量诗器_内容.json",
+   "size": 2824
+  },
+  {
+   "path": "src/yuhuchun/矢量诗器_玉壶春·视觉效果谱.html",
+   "size": 14935384
+  },
+  {
+   "path": "src/yuhuchun/磁吸修复.py",
+   "size": 14163
+  },
+  {
+   "path": "src/yuhuchun/素描_v10.svg",
+   "size": 229453
+  },
+  {
+   "path": "src/yuhuchun/素描_缠枝菊.svg",
+   "size": 206188
+  },
+  {
+   "path": "src/yuhuchun/纯器版_复刻报告.md",
+   "size": 6750
+  },
+  {
+   "path": "src/yuhuchun/纯器版_页面生成.py",
+   "size": 18833
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S00.jpg",
+   "size": 49516
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S01.jpg",
+   "size": 30268
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S02.jpg",
+   "size": 30393
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S03.jpg",
+   "size": 43078
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S04.jpg",
+   "size": 27152
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S05.jpg",
+   "size": 20919
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S06.jpg",
+   "size": 20842
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S07.jpg",
+   "size": 21060
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S08.jpg",
+   "size": 19085
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S09.jpg",
+   "size": 23395
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S10.jpg",
+   "size": 16416
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/S11.jpg",
+   "size": 23972
+  },
+  {
+   "path": "src/yuhuchun/视觉效果_样本/谱.json",
+   "size": 7715
+  },
+  {
+   "path": "src/yuhuchun/视觉效果谱_报告.md",
+   "size": 5666
+  },
+  {
+   "path": "src/yuhuchun/视觉效果谱_注入.py",
+   "size": 12782
+  },
+  {
+   "path": "src/yuhuchun/视觉效果谱_采样.py",
+   "size": 10130
+  },
+  {
+   "path": "src/yuhuchun/重建_v10资产.py",
+   "size": 3269
+  },
+  {
+   "path": "src/yuhuchun/页面生成_v10.py",
+   "size": 49914
+  },
+  {
+   "path": "src/yuhuchun/页面生成_v11.py",
+   "size": 52689
+  },
+  {
+   "path": "src/yuhuchun/页面生成_v12.py",
+   "size": 68904
+  },
+  {
+   "path": "src/yuhuchun/页面生成_v9.py",
+   "size": 47084
+  },
+  {
+   "path": "src/yuhuchun/页面生成_派生.py",
+   "size": 42343
+  },
+  {
+   "path": "src/yuhuchun/页面生成_纯器.py",
+   "size": 41752
+  },
+  {
    "path": "tests/e2e_browser.py",
    "size": 6441
   },
   {
+   "path": "tests/test_core.py",
+   "size": 6120
+  },
+  {
    "path": "tests/verify_repo.py",
-   "size": 9806
+   "size": 11962
+  },
+  {
+   "path": "viewer/index.html",
+   "size": 14935384
   }
  ]
 }

@@ -1,59 +1,35 @@
-# -*- coding: utf-8 -*-
-"""咏鹅梅瓶 · 四态生成器
-
-一稿四态，全部由同一套 (u,v) 参数驱动，不靠手描：
-  ① 平面展开线稿   ② 矢量立体线稿   ③ 上色（软件渲染）   ④ 单文件 3D
-
-    python3 src/build.py goose      # 单只鹅试笔
-    python3 src/build.py flat       # ① 平面线稿
-    python3 src/build.py solid      # ② 立体线稿
-    python3 src/build.py color      # ③ 上色
-    python3 src/build.py html       # ④ HTML
-"""
 import os
 import sys
 import math
 import json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))   # 走到仓库根，好 import core
+from core.profile import Profile, MEIPING                     # noqa: E402
+from core.paths import find_asset                              # noqa: E402
+
+ROOT = HERE                       # 本案例目录（不再往上一层猜）
 OUT = os.path.join(ROOT, 'out')
+REF = os.path.join(ROOT, 'ref')
 os.makedirs(OUT, exist_ok=True)
+os.makedirs(REF, exist_ok=True)
 
 # ---------------------------------------------------------------- 器型
-# 梅瓶：小口、短颈、丰肩、长腹渐收、胫部收、足微撇
-PROFILE = [
-    (0.000, 0.041), (0.010, 0.043), (0.022, 0.040), (0.034, 0.035),
-    (0.050, 0.033), (0.068, 0.034), (0.086, 0.040), (0.104, 0.052),
-    (0.124, 0.072), (0.146, 0.100), (0.170, 0.134), (0.196, 0.170),
-    (0.224, 0.202), (0.254, 0.228), (0.286, 0.246), (0.320, 0.257),
-    (0.358, 0.262), (0.400, 0.261), (0.445, 0.255), (0.490, 0.246),
-    (0.535, 0.235), (0.580, 0.222), (0.625, 0.208), (0.670, 0.192),
-    (0.715, 0.175), (0.760, 0.158), (0.800, 0.143), (0.840, 0.130),
-    (0.875, 0.120), (0.905, 0.114), (0.930, 0.114), (0.950, 0.120),
-    (0.968, 0.128), (0.984, 0.132), (1.000, 0.130),
-]
+# 梅瓶：小口、短颈、丰肩、长腹渐收、胫部收、足微撇。
+# 控制点已收进 core.profile.MEIPING，全库共用一份，不再各抄一遍。
 H = 1000.0          # 器高（图纸单位）
-RMAX = 259.0        # 半径 = frac × H；最大 259，高径比约 1.93
+_P = Profile(MEIPING, H=H, name='梅瓶')
+PROFILE = _P.points
+RMAX = 259.0        # 版面留白用的估值（剖面实测峰值 262）；改动它会挪动 ① ② 的版心
 
 
 def r_of(v):
-    """归一化半径 × H。Catmull-Rom 过控制点，保证轮廓无棱、无平段。"""
-    v = min(max(v, 0.0), 1.0)
-    P_ = PROFILE
-    i = 0
-    while i < len(P_) - 2 and v > P_[i + 1][0]:
-        i += 1
-    p0 = P_[max(i - 1, 0)]
-    p1, p2 = P_[i], P_[i + 1]
-    p3 = P_[min(i + 2, len(P_) - 1)]
-    span = p2[0] - p1[0] or 1e-9
-    t = (v - p1[0]) / span
-    t2, t3 = t * t, t * t * t
-    r = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t +
-               (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 +
-               (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
-    return max(r, 0.0) * H
+    return _P.r(v)
+
+
+def asset(name):
+    """按名找素材：先本案例目录（含 ref/），再退仓库 assets/。"""
+    return find_asset(name, near=HERE)
 
 
 # ---------------------------------------------------------------- 线段工具

@@ -1,9 +1,11 @@
 PY := python3
 
-.PHONY: help verify repro8 repro6 baseline boards e2e package
+.PHONY: help verify test-core manifest repro8 repro6 baseline boards e2e package
 
 help:
 	@echo "verify    静态校验整个仓库（不需要浏览器）"
+	@echo "test-core 内核契约测试（剖面/投影/接缝/展平/内嵌）"
+	@echo "manifest  重生成 MANIFEST.json（--check 只比对）"
 	@echo "repro8    从参考图重跑八方梅瓶（正8棱）"
 	@echo "repro6    从参考图重跑六方瓶（正6棱）"
 	@echo "baseline  一键复现 v12 三档基线"
@@ -13,6 +15,12 @@ help:
 
 verify:
 	$(PY) tests/verify_repo.py
+
+test-core:
+	$(PY) tests/test_core.py
+
+manifest:
+	$(PY) scripts/mkmanifest.py
 
 repro8:
 	$(PY) src/adapt_v13.py --ref assets/references/P1_八方梅瓶.jpg --n 8 --out build/八方

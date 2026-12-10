@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## v14.0 · 内核整合（本会话第三轮）
+
+- 新增 `core/` 五模块：`paths`（往上找仓库根 + 按名找素材）· `profile`（Catmull-Rom 剖面）· `svgpath`（path 展平）· `tex`（逆映射 + 接缝 + 着色）· `page`（内嵌 + 占位符强校验 + 零外链自检）
+- 等价性已证：`r(v)` 2001 点逐点相同（最大差 0.0）、`field()` 六组 `array_equal`、`project()` 关着色时逐像素相同
+- `cases/yonge/build.py` 去掉 35 个控制点与 `r_of`，改 `Profile(MEIPING)`；`ROOT` 改本案例目录，**修掉搬仓后 `OUT/REF` 指到上一层的错位**（原脚本在仓库里跑不起来）
+- `cases/yonge/build_ai.py` 删 90 行贴图内核改 `Projector` 薄封装；母本改按名解析（png/jpg 都认，原先写死 .png 而仓库是 .jpg）
+- `cases/yonge/geo.py` 由 149 行降为 16 行转发层，`geo.flatten` 仍可用
+- 修 `wrap_blend` 默认参数在定义时被绑死成 150 的 bug：数理版 `WRAP=16` 此前实际按 150 淡化，横向压掉 7%；`02_立体线稿`/`03_上色` 据此重出，`01_平面线稿` 字节不变可作对照
+- 修 `bulge()` 只数导数变号把圈足微撇当作第二个鼓（梅瓶误判多鼓器）→ 改按突出度 >5% 计峰
+- 修 `page.PLACEHOLDER` 正则 `{2,}` 漏检单字母键 `__A__` → 放宽到 `*`，`__THREE__` 走白名单
+- 新增 `scripts/mkmanifest.py`（MANIFEST 由生成取代手写，`--check` 只比对）；清单 372 → 682，校验唯一红灯熄灭
+- 新增 `tests/test_core.py` 29 条契约；`tests/verify_repo.py` 增 `[8] core 内核整合` 十项
+- `.gitignore` 增加 `out/`、`out_math/`、`_solid_raster.png`（重跑中间物）
+
 ## v13.0 · 复杂器形突破（本会话第二轮）
 
 - 采样 26 → 48；网格 7200 → 13536 顶点

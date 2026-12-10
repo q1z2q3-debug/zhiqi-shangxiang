@@ -23,11 +23,11 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import build as B
 
 ROOT = B.ROOT
-REF = os.path.join(ROOT, 'ref')
+REF = B.REF          # 生成的面板与母本同放 cases/yonge/ref/
 
 W, H = 2400, 1200
 S = 2
