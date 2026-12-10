@@ -26,7 +26,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import mesh as CORE_MESH  # noqa: E402
+from core import mesh as CORE_MESH, ink as CORE_INK  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -189,91 +189,20 @@ STOPS = np.array([C0, C1, C2, C3, C4])
 
 
 def ink_to_rgb(t):
-    t = np.clip(t, 0, 1) * 4.0
-    i = np.clip(np.floor(t).astype(int), 0, 3)
-    a = (t - i)[..., None]
-    return STOPS[i] * (1 - a) + STOPS[i + 1] * a
+    """青料浓度 → RGB。实体在 core.ink。"""
+    return CORE_INK.ink_to_rgb(t)
 
 
 def unwrap(img, M, mode='rich'):
-    """可见半圈圆柱反投影 → 逐行平场 → 青料重着色 → 整圈周期 + 相位磁吸"""
-    h, w = img.shape[:2]
-    ya, yb, cx, rad = M['ya'], M['yb'], M['cx'], M['rad']
-    b, g, r = cv2.split(img.astype(np.float32))
-    lum = 0.299 * r + 0.587 * g + 0.114 * b
-    HALF = W // 2
-    out = np.zeros((H_OUT, HALF, 3), np.float32)
-    dens = np.zeros(H_OUT, np.float32)
+    """圆柱档：可见半圈反投影 → 整圈贴图。实体在 core.ink。
 
-    # 第一遍：逐行白釉基准，再沿 v 做长尺度平滑，消除逐行跳变造成的水平波纹
-    whites = np.zeros(H_OUT, np.float32)
-    for j in range(H_OUT):
-        f = j / (H_OUT - 1.0)
-        yy = int(round(ya + f * (yb - ya))); yy = max(ya + 1, min(yb - 1, yy))
-        rr = max(3.0, float(rad[yy])); ccx = float(cx[yy])
-        xl = int(max(0, ccx - rr)); xr = int(min(w, ccx + rr))
-        if xr - xl >= 8:
-            whites[j] = max(float(np.percentile(lum[yy, xl:xr], 88)), 120.0)
-        else:
-            whites[j] = 200.0
-    whites = cv2.GaussianBlur(whites.reshape(-1, 1).astype(np.float32), (1, 61), 0).ravel()
-
-    for j in range(H_OUT):
-        f = j / (H_OUT - 1.0)
-        yy = int(round(ya + f * (yb - ya)))
-        yy = max(ya + 1, min(yb - 1, yy))
-        rr = max(3.0, float(rad[yy]))
-        ccx = float(cx[yy])
-        xl = int(max(0, ccx - rr)); xr = int(min(w, ccx + rr))
-        if xr - xl < 8:
-            continue
-        rowlum = lum[yy, xl:xr]
-        white = float(whites[j])
-        # 圆柱反投影：u→θ→x
-        uu = (np.arange(HALF) + 0.5) / HALF
-        theta = (uu - 0.5) * math.pi
-        xx = np.clip(np.rint(ccx + rr * np.sin(theta)).astype(int), xl, xr - 1)
-        li = lum[yy, xx]
-        bi = b[yy, xx]; gi = g[yy, xx]; ri = r[yy, xx]
-        dark = np.clip((white - li) / (white * 0.78), 0, 1)
-        blue = np.clip((bi - ri - 10.0) / 62.0, 0, 1) + np.clip((bi - gi - 6.0) / 90.0, 0, 1)
-        blue = np.clip(blue, 0, 1)
-        ink = np.clip(0.82 * dark + 0.95 * blue, 0, 1)
-        # 圆柱反投影在最侧缘（|θ|→π/2）透视压缩最重，会把花叶拉成横条：
-        # 侧缘 10% 渐隐成白釉留白，折点本就在 90°/270°，正面看不到
-        edge = np.clip((0.5 - np.abs(uu - 0.5)) / 0.10, 0, 1)
-        edge = edge * edge * (3 - 2 * edge)
-        ink = ink * (0.14 + 0.86 * edge)
-        if mode == 'calm':                     # 校准档：平场更强、青料略收
-            white2 = float(whites[j]) * 1.02
-            dark = np.clip((white2 - li) / (white2 * 0.86), 0, 1)
-            ink = np.clip(0.72 * dark + 0.86 * blue, 0, 1) * 0.96
-        # 瓶口内壁在照片里常是暗青，反投影后会压成整条深蓝带：
-        # 口沿段渐弱回白釉，只留细弦纹（真实梅瓶口沿亦然）
-        if f < 0.065:
-            ink = ink * (0.30 + 0.70 * (f / 0.065))
-        out[j] = ink_to_rgb(ink)
-        dens[j] = float(ink.mean())
-
-    # 整圈：可见半圈 + 其镜像。col0 与 col2047 都是 half 的侧缘列，
-    # 端点天然相同；镜像折点落在 u=0.5/1.0（90°/270° 侧缘），正面看不到。
-    full = np.concatenate([out, out[:, ::-1]], axis=1)
-    # 纵向轻度平场（去展柜侧光的低频）
-    rowmean = full.mean(axis=(1, 2), keepdims=True)
-    full = np.clip(full - (rowmean - rowmean.mean()) * 0.18, 0, 255)
-
-    # 相位吸附：镜像拼接后端点已相同，k=0；仍扫一遍列能量作校验
-    half = full[:, :HALF].astype(np.float32)
-    e = np.abs(np.diff(half, axis=1)).mean(axis=(0, 2))
-    e = np.concatenate([e, [np.abs(half[:, 0] - half[:, -1]).mean()]])
-    k = 0
-    seam = float(np.abs(full[:, 0] - full[:, -1]).mean())
-    inner = float(np.abs(np.diff(full.astype(np.float32), axis=1)).mean())
-
-    img_out = Image.fromarray(np.clip(full, 0, 255).astype(np.uint8), 'RGB')
-    return img_out, dict(dens=dens, seam=seam, inner=inner, phase=k,
-                         col_energy_min=round(float(e.min()), 4),
-                         gradient_ratio=round(seam / max(inner, 1e-6), 4))
+    口径与本文件旧实现逐字节一致：侧缘渐隐 0.10 宽、底值 0.14、不开折点羽化。
+    v13 用的是 0.04 / 0.45 + 羽化，两者展开图观感不同 —— 没测出哪套更好之前不擅自
+    统一（实测中线凸起：本档 +1.7%，v13 档 +10.6%），留作待定项。
+    """
+    return CORE_INK.half_cylinder_unwrap(img, M, mode=mode, W=W, H_OUT=H_OUT,
+                                        edge_soft=0.10, edge_base=0.14,
+                                        seam_feather=0.0)
 
 
 def bands_from_density(dens):
