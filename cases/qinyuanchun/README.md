@@ -12,8 +12,15 @@
 
     python3 cases/qinyuanchun/build.py
 
-母本 `ref/qinyuanchun_ai.jpg`。第一版 AI 母本红只占 1.79%，上器后釉里红几乎看不见，
-遂用 image_edit 在原构图不变的前提下把红提到约 15%（红像素占比实测），青花留住积雪与远山。
+## 母本两版
+
+| 版本 | 文件 | 红像素占比 | 结论 |
+|---|---|---|---|
+| 一版（采用） | `ref/qinyuanchun_ai.jpg` | 1.79% | 蓝为主，红只落在行旅衣袍、红梅、窗棂上，点状。用户定为正式稿。 |
+| 二版（另存，存疑） | `ref/qinyuanchun_ai_v2_红加重.jpg` | 14.91% | 用 image_edit 把山体阴面改成暗枣红大面劈皴。红够重，但青花的清冷气被压掉，未采用。 |
+
+两版构图、山峦、长城、冰河与人物位置一致，只差釉里红的用量。二版留档不销毁，
+换回它只需 `cp ref/qinyuanchun_ai_v2_红加重.jpg ref/qinyuanchun_ai.jpg` 再重跑。
 
 | 文件 | 说明 |
 |---|---|
