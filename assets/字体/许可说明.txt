@@ -1,0 +1,38 @@
+Ma Shan Zheng / 马善政毛笔楷书
+================================
+
+来源：Google Fonts
+  https://fonts.google.com/specimen/Ma+Shan+Zheng
+  https://github.com/google/fonts/tree/main/ofl/mashanzheng
+
+本文件 MaShanZheng-Regular.ttf 取自 Google Fonts CDN：
+  https://fonts.gstatic.com/s/mashanzheng/v18/NaPecZTRCLxvwo41b4gvzkXaRMQ.ttf
+
+许可：SIL Open Font License 1.1 (OFL-1.1)
+  https://openfontlicense.org/
+  https://scripts.sil.org/OFL
+
+允许：使用、研究、修改、再分发、嵌入（包括网页内嵌与软件捆绑），
+      可商用，无需付费；字体本身不得单独售卖。
+保留：字体名称、版权声明与许可文本须随字体保留。
+免责：字体按「现状」提供，无担保。
+
+在本项目中的用法
+----------------
+矢量诗器 v4 用 fontTools 从该字体提取汉字轮廓为 SVG <path>，
+内嵌进两个 HTML 成品页；页面运行时不再加载 TTF，也不依赖系统字体。
+字形轮廓属于字体衍生作品，随页面分发时同样遵守 OFL-1.1。
+
+同目录曾下载但本版未使用的三款（同为 Google Fonts / OFL）：
+  ZhiMangXing-Regular.ttf  志莽行书
+  LongCang-Regular.ttf     龙藏体
+  LiuJianMaoCao-Regular.ttf 刘建毛草
+四款 cmap 相同（7015 字），均缺「厖 娀 戁 絿」，
+故本版只采用字形最端正的 Ma Shan Zheng，其余不打包。
+
+补字说明
+--------
+《商颂·长发》中「厖 娀 戁 絿」四字不在上述字库内，
+以思源宋体（Source Han Serif SC，SIL OFL 1.1）轮廓书法化补入：
+轮廓低频抖动 + 双轮廓叠墨 + 圆角加粗 + 轻微倾斜。
+仍为纯 SVG path，不引入位图。详见《矢量诗器_书法v4_报告.md》。
