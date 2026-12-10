@@ -231,6 +231,28 @@ def main():
     chk('def wrap_blend' in ai_src and 'core.tex' in ai_src,
         'build_ai 的贴图内核已指向 core.tex')
 
+    # 引擎轨三份车削实现必须是薄封装：一旦有人把函数体抄回来，这里立刻红
+    for f, fns in [('src/adapt.py', ['lathe']),
+                   ('src/adapt_v13.py', ['lathe', 'lathe_facet']),
+                   ('src/facet_proto.py', ['lathe_facet'])]:
+        src = rd(f)
+        thin = True
+        for fn in fns:
+            i = src.find('def %s(' % fn)
+            if i < 0:
+                thin = False
+                break
+            ends = [k for k in (src.find('\ndef ', i + 5),
+                                src.find('\n# ', i + 5),
+                                src.find('\n\n\n', i + 5)) if k > 0]
+            j = min(ends) if ends else len(src)
+            body = src[i:j]
+            if 'CORE_MESH' not in body or len(body.splitlines()) > 6:
+                thin = False
+                break
+        chk(thin, '%s 车削只剩薄封装' % f, fns)
+    chk(rd('core/mesh.py').count('def ') >= 6, 'core.mesh 提供六件（含 OBJ 导出）')
+
     print('\n' + '=' * 68)
     print('PASS %d · FAIL %d' % (len(OK), len(FAIL)))
     if FAIL:

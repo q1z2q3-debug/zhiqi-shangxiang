@@ -25,6 +25,8 @@ import os, sys, math, json, argparse
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core import mesh as CORE_MESH  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -360,65 +362,12 @@ def vectorize(jpg, tag, limit=1500):
 
 
 def lathe(fs, rh, bulge=0.0):
-    prof = []
-    for i, f in enumerate(fs):
-        r = float(rh[i])
-        if bulge:
-            # 观感档：腹段微鼓（平滑 bump，端点不动）
-            t = max(0.0, 1.0 - abs(f - 0.52) / 0.36)
-            r *= 1.0 + bulge * (t * t * (3 - 2 * t))
-        y = Y_TOP - f * HM
-        prof.append((y, r * HM))
-    cum = [0.0]
-    for a, b in zip(prof, prof[1:]):
-        cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-    TOT = cum[-1]
-    pos, nrm, uv, part = [], [], [], []
-
-    # prof 的 y 从口(Y_TOP)到足(Y_BOT)是【递减】的，插值必须按 min/max 取区间
-    ymax, ymin = prof[0][0], prof[-1][0]
-    def R_at(y):
-        if y >= ymax: return prof[0][1]
-        if y <= ymin: return prof[-1][1]
-        for a, b in zip(prof, prof[1:]):
-            lo, hi = min(a[0], b[0]), max(a[0], b[0])
-            if lo <= y <= hi:
-                t = (y - a[0]) / (b[0] - a[0])
-                return a[1] + (b[1] - a[1]) * t
-        return 1.0
-
-    for j, (a, b) in enumerate(zip(prof, prof[1:])):
-        v0, v1 = cum[j] / TOT, cum[j + 1] / TOT
-        for i in range(SEG):
-            t0, t1 = 2 * math.pi * i / SEG, 2 * math.pi * (i + 1) / SEG
-            u0, u1 = i / SEG, (i + 1) / SEG
-
-            def P(t, y):
-                rr = R_at(y)
-                return (rr * math.sin(t), y, rr * math.cos(t))
-
-            p00, p10, p11, p01 = P(t0, a[0]), P(t1, a[0]), P(t1, b[0]), P(t0, b[0])
-            # 绕序与 v12 反向壳描边一致：每个三角形后两顶点交换，
-            # 否则 cullFace(FRONT) 会保留壳的正面，整只瓶只剩描边色
-            for px, pu in [(p00, (u0, v0)), (p11, (u1, v1)), (p10, (u1, v0)),
-                           (p00, (u0, v0)), (p01, (u0, v1)), (p11, (u1, v1))]:
-                n = [px[0], 0.45, px[2]]
-                L = math.sqrt(sum(x * x for x in n)) or 1.0
-                n = [x / L for x in n]
-                pos.extend(px); nrm.extend(n); uv.extend(pu); part.append(0)
-    return dict(pos=pos, nrm=nrm, uv=uv, part=part,
-                verts=len(pos) // 3, faces=len(pos) // 9), prof
+    """圆器车削。实体已移入 core.mesh（见其模块注释的两条口径）。"""
+    return CORE_MESH.revolution(fs, rh, SEG, Y_TOP, HM, bulge)
 
 
 def write_obj(M, path, name):
-    L = ['# 适配器实测 lathe · ' + name, 'o ' + name]
-    for i in range(0, len(M['pos']), 3):
-        L.append('v %.5f %.5f %.5f' % tuple(M['pos'][i:i + 3]))
-    for i in range(0, len(M['nrm']), 3):
-        L.append('vn %.4f %.4f %.4f' % tuple(M['nrm'][i:i + 3]))
-    for i in range(0, len(M['uv']), 2):
-        L.append('vt %.5f %.5f' % tuple(M['uv'][i:i + 2]))
-    open(path, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    return CORE_MESH.write_obj(M, path, name)
 
 
 def make_sheet(M, ref, out, n=0):
@@ -537,51 +486,9 @@ def detect_facets(img, M):
 # V13 · 正 n 边形横截面 lathe（面恒定法线 + UV 按面分区）
 # ════════════════════════════════════════════════════════════════
 def lathe_facet(fs, rh, n, bulge=0.0):
-    prof = []
-    for i, f in enumerate(fs):
-        r = float(rh[i])
-        if bulge:
-            t = max(0.0, 1.0 - abs(f - 0.52) / 0.36)
-            r *= 1.0 + bulge * (t * t * (3 - 2 * t))
-        prof.append((Y_TOP - f * HM, r * HM))
-    cum = [0.0]
-    for a, b in zip(prof, prof[1:]):
-        cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-    TOT = cum[-1]; ymax, ymin = prof[0][0], prof[-1][0]
-    def R_at(y):
-        if y >= ymax: return prof[0][1]
-        if y <= ymin: return prof[-1][1]
-        for a, b in zip(prof, prof[1:]):
-            lo, hi = min(a[0], b[0]), max(a[0], b[0])
-            if lo <= y <= hi:
-                return a[1] + (b[1] - a[1]) * ((y - a[0]) / (b[0] - a[0]))
-        return 1.0
-    sector, half = 2 * math.pi / n, math.pi / n
-    SEGF = SEG if SEG % n == 0 else n * (SEG // n + 1)
-    pos, nrm, uv, part = [], [], [], []
-    for j, (a, b) in enumerate(zip(prof, prof[1:])):
-        v0, v1 = cum[j] / TOT, cum[j + 1] / TOT
-        for i in range(SEGF):
-            t0, t1 = 2*math.pi*i/SEGF, 2*math.pi*(i+1)/SEGF
-            tm = (t0 + t1) * 0.5
-            k = int(math.floor((tm + half) / sector))
-            nx, nz = math.sin(k*sector), math.cos(k*sector)
-            LL = math.sqrt(nx*nx + 0.2025 + nz*nz)
-            NN = [nx/LL, 0.45/LL, nz/LL]
-            def P(t, y):
-                ph = t - k*sector
-                rr = R_at(y) * math.cos(half) / max(math.cos(ph), 1e-6)
-                return (rr*math.sin(t), y, rr*math.cos(t))
-            def U(t):
-                return ((k % n) + (t - k*sector + half) / sector) / n
-            p00, p10 = P(t0, a[0]), P(t1, a[0])
-            p11, p01 = P(t1, b[0]), P(t0, b[0])
-            u0, u1 = U(t0), U(t1)
-            for px, pu in [(p00,(u0,v0)),(p11,(u1,v1)),(p10,(u1,v0)),
-                           (p00,(u0,v0)),(p01,(u0,v1)),(p11,(u1,v1))]:
-                pos.extend(px); nrm.extend(NN); uv.extend(pu); part.append(0)
-    return dict(pos=pos, nrm=nrm, uv=uv, part=part,
-                verts=len(pos)//3, faces=len(pos)//9, n=n, seg=SEGF)
+    """正 n 棱车削（面恒定法线 + 弧长补偿）。实体已移入 core.mesh。"""
+    info, _ = CORE_MESH.faceted(fs, rh, n, SEG, Y_TOP, HM, bulge)
+    return info
 
 
 # ════════════════════════════════════════════════════════════════

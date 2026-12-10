@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 683,
- "total_bytes": 310144596,
+ "files": 684,
+ "total_bytes": 310147665,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 3795
+   "size": 4517
   },
   {
    "path": "CONTRIBUTING.md",
@@ -48,7 +48,7 @@
   },
   {
    "path": "MANIFEST.json",
-   "size": 53799
+   "size": 53914
   },
   {
    "path": "Makefile",
@@ -1511,6 +1511,10 @@
    "size": 844
   },
   {
+   "path": "core/mesh.py",
+   "size": 5419
+  },
+  {
    "path": "core/page.py",
    "size": 2827
   },
@@ -1672,7 +1676,7 @@
   },
   {
    "path": "docs/07-内核整合.md",
-   "size": 4923
+   "size": 6445
   },
   {
    "path": "docs/README.md",
@@ -2360,11 +2364,11 @@
   },
   {
    "path": "src/adapt.py",
-   "size": 27902
+   "size": 25663
   },
   {
    "path": "src/adapt_v13.py",
-   "size": 41007
+   "size": 36925
   },
   {
    "path": "src/board.py",
@@ -2380,7 +2384,7 @@
   },
   {
    "path": "src/facet_proto.py",
-   "size": 8079
+   "size": 6509
   },
   {
    "path": "src/index.html",
@@ -2728,11 +2732,11 @@
   },
   {
    "path": "tests/test_core.py",
-   "size": 6120
+   "size": 8312
   },
   {
    "path": "tests/verify_repo.py",
-   "size": 11962
+   "size": 12952
   },
   {
    "path": "viewer/index.html",

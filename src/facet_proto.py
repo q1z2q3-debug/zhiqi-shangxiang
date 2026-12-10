@@ -7,9 +7,11 @@ r"""
 本原型：横截面改为正 n 边形，半径按角度调制，法线按「面」恒定，
         UV 按面分区（每面 1/n），导出与适配器同格式网格 JSON。
 """
-import os, math, json
+import os, sys, math, json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core import mesh as CORE_MESH  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -44,45 +46,13 @@ def R_at(y):
     return 1.0
 
 def lathe_facet(n):
-    """正 n 边形横截面；SEG=48 对 n=8/6 均整除，棱正好落在段边界"""
-    sector = 2 * math.pi / n
-    half = math.pi / n
-    pos, nrm, uv, part = [], [], [], []
-    for j, (a, b) in enumerate(zip(prof, prof[1:])):
-        v0, v1 = cum[j]/TOT, cum[j+1]/TOT
-        for i in range(SEG):
-            t0, t1 = 2*math.pi*i/SEG, 2*math.pi*(i+1)/SEG
-            tm = (t0 + t1) * 0.5
-            k = math.floor((tm + half) / sector)
-            # 面法线：同一面内恒定，不随角度变 → 平面明暗
-            nx, nz = math.sin(k*sector), math.cos(k*sector)
-            L = math.sqrt(nx*nx + 0.45*0.45 + nz*nz)
-            NN = [nx/L, 0.45/L, nz/L]
-            def P(t, y):
-                phi = t - k*sector
-                rr = R_at(y) * math.cos(half) / max(math.cos(phi), 1e-6)
-                return (rr*math.sin(t), y, rr*math.cos(t))
-            def U(t):
-                return ((k % n) + (t - k*sector + half)/sector) / n
-            p00, p10 = P(t0, a[0]), P(t1, a[0])
-            p11, p01 = P(t1, b[0]), P(t0, b[0])
-            u0, u1 = U(t0), U(t1)
-            # 绕序与引擎反向壳描边一致
-            for px, pu in [(p00,(u0,v0)),(p11,(u1,v1)),(p10,(u1,v0)),
-                           (p00,(u0,v0)),(p01,(u0,v1)),(p11,(u1,v1))]:
-                pos.extend(px); nrm.extend(NN); uv.extend(pu); part.append(0)
-    return dict(pos=pos, nrm=nrm, uv=uv, part=part,
-                verts=len(pos)//3, faces=len(pos)//9, n=n)
+    """正 n 棱车削。实体已移入 core.mesh。"""
+    info, _ = CORE_MESH.faceted(fs, rh, n, SEG, Y_TOP, HM, 0.0)
+    return info
+
 
 def write_obj(G, path, name):
-    L = ['# 棱角原型 · ' + name, 'o ' + name]
-    for i in range(0, len(G['pos']), 3):
-        L.append('v %.5f %.5f %.5f' % tuple(G['pos'][i:i+3]))
-    for i in range(0, len(G['nrm']), 3):
-        L.append('vn %.5f %.5f %.5f' % tuple(G['nrm'][i:i+3]))
-    for i in range(0, len(G['uv']), 2):
-        L.append('vt %.5f %.5f' % tuple(G['uv'][i:i+2]))
-    open(path, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    return CORE_MESH.write_obj(G, path, name)
 
 def main():
     out = {}

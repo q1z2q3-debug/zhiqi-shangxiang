@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO)
 
-from core import profile as CP, tex as CT, svgpath as CS, page as CG, paths as CPa
+from core import profile as CP, tex as CT, svgpath as CS, page as CG, paths as CPa, mesh as CM
 
 OK, FAIL = 0, 0
 
@@ -126,8 +126,42 @@ def main():
     except ValueError:
         chk(True, '零外链自检生效')
 
-    # 6) 根定位
-    print('\n[6] paths · 根定位')
+    # 6) 网格
+    print('\n[6] mesh · 车削与正 n 棱')
+    fs = [0.0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0]
+    rh = [0.06, 0.07, 0.14, 0.22, 0.20, 0.13, 0.10, 0.11]
+    M, prof = CM.revolution(fs, rh, 48, 1.38, 3.72, 0.0)
+    chk(M['verts'] == 6 * 48 * (len(fs) - 1), '圆器顶点 = 6·SEG·(段数)',
+        '%d / %d' % (M['verts'], 6 * 48 * (len(fs) - 1)))
+    chk(M['faces'] == 2 * 48 * (len(fs) - 1), '三角面数 = 2·SEG·(段数)', M['faces'])
+    x0, y0, z0, x1, y1, z1 = CM.bbox(M)
+    chk(abs(abs(x0) - abs(x1)) < 1e-9 and abs(abs(z0) - abs(z1)) < 1e-9,
+        '包围盒左右对称（绕 Y 轴回转）', (round(x1, 3), round(z1, 3)))
+    chk(abs(prof[0][0] - 1.38) < 1e-9 and abs(prof[-1][0] - (1.38 - 3.72)) < 1e-9,
+        '剖面首尾高度 = Y_TOP / Y_TOP−HM', (round(prof[0][0], 2), round(prof[-1][0], 2)))
+    F8, _ = CM.faceted(fs, rh, 8, 48, 1.38, 3.72, 0.0)
+    chk(F8['seg'] == 48 and F8['n'] == 8, '正 8 棱 SEG=48 整除（棱落段边界）', (F8['n'], F8['seg']))
+    F7, _ = CM.faceted(fs, rh, 7, 48, 1.38, 3.72, 0.0)
+    chk(F7['seg'] == 49, '不整除时 SEG 上取整到 7 的倍数', F7['seg'])
+    # 面法线恒定：同一扇面的法线只取 n 种
+    nn = {(round(F8['nrm'][i], 6), round(F8['nrm'][i + 2], 6))
+          for i in range(0, len(F8['nrm']), 3)}
+    chk(len(nn) == 8, '法线按面恒定（8 种，不随角度渐变化圆）', len(nn))
+    # 绕序：相邻三个顶点必须成右手三角面（否则反向壳把正面剔掉）
+    p0, p1, p2 = (M['pos'][0:3], M['pos'][3:6], M['pos'][6:9])
+    ax = [(p1[i] - p0[i]) for i in range(3)]
+    bx = [(p2[i] - p0[i]) for i in range(3)]
+    cr = [ax[1] * bx[2] - ax[2] * bx[1], ax[2] * bx[0] - ax[0] * bx[2], ax[0] * bx[1] - ax[1] * bx[0]]
+    chk(abs(sum(v * v for v in cr)) > 0, '首三角非退化（绕序与反向壳一致）', round(cr[0], 5))
+    import tempfile
+    tp = os.path.join(tempfile.mkdtemp(), 'm.obj')
+    CM.write_obj(M, tp, '测试')
+    txt = open(tp, encoding='utf-8').read()
+    chk(txt.count('\nv ') == M['verts'] and txt.count('\nvn ') == M['verts']
+        and txt.count('\nvt ') == M['verts'], 'OBJ 三段行数 = 顶点数', M['verts'])
+
+    # 7) 根定位
+    print('\n[7] paths · 根定位')
     chk(CPa.REPO == REPO, 'REPO 指向仓库根', CPa.REPO.split('/')[-1])
     deep = os.path.join(REPO, 'cases', 'yonge', 'math')
     chk(CPa.repo_root(deep) == REPO, '从 cases/yonge/math 往上也能找对')
