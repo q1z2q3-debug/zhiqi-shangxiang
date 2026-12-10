@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1069,
- "total_bytes": 841685049,
+ "files": 1072,
+ "total_bytes": 842234934,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -48,11 +48,11 @@
   },
   {
    "path": "MANIFEST.json",
-   "size": 86912
+   "size": 86971
   },
   {
    "path": "Makefile",
-   "size": 2045
+   "size": 2088
   },
   {
    "path": "README.md",
@@ -772,7 +772,15 @@
   },
   {
    "path": "cases/hulu/06_七子记.html",
-   "size": 335939
+   "size": 591121
+  },
+  {
+   "path": "cases/hulu/07_七子记封面.webp",
+   "size": 191212
+  },
+  {
+   "path": "cases/hulu/07_七子记封面_小.webp",
+   "size": 63174
   },
   {
    "path": "cases/hulu/README.md",
@@ -3696,7 +3704,7 @@
   },
   {
    "path": "index.html",
-   "size": 775404
+   "size": 811751
   },
   {
    "path": "md.html",
@@ -3880,7 +3888,11 @@
   },
   {
    "path": "scripts/mkhome.py",
-   "size": 19191
+   "size": 19954
+  },
+  {
+   "path": "scripts/mkhulu_cover.py",
+   "size": 3105
   },
   {
    "path": "scripts/mkindex.py",

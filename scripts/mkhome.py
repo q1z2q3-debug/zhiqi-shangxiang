@@ -92,7 +92,7 @@ h2{font-size:clamp(22px,3vw,28px);letter-spacing:.1em;margin:0 0 12px;font-weigh
 .links a span.m{color:var(--sub);font-size:12px;white-space:nowrap}
 .links a:hover{color:var(--gold)}
 /* grid cards */
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(216px,1fr))}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .c{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:hidden;
   display:flex;flex-direction:column;transition:.18s}
 .c:hover{transform:translateY(-2px);border-color:#c9b995;box-shadow:0 8px 22px -14px #6b5a34}
@@ -101,6 +101,13 @@ h2{font-size:clamp(22px,3vw,28px);letter-spacing:.1em;margin:0 0 12px;font-weigh
 .c h3{margin:0 0 3px;font-size:15px;letter-spacing:.06em}
 .c p{margin:0;font-size:11.5px;color:var(--sub);line-height:1.75}
 .c .k{margin-top:6px;font-size:10.5px;color:#95a3b2;letter-spacing:.02em}
+.strip{display:block;margin-top:24px;border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;background:#fffdf7;position:relative}
+.strip img{display:block;width:100%;height:auto}
+.strip .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding:12px 16px 14px;
+  border-top:1px solid var(--line2)}
+.strip b{font-size:15px;letter-spacing:.12em}
+.strip i{font-style:normal;font-size:11.5px;color:var(--sub)}
 /* tracks */
 .tracks{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .tr{border:1px solid var(--line);border-radius:12px;background:#fffdf7;padding:20px 22px}
@@ -237,8 +244,6 @@ def main():
          '曼陀罗 · 中', '八瓣放射，三朵团花', '接缝 0.81'),
         ('cases/hulu/04_上器.png', 'cases/hulu/03_%E8%91%AB%E8%8A%A6%E5%A8%83.html',
          '葫芦瓶 · 七子', '口朝上，双鼓按 φ 反推', '接缝 0.96'),
-        ('cases/hulu/04_上器.png', 'cases/hulu/06_%E4%B8%83%E5%AD%90%E8%AE%B0.html',
-         '七子记', '每 52° 一张，绕器一周', '七角度'),
         ('cases/yonge/03_上色.png', 'cases/yonge/04_%E5%92%8F%E9%B9%85%E6%A2%85%E7%93%B6.html',
          '咏鹅梅瓶', 'AI 白描母本 → 矢量 → 上色 → 上器', '四态'),
         ('cases/xiaoqiao/04_上器.png', 'cases/xiaoqiao/03_%E5%B0%8F%E6%A1%A5%E6%B5%81%E6%B0%B4%E4%BA%BA%E5%AE%B6.html',
@@ -251,7 +256,16 @@ def main():
             continue
         H.append(card(quote(unquote(href)), title, meta, thumb(os.path.join(ROOT, img),
                                                box=(520, 760), crop='vase'), key))
-    H.append('</div></div></section>')
+    H.append('</div>')
+    cover = os.path.join(ROOT, 'cases/hulu/07_七子记封面_小.webp')
+    if os.path.exists(cover):
+        H.append('<a class="strip" href="%s">'
+                 '<img alt="七子记 · 封面" src="%s">'
+                 '<span class="t"><b>七子记</b>'
+                 '<i>一藤七瓜，一瓜一子 · 绕器七角度 · 每 52° 一帧</i></span></a>'
+                 % (quote('cases/hulu/06_七子记.html'),
+                    wide(cover, box=(1400, 560))))
+    H.append('</div></section>')
 
     # 四 · 三条轨
     H.append('<section id="tracks"><div class="w">')
