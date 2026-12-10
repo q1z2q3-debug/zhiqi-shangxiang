@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 749,
- "total_bytes": 462139867,
+ "files": 836,
+ "total_bytes": 624752238,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -48,7 +48,7 @@
   },
   {
    "path": "MANIFEST.json",
-   "size": 58847
+   "size": 58848
   },
   {
    "path": "Makefile",
@@ -956,7 +956,7 @@
   },
   {
    "path": "cases/patterns/metrics.json",
-   "size": 1526
+   "size": 2002
   },
   {
    "path": "cases/patterns/spec.json",
@@ -1005,6 +1005,354 @@
   {
    "path": "cases/patterns/yunchuan/ref/master.jpg",
    "size": 4166958
+  },
+  {
+   "path": "cases/qinghua/README.md",
+   "size": 9315
+  },
+  {
+   "path": "cases/qinghua/index.html",
+   "size": 2972
+  },
+  {
+   "path": "cases/qinghua/manifest.json",
+   "size": 9293
+  },
+  {
+   "path": "cases/qinghua/svg/index.html",
+   "size": 1856
+  },
+  {
+   "path": "cases/qinghua/svg/上色/01_折枝花果.svg",
+   "size": 1472749
+  },
+  {
+   "path": "cases/qinghua/svg/上色/02_博古清供.svg",
+   "size": 1577283
+  },
+  {
+   "path": "cases/qinghua/svg/上色/03_缠枝花卉.svg",
+   "size": 1366105
+  },
+  {
+   "path": "cases/qinghua/svg/上色/04_岁寒四友.svg",
+   "size": 1307966
+  },
+  {
+   "path": "cases/qinghua/svg/上色/05_禽鸟鱼藻.svg",
+   "size": 1526455
+  },
+  {
+   "path": "cases/qinghua/svg/上色/06_龙凤瑞兽.svg",
+   "size": 1560723
+  },
+  {
+   "path": "cases/qinghua/svg/上色/07_人物故事.svg",
+   "size": 1478600
+  },
+  {
+   "path": "cases/qinghua/svg/上色/08_山水楼阁.svg",
+   "size": 1539219
+  },
+  {
+   "path": "cases/qinghua/svg/上色/09_几何锦地.svg",
+   "size": 1486418
+  },
+  {
+   "path": "cases/qinghua/svg/上色/10_八吉祥杂宝.svg",
+   "size": 1507368
+  },
+  {
+   "path": "cases/qinghua/svg/上色/index.html",
+   "size": 3691
+  },
+  {
+   "path": "cases/qinghua/svg/分水色阶/色阶卡.svg",
+   "size": 627
+  },
+  {
+   "path": "cases/qinghua/svg/线描/01_折枝花果.svg",
+   "size": 1137969
+  },
+  {
+   "path": "cases/qinghua/svg/线描/02_博古清供.svg",
+   "size": 1178038
+  },
+  {
+   "path": "cases/qinghua/svg/线描/03_缠枝花卉.svg",
+   "size": 1014409
+  },
+  {
+   "path": "cases/qinghua/svg/线描/04_岁寒四友.svg",
+   "size": 949312
+  },
+  {
+   "path": "cases/qinghua/svg/线描/05_禽鸟鱼藻.svg",
+   "size": 1132243
+  },
+  {
+   "path": "cases/qinghua/svg/线描/06_龙凤瑞兽.svg",
+   "size": 1178784
+  },
+  {
+   "path": "cases/qinghua/svg/线描/07_人物故事.svg",
+   "size": 1098737
+  },
+  {
+   "path": "cases/qinghua/svg/线描/08_山水楼阁.svg",
+   "size": 1156500
+  },
+  {
+   "path": "cases/qinghua/svg/线描/09_几何锦地.svg",
+   "size": 1140025
+  },
+  {
+   "path": "cases/qinghua/svg/线描/10_八吉祥杂宝.svg",
+   "size": 1151004
+  },
+  {
+   "path": "cases/qinghua/svg/线描/index.html",
+   "size": 3691
+  },
+  {
+   "path": "cases/qinghua/上器/index.html",
+   "size": 422959
+  },
+  {
+   "path": "cases/qinghua/上器/qh_chanzhi/01_展开贴图.png",
+   "size": 4557144
+  },
+  {
+   "path": "cases/qinghua/上器/qh_chanzhi/02_线稿.png",
+   "size": 3373103
+  },
+  {
+   "path": "cases/qinghua/上器/qh_chanzhi/03_缠枝花卉上器.html",
+   "size": 5995784
+  },
+  {
+   "path": "cases/qinghua/上器/qh_chanzhi/04_上器.png",
+   "size": 1209268
+  },
+  {
+   "path": "cases/qinghua/上器/qh_longfeng/01_展开贴图.png",
+   "size": 5111500
+  },
+  {
+   "path": "cases/qinghua/上器/qh_longfeng/02_线稿.png",
+   "size": 3908263
+  },
+  {
+   "path": "cases/qinghua/上器/qh_longfeng/03_龙凤瑞兽上器.html",
+   "size": 7028525
+  },
+  {
+   "path": "cases/qinghua/上器/qh_longfeng/04_上器.png",
+   "size": 1260480
+  },
+  {
+   "path": "cases/qinghua/上器/ref/chanzhi.jpg",
+   "size": 936496
+  },
+  {
+   "path": "cases/qinghua/上器/ref/longfeng.jpg",
+   "size": 1098583
+  },
+  {
+   "path": "cases/qinghua/上器/spec.json",
+   "size": 1486
+  },
+  {
+   "path": "cases/qinghua/图版/index.html",
+   "size": 2346
+  },
+  {
+   "path": "cases/qinghua/图版/三态对照.jpg",
+   "size": 525432
+  },
+  {
+   "path": "cases/qinghua/图版/十卷总图.jpg",
+   "size": 1278769
+  },
+  {
+   "path": "cases/qinghua/图版/浏览页_桌面.jpg",
+   "size": 586575
+  },
+  {
+   "path": "cases/qinghua/图版/浏览页_移动端.jpg",
+   "size": 56002
+  },
+  {
+   "path": "cases/qinghua/展开长卷/01_折枝花果.jpg",
+   "size": 980975
+  },
+  {
+   "path": "cases/qinghua/展开长卷/02_博古清供.jpg",
+   "size": 1026428
+  },
+  {
+   "path": "cases/qinghua/展开长卷/03_缠枝花卉.jpg",
+   "size": 918021
+  },
+  {
+   "path": "cases/qinghua/展开长卷/04_岁寒四友.jpg",
+   "size": 909884
+  },
+  {
+   "path": "cases/qinghua/展开长卷/05_禽鸟鱼藻.jpg",
+   "size": 1027854
+  },
+  {
+   "path": "cases/qinghua/展开长卷/06_龙凤瑞兽.jpg",
+   "size": 1071641
+  },
+  {
+   "path": "cases/qinghua/展开长卷/07_人物故事.jpg",
+   "size": 974906
+  },
+  {
+   "path": "cases/qinghua/展开长卷/08_山水楼阁.jpg",
+   "size": 939724
+  },
+  {
+   "path": "cases/qinghua/展开长卷/09_几何锦地.jpg",
+   "size": 1084649
+  },
+  {
+   "path": "cases/qinghua/展开长卷/10_八吉祥杂宝.jpg",
+   "size": 1061458
+  },
+  {
+   "path": "cases/qinghua/展开长卷/index.html",
+   "size": 3688
+  },
+  {
+   "path": "cases/qinghua/工具代码/index.html",
+   "size": 1931
+  },
+  {
+   "path": "cases/qinghua/工具代码/生成浏览页.py",
+   "size": 9294
+  },
+  {
+   "path": "cases/qinghua/工具代码/线描矢量上色.py",
+   "size": 17226
+  },
+  {
+   "path": "cases/qinghua/工具代码/验收_存档.py",
+   "size": 6554
+  },
+  {
+   "path": "cases/qinghua/报告/index.html",
+   "size": 1774
+  },
+  {
+   "path": "cases/qinghua/报告/技术报告.md",
+   "size": 3175
+  },
+  {
+   "path": "cases/qinghua/报告/验收.json",
+   "size": 2372
+  },
+  {
+   "path": "cases/qinghua/提示词/index.html",
+   "size": 1682
+  },
+  {
+   "path": "cases/qinghua/提示词/十卷AI提示词.md",
+   "size": 10794
+  },
+  {
+   "path": "cases/qinghua/母本/01_折枝花果.jpg",
+   "size": 4731366
+  },
+  {
+   "path": "cases/qinghua/母本/02_博古清供.jpg",
+   "size": 5022813
+  },
+  {
+   "path": "cases/qinghua/母本/03_缠枝花卉.jpg",
+   "size": 4600125
+  },
+  {
+   "path": "cases/qinghua/母本/04_岁寒四友.jpg",
+   "size": 4494321
+  },
+  {
+   "path": "cases/qinghua/母本/05_禽鸟鱼藻.jpg",
+   "size": 4970645
+  },
+  {
+   "path": "cases/qinghua/母本/06_龙凤瑞兽.jpg",
+   "size": 5087612
+  },
+  {
+   "path": "cases/qinghua/母本/07_人物故事.jpg",
+   "size": 4806383
+  },
+  {
+   "path": "cases/qinghua/母本/08_山水楼阁.jpg",
+   "size": 4678152
+  },
+  {
+   "path": "cases/qinghua/母本/09_几何锦地.jpg",
+   "size": 5240305
+  },
+  {
+   "path": "cases/qinghua/母本/10_八吉祥杂宝.jpg",
+   "size": 4957380
+  },
+  {
+   "path": "cases/qinghua/母本/index.html",
+   "size": 3674
+  },
+  {
+   "path": "cases/qinghua/缩略/01.jpg",
+   "size": 153208
+  },
+  {
+   "path": "cases/qinghua/缩略/02.jpg",
+   "size": 153778
+  },
+  {
+   "path": "cases/qinghua/缩略/03.jpg",
+   "size": 150448
+  },
+  {
+   "path": "cases/qinghua/缩略/04.jpg",
+   "size": 147617
+  },
+  {
+   "path": "cases/qinghua/缩略/05.jpg",
+   "size": 151876
+  },
+  {
+   "path": "cases/qinghua/缩略/06.jpg",
+   "size": 164689
+  },
+  {
+   "path": "cases/qinghua/缩略/07.jpg",
+   "size": 150880
+  },
+  {
+   "path": "cases/qinghua/缩略/08.jpg",
+   "size": 141791
+  },
+  {
+   "path": "cases/qinghua/缩略/09.jpg",
+   "size": 159100
+  },
+  {
+   "path": "cases/qinghua/缩略/10.jpg",
+   "size": 164355
+  },
+  {
+   "path": "cases/qinghua/缩略/index.html",
+   "size": 3029
+  },
+  {
+   "path": "cases/qinghua/青花纹饰谱.html",
+   "size": 39079634
   },
   {
    "path": "cases/qinyuanchun/01_展开贴图.png",
@@ -1940,7 +2288,7 @@
   },
   {
    "path": "docs/index.html",
-   "size": 3476
+   "size": 3650
   },
   {
    "path": "docs/声律/index.html",
@@ -2608,7 +2956,7 @@
   },
   {
    "path": "scripts/mkindex.py",
-   "size": 4677
+   "size": 4978
   },
   {
    "path": "scripts/mkmanifest.py",
@@ -2648,7 +2996,7 @@
   },
   {
    "path": "src/index.html",
-   "size": 2838
+   "size": 2979
   },
   {
    "path": "src/input_diag.py",
