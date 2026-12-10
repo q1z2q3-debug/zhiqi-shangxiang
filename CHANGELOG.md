@@ -13,6 +13,9 @@
 - 新增 `scripts/mkmanifest.py`（MANIFEST 由生成取代手写，`--check` 只比对）；清单 372 → 682，校验唯一红灯熄灭
 - 新增 `tests/test_core.py` 29 条契约；`tests/verify_repo.py` 增 `[8] core 内核整合` 十项
 - `.gitignore` 增加 `out/`、`out_math/`、`_solid_raster.png`（重跑中间物）
+- 新增 `core/ink.py`：`ink_to_rgb` / `half_cylinder_unwrap`（圆柱档）/ `facet_unwrap`（按面档），`W/H_OUT` 改显式参数；六档（v13 rich/calm、按面 6/8 棱、adapt rich/calm）与旧实现逐字节相同
+- `src/adapt.py`、`adapt_v13.py` 的 `ink_to_rgb`/`unwrap`/`unwrap_facet` 降为转发；adapt 显式保留自己那套侧缘渐隐参数（0.10/0.14、不羽化），未擅自与 v13 统一
+- 实测澄清：折点羽化在 P1 八方梅瓶上最大只改 1 个灰阶、1562 像素，白带观感主要由渐隐宽窄决定（adapt +1.7% / v13 +10.6%），列作待定项
 - 新增 `core/mesh.py`：车削 `revolution` / 正 n 棱 `faceted` / `write_obj` / `R_at`，把引擎轨三份同名实现收拢
 - `src/adapt.py`、`adapt_v13.py`、`facet_proto.py` 的车削各降为 3–4 行薄封装；等价性已证：`write_obj` 输出逐字节相同（144334 B）、八方重跑 `梅瓶_棱角.obj` 40611 行顶点段与 `data/meshes/八方_棱角.obj` 逐字节相同、`适配实测.json` 除文件名字段外全同
 - `tests/verify_repo.py` 增薄封装守卫：`def lathe` 函数体 > 6 行或不调 `CORE_MESH` 即红

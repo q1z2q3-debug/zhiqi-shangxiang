@@ -253,6 +253,25 @@ def main():
         chk(thin, '%s 车削只剩薄封装' % f, fns)
     chk(rd('core/mesh.py').count('def ') >= 6, 'core.mesh 提供六件（含 OBJ 导出）')
 
+    # 青料反投影：两份 wrapper 都只该转发，函数体不许再出现采样循环
+    for f, fns in [('src/adapt.py', ['ink_to_rgb', 'unwrap']),
+                   ('src/adapt_v13.py', ['ink_to_rgb', 'unwrap', 'unwrap_facet'])]:
+        src = rd(f)
+        thin = True
+        for fn in fns:
+            i = src.find('def %s(' % fn)
+            if i < 0:
+                thin = False
+                break
+            ends = [k for k in (src.find('\ndef ', i + 5),
+                                src.find('\n# ', i + 5)) if k > 0]
+            body = src[i:min(ends) if ends else len(src)]
+            if 'CORE_INK' not in body or 'for ' in body or 'np.' in body:
+                thin = False
+                break
+        chk(thin, '%s 反投影只剩转发' % f, fns)
+    chk(rd('core/ink.py').count('def ') >= 6, 'core.ink 提供调色板 + 两档展开')
+
     print('\n' + '=' * 68)
     print('PASS %d · FAIL %d' % (len(OK), len(FAIL)))
     if FAIL:

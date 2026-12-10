@@ -17,6 +17,7 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO)
 
 from core import profile as CP, tex as CT, svgpath as CS, page as CG, paths as CPa, mesh as CM
+from core import ink as CI
 
 OK, FAIL = 0, 0
 
@@ -160,8 +161,33 @@ def main():
     chk(txt.count('\nv ') == M['verts'] and txt.count('\nvn ') == M['verts']
         and txt.count('\nvt ') == M['verts'], 'OBJ 三段行数 = 顶点数', M['verts'])
 
-    # 7) 根定位
-    print('\n[7] paths · 根定位')
+    # 7) 青料
+    print('\n[7] ink · 反投影与按面展开')
+    chk(tuple(CI.ink_to_rgb(np.array([0.0]))[0].round().astype(int)) == (247, 250, 248),
+        '浓度 0 → 冷白釉', CI.ink_to_rgb(np.array([0.0]))[0].round().tolist())
+    chk(tuple(CI.ink_to_rgb(np.array([1.0]))[0].round().astype(int)) == (16, 46, 108),
+        '浓度 1 → 深钴蓝', CI.ink_to_rgb(np.array([1.0]))[0].round().tolist())
+    chk(float(CI._blue(np.array([200.0]), np.array([200.0]), np.array([200.0]))[0]) == 0.0,
+        '中性灰无青料（蓝不超红也不超绿）')
+    # 合成一张「白底 + 青花横带」的假瓶身，只为验流程自洽，不验纹样
+    hh, ww = 240, 320
+    im = np.full((hh, ww, 3), 240, np.uint8)
+    im[80:120, 60:260] = (140, 90, 40)          # BGR：蓝高红低 → 青料
+    Mf = dict(ya=20, yb=220, cx=np.full(hh, ww / 2.0), rad=np.full(hh, 110.0))
+    out, d = CI.half_cylinder_unwrap(im, Mf, W=256, H_OUT=128)
+    chk(out.size == (256, 128), '圆柱展开尺寸 = W × H_OUT', out.size)
+    chk(abs(d['seam']) < 1e-6, '镜像拼接首末列天然相等（seam=0）', round(d['seam'], 8))
+    o2, _ = CI.half_cylinder_unwrap(im, Mf, W=256, H_OUT=128)
+    chk(np.array_equal(np.array(out), np.array(o2)), '同一输入两次展开逐像素相同')
+    a = np.array(out, np.int16)
+    chk(abs(int(a[:, :2].mean()) - int(a[:, -2:].mean())) < 40, '左右两端同色阶（无接缝跳变）',
+        (int(a[:, :2].mean()), int(a[:, -2:].mean())))
+    fo, fd = CI.facet_unwrap(im, Mf, 8, W=256, H_OUT=128)
+    chk(fd['nh'] == 4 and fd['cpf'] == 32, '正 8 棱 → 4 个可见面，每面 32 列', (fd['nh'], fd['cpf']))
+    chk(fo.size == (256, 128), '按面展开尺寸 = W × H_OUT', fo.size)
+
+    # 8) 根定位
+    print('\n[8] paths · 根定位')
     chk(CPa.REPO == REPO, 'REPO 指向仓库根', CPa.REPO.split('/')[-1])
     deep = os.path.join(REPO, 'cases', 'yonge', 'math')
     chk(CPa.repo_root(deep) == REPO, '从 cases/yonge/math 往上也能找对')
