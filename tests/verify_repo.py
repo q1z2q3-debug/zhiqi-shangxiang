@@ -191,6 +191,46 @@ def main():
         'MANIFEST 与文件树一致',
         '清单 %d / 实际 %d' % (len(listed), len(actual)))
 
+    # 8) 内核整合
+    print('\n[8] core 内核整合')
+    sys.path.insert(0, REPO)
+    try:
+        from core import profile as CP, tex as CT, svgpath as CS, page as CG, paths as CPa
+        chk(True, 'core 五模块可导入', CP.__name__)
+    except Exception as e:                                    # pragma: no cover
+        chk(False, 'core 五模块可导入', repr(e))
+        CP = CT = CS = CG = CPa = None
+    if CP:
+        mp = CP.get('梅瓶', H=1000.0)
+        chk(abs(mp.r(0.0) - 41.0) < 1e-6 and abs(mp.r(1.0) - 130.0) < 1e-6,
+            '梅瓶剖面端点 41 / 130', (round(mp.r(0.0), 2), round(mp.r(1.0), 2)))
+        chk(abs(mp.r(0.358) - 262.0) < 1e-6, '最大腹径 262', round(mp.r(0.358), 2))
+        chk(mp.bulge() == 1, '梅瓶判单鼓器（圈足微撇不算鼓）', mp.bulge())
+        chk(CPa.REPO == REPO, 'core.paths 找对仓库根', CPa.REPO.split('/')[-1])
+        chk(CPa.find_asset('ai_band_2', near=rp('cases', 'yonge')) is not None,
+            '母本按名解析（jpg 亦认）')
+
+    # 三轨的入口脚本必须能在仓库原位 import（旧版路径错位，cases/yonge 跑不起来）
+    import importlib
+    for mod, path in [('yonge_build', 'cases/yonge/build.py'),
+                      ('yonge_build_ai', 'cases/yonge/build_ai.py')]:
+        try:
+            spec = importlib.util.spec_from_file_location(mod, rp(path))
+            m = importlib.util.module_from_spec(spec)
+            sys.path.insert(0, rp('cases', 'yonge'))
+            spec.loader.exec_module(m)
+            chk(True, '%s 可在仓库原位导入' % path)
+        except Exception as e:                                # pragma: no cover
+            chk(False, '%s 可在仓库原位导入' % path, repr(e)[:70])
+
+    # 重复实现必须已被替换成转发层，而不是又抄一份
+    geo_src = rd('cases/yonge/geo.py')
+    chk(len(geo_src.splitlines()) < 30 and 'core.svgpath' in geo_src,
+        'cases/yonge/geo.py 只剩转发层', len(geo_src.splitlines()))
+    ai_src = rd('cases/yonge/build_ai.py')
+    chk('def wrap_blend' in ai_src and 'core.tex' in ai_src,
+        'build_ai 的贴图内核已指向 core.tex')
+
     print('\n' + '=' * 68)
     print('PASS %d · FAIL %d' % (len(OK), len(FAIL)))
     if FAIL:

@@ -23,11 +23,14 @@ import build as B          # 器型 PROFILE / r_of / 线段工具 / svg_doc
 
 ROOT = B.ROOT
 OUT = B.OUT
-REF = os.path.join(ROOT, 'ref')
+REF = B.REF
 
-# 母本
-LINE_PNG = os.path.join(REF, 'ai_band_2.png')
-COLOR_PNG = os.path.join(REF, 'ai_color_2.png')
+# 母本：按名解析（先 ref/，再本目录，再仓库 assets/），png / jpg 都认。
+# 早期版本写死 .png，素材换成 .jpg 后整条链就跑不动了。
+LINE_PNG = B.asset('ai_band_2')
+COLOR_PNG = B.asset('ai_color_2')
+if not LINE_PNG or not COLOR_PNG:
+    raise FileNotFoundError('母本缺失：ai_band_2 / ai_color_2（放 ref/ 或 cases/yonge/）')
 
 # 母本各带在展开图中的位置（上起）→ 器身各段的目标位置
 # 母本：口沿弦 0.03｜蕉叶 0.055-0.245｜云肩 0.28-0.43｜主景 0.45-0.72｜莲瓣 0.745-0.965
@@ -47,90 +50,39 @@ CROP = (18, 1070, 20, 2162)      # top, bottom, left, right
 WRAP = 150                       # 接缝交叉淡入的宽度（px）
 
 
-def wrap_blend(a, k=WRAP):
-    """把首尾 k 列交叉淡化再裁掉尾部 k 列 —— 拼成真正闭合的环，接缝只剩图样自身的连续性。"""
-    a = a.astype(np.float32)
-    H, W = a.shape[:2]
-    k = min(k, W // 6)
-    t = np.linspace(0, 1, k, dtype=np.float32)[None, :, None]
-    out = a[:, :W - k].copy()
-    out[:, :k] = a[:, :k] * t + a[:, W - k:] * (1 - t)
-    return out
+# 贴图内核已收进 core.tex；这里只留一层薄封装，参数仍走本模块的全局，
+# 好让 build_math 通过改写 A.CROP / A.WRAP / A.SRC / A.DST 就能换一整套贴图。
+from core.tex import Projector, wrap_blend as _wrap, bilinear as _bilinear  # noqa: E402
+
+
+def _prj(ow=None, oh=None, cx=None, top=None, hpx=None):
+    return Projector(r_of=B.r_of, H=B.H,
+                     ow=OW if ow is None else ow, oh=OH if oh is None else oh,
+                     cx=CX if cx is None else cx, top=TOP if top is None else top,
+                     hpx=HPX if hpx is None else hpx,
+                     src=SRC, dst=DST, crop=CROP, wrap=WRAP)
+
+
+def wrap_blend(a, k=None):
+    return _wrap(a, WRAP if k is None else k)
 
 
 def load_tex(path, w=2172):
-    im = Image.open(path).convert('RGB')
-    if im.width != w:
-        im = im.resize((w, int(round(w * im.height / im.width))), Image.LANCZOS)
-    im = im.crop((CROP[2], CROP[0], CROP[3], CROP[1]))
-    return wrap_blend(np.asarray(im)) / 255.0
-
-
-def _bilinear(ta, fx, fy):
-    TH, TW = ta.shape[:2]
-    fx = np.clip(fx, 0, TW - 1.001)
-    fy = np.clip(fy, 0, TH - 1.001)
-    x0, y0 = np.floor(fx).astype(np.int32), np.floor(fy).astype(np.int32)
-    wx, wy = (fx - x0)[..., None], (fy - y0)[..., None]
-    return (ta[y0, x0] * (1 - wx) * (1 - wy) + ta[y0, x0 + 1] * wx * (1 - wy) +
-            ta[y0 + 1, x0] * (1 - wx) * wy + ta[y0 + 1, x0 + 1] * wx * wy)
+    return _prj().load_tex(path, w)
 
 
 def field():
-    """返回 (mask, u, v, nx, ny, nz)——一次算好，两种贴图共用。"""
-    yy, xx = np.mgrid[0:OH, 0:OW].astype(np.float32)
-    v = (yy - TOP) / HPX
-    vv = np.clip(v, 0, 1)
-    prof = np.array([B.r_of(t) for t in np.linspace(0, 1, 600)], dtype=np.float32)
-    r = np.interp(vv, np.linspace(0, 1, 600), prof) * (HPX / B.H)
-    dx = xx - CX
-    sinp = np.clip(dx / np.maximum(r, 1e-3), -1, 1)
-    mask = (v >= 0) & (v <= 1) & (np.abs(dx) <= r)
-    u = (np.pi + np.arcsin(sinp)) / (2 * np.pi)
-    dr = np.gradient(prof, 1.0 / 599)
-    rp = np.interp(vv, np.linspace(0, 1, 600), dr)
-    th = np.pi + np.arcsin(sinp)
-    nx, ny, nz = np.sin(th), -rp, np.cos(th)
-    return mask, u, vv, nx, ny, nz
+    return _prj().field()
 
 
 def project(tex, mask, u, vv, shade=True, nx=0, ny=0, nz=0):
-    """把展开纹理逆映射回器身。"""
-    TH, TW = tex.shape[:2]
-    vt = np.interp(vv, DST, SRC)          # 按带重排：带归其段
-    col = _bilinear(tex, u * TW - 0.5, vt * TH - 0.5)
-    if shade:
-        L = np.array([-0.42, -0.50, 0.76], dtype=np.float32)
-        L = L / np.linalg.norm(L)
-        nl = np.sqrt(nx ** 2 + ny ** 2 + nz ** 2) + 1e-6
-        lam = np.clip((nx * L[0] + ny * L[1] + nz * L[2]) / nl, 0, 1)
-        Hv = (L + np.array([0, 0, 1], dtype=np.float32)); Hv = Hv / np.linalg.norm(Hv)
-        spec = np.clip((nx * Hv[0] + ny * Hv[1] + nz * Hv[2]) / nl, 0, 1) ** 34
-        rim = (1 - np.abs(nz / nl)) ** 3.4
-        col = col * (0.90 + 0.20 * lam)[..., None]
-        col = col + spec[..., None] * 0.16
-        col = col + rim[..., None] * 0.05 * np.array([0.80, 0.86, 1.0], dtype=np.float32)
-    col = np.clip(col, 0, 1)
-    rgba = np.dstack([col, mask.astype(np.float32)])
-    img = Image.fromarray((rgba * 255).astype(np.uint8), 'RGBA')
-    page = Image.new('RGBA', (OW, OH), (253, 251, 244, 255))
-    page.alpha_composite(img)
-    return page
+    # flip_nz=False：保留 v1 出厂的原始法线口径，改口径要走 build_math 的显式 -nz
+    return _prj().project(tex, mask, u, vv, shade=shade, nx=nx, ny=ny, nz=nz,
+                          flip_nz=False)
 
 
 def finish(page):
-    """补口沿与足底。"""
-    from PIL import ImageDraw
-    d = ImageDraw.Draw(page, 'RGBA')
-    rr = B.r_of(0.0) * (HPX / B.H)
-    d.ellipse([CX - rr, TOP - rr * 0.26, CX + rr, TOP + rr * 0.26],
-              fill=(132, 147, 170, 255), outline=(38, 60, 92, 255), width=3)
-    d.ellipse([CX - rr + 7, TOP - rr * 0.26 + 4, CX + rr - 7, TOP + rr * 0.26 - 4],
-              fill=(86, 101, 126, 255))
-    rr2 = B.r_of(1.0) * (HPX / B.H)
-    d.ellipse([CX - rr2, TOP + HPX - rr2 * 0.13, CX + rr2, TOP + HPX + rr2 * 0.13],
-              fill=(250, 247, 240, 255), outline=(38, 60, 92, 255), width=2)
-    return page
+    return _prj().finish(page)
 
 
 # ------------------------------------------------------------------ ① 平面线稿版面

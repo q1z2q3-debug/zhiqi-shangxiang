@@ -14,16 +14,17 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))   # cases/yonge
+
 import build as B
 import build_ai as A
 
-OUTM = os.path.join(B.ROOT, 'out_math')
+OUTM = os.path.join(HERE, 'out_math')
 os.makedirs(OUTM, exist_ok=True)
 
 A.OUT = OUTM
-A.LINE_PNG = os.path.join(B.ROOT, 'ref', 'math_line.png')
-A.COLOR_PNG = os.path.join(B.ROOT, 'ref', 'math_color.png')
+A.LINE_PNG = os.path.join(B.REF, 'math_line.png')
+A.COLOR_PNG = os.path.join(B.REF, 'math_color.png')
 A.CROP = (0, 1086, 0, 2172)      # 面板无白边，整幅入贴
 A.WRAP = 16                      # 只消掉最末一两列的重影
 A.SRC = [i / 12 for i in range(13)]

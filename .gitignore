@@ -12,3 +12,8 @@ build/
 
 # 案例轨的离线发布整包属证据，随仓保存
 !cases/yuhuchun/archive/*.zip
+
+# 案例轨重跑产生的中间目录（成品 01–06 在 math/ 下随仓保存）
+out/
+out_math/
+_solid_raster.png

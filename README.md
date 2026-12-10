@@ -12,6 +12,21 @@
 
 三轨共同的底线：纯器无字、零外链、单文件可离线、数字可复算、边界写在明面上。合一说明见 [`docs/05-三轨合一.md`](docs/05-三轨合一.md)。
 
+三轨共用一套内核 [`core/`](core/)：剖面 `profile`、展平 `svgpath`、贴图 `tex`、单文件页 `page`、根定位 `paths`。
+各轨只许调用，不许再抄一份。整合过程与等价性证据见 [`docs/07-内核整合.md`](docs/07-内核整合.md)。
+
+```python
+from core.profile import get          # 器形剖面：Catmull-Rom 过控制点
+from core.tex import Projector        # 展开图 ⇄ 器身：逆映射 + 接缝 + 法线着色
+from core.page import fill, assert_offline   # 单文件页：占位符强校验 + 零外链自检
+
+mp = get('梅瓶', H=1000.0)
+mp.r(0.358)        # → 262.0   最大腹径
+mp.bulge()         # → 1       单鼓器（圈足微撇不算鼓）
+```
+
+验内核：`make test-core`（29 条契约）· 验全仓：`make verify`（56 条）。
+
 任意一张瓷器正面照 → 实测轮廓 → 展开长卷 → 适量骨法／上色 → 弧长 UV 网格 → 手写 toon shader 单文件 3D 页。
 纯器无字、零外链、无后处理。V13 起支持**多棱角器形**（正 n 棱）与**复杂曲线**（双鼓／收腰）。
 
