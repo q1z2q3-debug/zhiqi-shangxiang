@@ -76,6 +76,27 @@ def to_wrap(im, k=220, height=None):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB')
 
 
+def add_rim(im, rows=14, where='top', ground=(246, 249, 252)):
+    """口沿/足底的净圈：几道细弦纹压住贴图。
+
+    越靠口、靠足，圆周越小，同一张 1828 宽的贴图铺上去要横向压四到五倍，
+    笔道会被挤成尖刺。这里直接盖一条净地，画三道弦，收口才干净。
+    """
+    a = np.array(im).astype(np.float32)
+    _, w = a.shape[:2]
+    band = Image.new('RGB', (w, rows), ground)
+    d = ImageDraw.Draw(band)
+    ys = [rows * 0.28, rows * 0.62] if rows >= 10 else [rows * 0.45]
+    for y in ys:
+        d.line([(0, y), (w, y)], fill=(26, 58, 104), width=max(2, rows // 7))
+    b = np.array(band).astype(np.float32)
+    if where == 'top':
+        a[:rows] = b
+    else:
+        a[-rows:] = b
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB')
+
+
 def add_fret(im, rows=64, units=26, feather=10, ground=(223, 233, 246)):
     """units 仅作参考，实际按带高自算，确保格子是方的。"""
     """回纹带：方形螺旋单元等距连缀，上下弦纹收边。
@@ -187,11 +208,12 @@ def metrics(wrap):
     g = a.mean(axis=2)
     cov = (g < 235).mean(axis=1)
     band = int(cov.shape[0] * 0.20)   # 颈肩线在 0.112，加羽化 0.02，取 0.20 起算器身
+    tail = max(4, int(cov.shape[0] * 0.012))   # 末 1.2% 是足墙净圈（程序画的），不算器身
     return dict(seam_joint=round(joint, 2), seam_median=round(float(np.median(d)), 2),
                 seam_ratio=round(joint / max(float(np.median(d)), 1e-6), 3),
-                body_cover_min=round(float(cov[band:].min()) * 100, 1),
-                body_cover_median=round(float(np.median(cov[band:])) * 100, 1),
-                gap_rows=int((cov[band:] < 0.30).sum()))
+                body_cover_min=round(float(cov[band:-tail].min()) * 100, 1),
+                body_cover_median=round(float(np.median(cov[band:-tail])) * 100, 1),
+                gap_rows=int((cov[band:-tail] < 0.30).sum()))
 
 
 def horizon_ratio(master):
@@ -230,6 +252,10 @@ def build_one(spec, exact=False, shoot=True):
     if band in ('fret', 'leaf+fret'):
         wrap = add_fret(wrap, rows=int(round(hh * spec.get('fret_frac', 0.052))),
                         units=spec.get('neck_units', spec.get('units', 26)))
+    if spec.get('rim'):
+        wrap = add_rim(wrap, rows=int(spec['rim']), where='top')
+    if spec.get('foot_rim'):
+        wrap = add_rim(wrap, rows=int(spec['foot_rim']), where='bottom')
     if spec.get('mid_fret'):
         wrap = add_fret_at(wrap, frac=spec.get('mid_frac', 0.24),
                            rows=int(round(hh * spec.get('mid_rows', 0.045))),
