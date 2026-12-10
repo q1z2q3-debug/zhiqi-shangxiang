@@ -50,6 +50,28 @@
     "horizon": 0.454,
     "phi_gap": 0.02
   },
+  "qh_chanzhi": {
+    "seam_joint": 11.72,
+    "seam_median": 15.7,
+    "seam_ratio": 0.746,
+    "body_cover_min": 98.2,
+    "body_cover_median": 99.9,
+    "gap_rows": 0,
+    "horizon": 0.007,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "qh_longfeng": {
+    "seam_joint": 19.17,
+    "seam_median": 20.95,
+    "seam_ratio": 0.915,
+    "body_cover_min": 86.5,
+    "body_cover_median": 96.8,
+    "gap_rows": 0,
+    "horizon": 0.008,
+    "phi_gap": -1.72,
+    "shot": true
+  },
   "suihan": {
     "seam_joint": 5.36,
     "seam_median": 6.73,

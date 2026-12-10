@@ -1,0 +1,31 @@
+{
+  "note": "把「青花纹饰谱」的十卷展开长卷直接接上上器链路：长卷 2048×1024（2:1）先裁到梅瓶展开比 1.6462，再走 gen.py 的整圈闭合与三维出图。",
+  "designs": [
+    {
+      "key": "qh_chanzhi",
+      "title": "缠枝花卉 · 上器",
+      "sub": "谱系第三卷（花木）／ 形（梅瓶）／ 工（青花五档分水）",
+      "file": "缠枝花卉上器",
+      "dir": "cases/qinghua/上器/qh_chanzhi",
+      "profile": "梅瓶",
+      "fit": true,
+      "band": "none",
+      "master": "cases/qinghua/上器/ref/chanzhi.jpg",
+      "note1": "长卷原为六层（口沿至圈足）的谱系叙事，直接上器后就是一件通景缠枝。整圈闭合沿用同一套首尾交叉淡化。",
+      "note2": "线稿档：长卷的分水已被压成墨线，用来看缠枝的波状茎在接缝处是否接得住。"
+    },
+    {
+      "key": "qh_longfeng",
+      "title": "龙凤瑞兽 · 上器",
+      "sub": "谱系第六卷（瑞兽）／ 形（梅瓶）／ 工（青花五档分水）",
+      "file": "龙凤瑞兽上器",
+      "dir": "cases/qinghua/上器/qh_longfeng",
+      "profile": "梅瓶",
+      "fit": true,
+      "band": "none",
+      "master": "cases/qinghua/上器/ref/longfeng.jpg",
+      "note1": "龙与凤在长卷里是一上一下并置的，绕成整圈后正好一龙一凤相对，中间云气不断。",
+      "note2": "线稿档：看龙凤的呼应关系在整圈上是否还成立。"
+    }
+  ]
+}
