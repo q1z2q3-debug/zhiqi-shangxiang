@@ -54,14 +54,15 @@ def main():
     ds = spec['designs']
     out = ['<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width,initial-scale=1">',
-           '<title>青花纹饰谱 · 二十卷谱系墙</title><style>%s</style></head><body><div class="w">' % CSS,
+           '<title>青花纹饰谱 · 三十卷谱系墙</title><style>%s</style></head><body><div class="w">' % CSS,
            '<h1>青花纹饰谱 · 谱系墙</h1>',
-           '<p class="s">十卷一批，两批共二十卷。每一卷原是一张 2:1 的平面展开长卷，'
+           '<p class="s">十卷一批，三批共三十卷。每一卷原是一张 2:1 的平面展开长卷，'
            '六层自口沿至圈足；绕成整圈贴上梅瓶，就落成元青花的经典层序 —— 边饰是长卷自己带的。'
            '画幅按梅瓶展开比 1.6462 取 1244，零畸变。</p>',
            '<p class="s">几何（等分、闭合、相位）交给程序，写意交给模型。</p>']
     for title, group in (('卷一 – 十 · 案头 → 花木 → 鸟兽 → 人 → 天地 → 抽象', ds[:10]),
-                         ('卷十一 – 二十 · 密锦 → 水 → 宗教 → 人间 → 构图 → 礼制', ds[10:])):
+                         ('卷十一 – 二十 · 密锦 → 水 → 宗教 → 人间 → 构图 → 礼制', ds[10:20]),
+                         ('卷二十一 – 三十 · 法器 → 仙实 → 人物 → 羽人 → 星象 → 神祇', ds[20:30])):
         out.append('<h2>%s</h2><div class="grid">' % title)
         for d in group:
             shot = os.path.join(PAT, d['key'], '04_上器.png')
@@ -77,7 +78,7 @@ def main():
                    d['key'], d['file']))
         out.append('</div>')
     out.append('<footer>制器尚象 ｜ 母本→整圈闭合→单文件三维，脚本 <code>cases/patterns/gen.py</code>；'
-               '本页由 <code>scripts/mkwall.py</code> 生成 ｜ 二十卷全部单文件零外链</footer>')
+               '本页由 <code>scripts/mkwall.py</code> 生成 ｜ 三十卷全部单文件零外链</footer>')
     out.append('</div></body></html>')
     p = os.path.join(PAT, 'index.html')
     open(p, 'w', encoding='utf-8').write(''.join(out))

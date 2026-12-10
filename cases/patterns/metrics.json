@@ -9,6 +9,116 @@
     "horizon": 0.978,
     "phi_gap": 0.02
   },
+  "dj_anbaxian": {
+    "seam_joint": 19.83,
+    "seam_median": 19.2,
+    "seam_ratio": 1.033,
+    "body_cover_min": 96.8,
+    "body_cover_median": 99.9,
+    "gap_rows": 0,
+    "horizon": 0.008,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "dj_baxian": {
+    "seam_joint": 20.38,
+    "seam_median": 17.2,
+    "seam_ratio": 1.185,
+    "body_cover_min": 94.4,
+    "body_cover_median": 99.5,
+    "gap_rows": 0,
+    "horizon": 0.006,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "dj_lingzhi": {
+    "seam_joint": 16.78,
+    "seam_median": 19.85,
+    "seam_ratio": 0.845,
+    "body_cover_min": 96.1,
+    "body_cover_median": 99.1,
+    "gap_rows": 0,
+    "horizon": 0.062,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "dj_pantao": {
+    "seam_joint": 19.49,
+    "seam_median": 18.1,
+    "seam_ratio": 1.077,
+    "body_cover_min": 97.8,
+    "body_cover_median": 99.7,
+    "gap_rows": 0,
+    "horizon": 0.008,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "dj_penglai": {
+    "seam_joint": 17.76,
+    "seam_median": 15.46,
+    "seam_ratio": 1.149,
+    "body_cover_min": 99.1,
+    "body_cover_median": 100.0,
+    "gap_rows": 0,
+    "horizon": 0.006,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "dj_sanqing": {
+    "seam_joint": 20.65,
+    "seam_median": 20.01,
+    "seam_ratio": 1.032,
+    "body_cover_min": 98.9,
+    "body_cover_median": 99.9,
+    "gap_rows": 0,
+    "horizon": 0.008,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "dj_songhe": {
+    "seam_joint": 15.91,
+    "seam_median": 15.62,
+    "seam_ratio": 1.018,
+    "body_cover_min": 98.9,
+    "body_cover_median": 100.0,
+    "gap_rows": 0,
+    "horizon": 0.079,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "dj_taiji": {
+    "seam_joint": 20.56,
+    "seam_median": 16.98,
+    "seam_ratio": 1.211,
+    "body_cover_min": 58.9,
+    "body_cover_median": 99.5,
+    "gap_rows": 0,
+    "horizon": 0.282,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "dj_xingsu": {
+    "seam_joint": 13.46,
+    "seam_median": 16.81,
+    "seam_ratio": 0.801,
+    "body_cover_min": 92.6,
+    "body_cover_median": 100.0,
+    "gap_rows": 0,
+    "horizon": 0.008,
+    "phi_gap": -1.72,
+    "shot": true
+  },
+  "dj_yuren": {
+    "seam_joint": 10.44,
+    "seam_median": 15.4,
+    "seam_ratio": 0.678,
+    "body_cover_min": 91.7,
+    "body_cover_median": 99.6,
+    "gap_rows": 0,
+    "horizon": 0.718,
+    "phi_gap": -1.72,
+    "shot": true
+  },
   "hulu": {
     "seam_joint": 6.0,
     "seam_median": 6.25,

@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 976,
- "total_bytes": 727723511,
+ "files": 1088,
+ "total_bytes": 887786137,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -956,7 +956,7 @@
   },
   {
    "path": "cases/patterns/metrics.json",
-   "size": 6266
+   "size": 8638
   },
   {
    "path": "cases/patterns/spec.json",
@@ -1008,7 +1008,7 @@
   },
   {
    "path": "cases/qinghua/README.md",
-   "size": 13044
+   "size": 14672
   },
   {
    "path": "cases/qinghua/batch2/README.md",
@@ -1251,6 +1251,254 @@
    "size": 36656828
   },
   {
+   "path": "cases/qinghua/batch4/README.md",
+   "size": 10614
+  },
+  {
+   "path": "cases/qinghua/batch4/manifest.json",
+   "size": 12461
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/31_暗八仙.svg",
+   "size": 1459081
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/32_灵芝瑞草.svg",
+   "size": 1470777
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/33_蟠桃仙实.svg",
+   "size": 1621834
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/34_松鹤白鹿.svg",
+   "size": 1504186
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/35_八仙过海.svg",
+   "size": 1458148
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/36_羽人升仙.svg",
+   "size": 1366329
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/37_蓬莱三山.svg",
+   "size": 1641972
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/38_二十八宿星斗.svg",
+   "size": 1358791
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/39_太极八卦.svg",
+   "size": 1452405
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/上色/40_三清朝元.svg",
+   "size": 1739626
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/分水色阶/色阶卡.svg",
+   "size": 627
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/31_暗八仙.svg",
+   "size": 1107146
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/32_灵芝瑞草.svg",
+   "size": 1094203
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/33_蟠桃仙实.svg",
+   "size": 1222106
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/34_松鹤白鹿.svg",
+   "size": 1101839
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/35_八仙过海.svg",
+   "size": 1080124
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/36_羽人升仙.svg",
+   "size": 991606
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/37_蓬莱三山.svg",
+   "size": 1238309
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/38_二十八宿星斗.svg",
+   "size": 1002303
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/39_太极八卦.svg",
+   "size": 1095248
+  },
+  {
+   "path": "cases/qinghua/batch4/svg/线描/40_三清朝元.svg",
+   "size": 1338172
+  },
+  {
+   "path": "cases/qinghua/batch4/图版/三态对照.webp",
+   "size": 578220
+  },
+  {
+   "path": "cases/qinghua/batch4/图版/全量渲染审核总图.webp",
+   "size": 988812
+  },
+  {
+   "path": "cases/qinghua/batch4/图版/六卷疑点精细审核板.webp",
+   "size": 1206590
+  },
+  {
+   "path": "cases/qinghua/batch4/图版/十卷母本逐卷审核板.webp",
+   "size": 1324270
+  },
+  {
+   "path": "cases/qinghua/batch4/图版/形制三支对照板.webp",
+   "size": 290946
+  },
+  {
+   "path": "cases/qinghua/batch4/图版/道教纹饰总图.webp",
+   "size": 1002060
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/31_暗八仙.webp",
+   "size": 649384
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/32_灵芝瑞草.webp",
+   "size": 690996
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/33_蟠桃仙实.webp",
+   "size": 688142
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/34_松鹤白鹿.webp",
+   "size": 582348
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/35_八仙过海.webp",
+   "size": 617794
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/36_羽人升仙.webp",
+   "size": 582486
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/37_蓬莱三山.webp",
+   "size": 624074
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/38_二十八宿星斗.webp",
+   "size": 634990
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/39_太极八卦.webp",
+   "size": 639094
+  },
+  {
+   "path": "cases/qinghua/batch4/展开长卷/40_三清朝元.webp",
+   "size": 737510
+  },
+  {
+   "path": "cases/qinghua/batch4/工具代码/生成图版.py",
+   "size": 4414
+  },
+  {
+   "path": "cases/qinghua/batch4/工具代码/生成文档.py",
+   "size": 32029
+  },
+  {
+   "path": "cases/qinghua/batch4/工具代码/生成浏览页.py",
+   "size": 9860
+  },
+  {
+   "path": "cases/qinghua/batch4/工具代码/线描矢量上色.py",
+   "size": 20343
+  },
+  {
+   "path": "cases/qinghua/batch4/工具代码/验收_存档.py",
+   "size": 11749
+  },
+  {
+   "path": "cases/qinghua/batch4/报告/技术报告.md",
+   "size": 9600
+  },
+  {
+   "path": "cases/qinghua/batch4/报告/第四批完整性审核.md",
+   "size": 12946
+  },
+  {
+   "path": "cases/qinghua/batch4/报告/道教形制审核.md",
+   "size": 9270
+  },
+  {
+   "path": "cases/qinghua/batch4/报告/验收.json",
+   "size": 5391
+  },
+  {
+   "path": "cases/qinghua/batch4/提示词/实跑提示词存档.md",
+   "size": 18417
+  },
+  {
+   "path": "cases/qinghua/batch4/提示词/道教纹饰_提示词.md",
+   "size": 28147
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/31.webp",
+   "size": 178482
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/32.webp",
+   "size": 187402
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/33.webp",
+   "size": 177848
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/34.webp",
+   "size": 168894
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/35.webp",
+   "size": 164060
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/36.webp",
+   "size": 167970
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/37.webp",
+   "size": 158484
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/38.webp",
+   "size": 179952
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/39.webp",
+   "size": 174300
+  },
+  {
+   "path": "cases/qinghua/batch4/缩略/40.webp",
+   "size": 176350
+  },
+  {
+   "path": "cases/qinghua/batch4/配置/卷目.json",
+   "size": 24421
+  },
+  {
+   "path": "cases/qinghua/batch4/青花纹饰谱_道教纹饰.html",
+   "size": 39801004
+  },
+  {
    "path": "cases/qinghua/index.html",
    "size": 3245
   },
@@ -1355,8 +1603,168 @@
    "size": 3691
   },
   {
+   "path": "cases/qinghua/上器/dj_anbaxian/01_展开贴图.webp",
+   "size": 686052
+  },
+  {
+   "path": "cases/qinghua/上器/dj_anbaxian/02_线稿.webp",
+   "size": 790246
+  },
+  {
+   "path": "cases/qinghua/上器/dj_anbaxian/03_暗八仙上器.html",
+   "size": 4558057
+  },
+  {
+   "path": "cases/qinghua/上器/dj_anbaxian/04_上器.png",
+   "size": 1224023
+  },
+  {
+   "path": "cases/qinghua/上器/dj_baxian/01_展开贴图.webp",
+   "size": 646200
+  },
+  {
+   "path": "cases/qinghua/上器/dj_baxian/02_线稿.webp",
+   "size": 751056
+  },
+  {
+   "path": "cases/qinghua/上器/dj_baxian/03_八仙过海上器.html",
+   "size": 4377831
+  },
+  {
+   "path": "cases/qinghua/上器/dj_baxian/04_上器.png",
+   "size": 1183585
+  },
+  {
+   "path": "cases/qinghua/上器/dj_lingzhi/01_展开贴图.webp",
+   "size": 724552
+  },
+  {
+   "path": "cases/qinghua/上器/dj_lingzhi/02_线稿.webp",
+   "size": 796056
+  },
+  {
+   "path": "cases/qinghua/上器/dj_lingzhi/03_灵芝瑞草上器.html",
+   "size": 4676607
+  },
+  {
+   "path": "cases/qinghua/上器/dj_lingzhi/04_上器.png",
+   "size": 1254855
+  },
+  {
+   "path": "cases/qinghua/上器/dj_pantao/01_展开贴图.webp",
+   "size": 718592
+  },
+  {
+   "path": "cases/qinghua/上器/dj_pantao/02_线稿.webp",
+   "size": 785994
+  },
+  {
+   "path": "cases/qinghua/上器/dj_pantao/03_蟠桃仙实上器.html",
+   "size": 4591103
+  },
+  {
+   "path": "cases/qinghua/上器/dj_pantao/04_上器.png",
+   "size": 1257390
+  },
+  {
+   "path": "cases/qinghua/上器/dj_penglai/01_展开贴图.webp",
+   "size": 647220
+  },
+  {
+   "path": "cases/qinghua/上器/dj_penglai/02_线稿.webp",
+   "size": 755080
+  },
+  {
+   "path": "cases/qinghua/上器/dj_penglai/03_蓬莱三山上器.html",
+   "size": 4312559
+  },
+  {
+   "path": "cases/qinghua/上器/dj_penglai/04_上器.png",
+   "size": 1191205
+  },
+  {
+   "path": "cases/qinghua/上器/dj_sanqing/01_展开贴图.webp",
+   "size": 777382
+  },
+  {
+   "path": "cases/qinghua/上器/dj_sanqing/02_线稿.webp",
+   "size": 865096
+  },
+  {
+   "path": "cases/qinghua/上器/dj_sanqing/03_三清朝元上器.html",
+   "size": 4750627
+  },
+  {
+   "path": "cases/qinghua/上器/dj_sanqing/04_上器.png",
+   "size": 1267917
+  },
+  {
+   "path": "cases/qinghua/上器/dj_songhe/01_展开贴图.webp",
+   "size": 620660
+  },
+  {
+   "path": "cases/qinghua/上器/dj_songhe/02_线稿.webp",
+   "size": 688286
+  },
+  {
+   "path": "cases/qinghua/上器/dj_songhe/03_松鹤白鹿上器.html",
+   "size": 4232271
+  },
+  {
+   "path": "cases/qinghua/上器/dj_songhe/04_上器.png",
+   "size": 1224486
+  },
+  {
+   "path": "cases/qinghua/上器/dj_taiji/01_展开贴图.webp",
+   "size": 671014
+  },
+  {
+   "path": "cases/qinghua/上器/dj_taiji/02_线稿.webp",
+   "size": 754376
+  },
+  {
+   "path": "cases/qinghua/上器/dj_taiji/03_太极八卦上器.html",
+   "size": 4441059
+  },
+  {
+   "path": "cases/qinghua/上器/dj_taiji/04_上器.png",
+   "size": 1188980
+  },
+  {
+   "path": "cases/qinghua/上器/dj_xingsu/01_展开贴图.webp",
+   "size": 659390
+  },
+  {
+   "path": "cases/qinghua/上器/dj_xingsu/02_线稿.webp",
+   "size": 707022
+  },
+  {
+   "path": "cases/qinghua/上器/dj_xingsu/03_二十八宿上器.html",
+   "size": 4397567
+  },
+  {
+   "path": "cases/qinghua/上器/dj_xingsu/04_上器.png",
+   "size": 1196671
+  },
+  {
+   "path": "cases/qinghua/上器/dj_yuren/01_展开贴图.webp",
+   "size": 608864
+  },
+  {
+   "path": "cases/qinghua/上器/dj_yuren/02_线稿.webp",
+   "size": 673376
+  },
+  {
+   "path": "cases/qinghua/上器/dj_yuren/03_羽人升仙上器.html",
+   "size": 4242859
+  },
+  {
+   "path": "cases/qinghua/上器/dj_yuren/04_上器.png",
+   "size": 1207996
+  },
+  {
    "path": "cases/qinghua/上器/index.html",
-   "size": 3646733
+   "size": 5437982
   },
   {
    "path": "cases/qinghua/上器/qh_baihua/01_展开贴图.webp",
@@ -1695,6 +2103,46 @@
    "size": 936496
   },
   {
+   "path": "cases/qinghua/上器/ref/dj_anbaxian.webp",
+   "size": 729548
+  },
+  {
+   "path": "cases/qinghua/上器/ref/dj_baxian.webp",
+   "size": 694740
+  },
+  {
+   "path": "cases/qinghua/上器/ref/dj_lingzhi.webp",
+   "size": 762822
+  },
+  {
+   "path": "cases/qinghua/上器/ref/dj_pantao.webp",
+   "size": 769674
+  },
+  {
+   "path": "cases/qinghua/上器/ref/dj_penglai.webp",
+   "size": 705342
+  },
+  {
+   "path": "cases/qinghua/上器/ref/dj_sanqing.webp",
+   "size": 805120
+  },
+  {
+   "path": "cases/qinghua/上器/ref/dj_songhe.webp",
+   "size": 668548
+  },
+  {
+   "path": "cases/qinghua/上器/ref/dj_taiji.webp",
+   "size": 717760
+  },
+  {
+   "path": "cases/qinghua/上器/ref/dj_xingsu.webp",
+   "size": 719688
+  },
+  {
+   "path": "cases/qinghua/上器/ref/dj_yuren.webp",
+   "size": 657576
+  },
+  {
    "path": "cases/qinghua/上器/ref/fanshi.jpg",
    "size": 1097197
   },
@@ -1760,11 +2208,11 @@
   },
   {
    "path": "cases/qinghua/上器/spec.json",
-   "size": 12973
+   "size": 18211
   },
   {
    "path": "cases/qinghua/图版/index.html",
-   "size": 2346
+   "size": 2359
   },
   {
    "path": "cases/qinghua/图版/三态对照.webp",
@@ -1824,7 +2272,7 @@
   },
   {
    "path": "cases/qinghua/展开长卷/index.html",
-   "size": 3688
+   "size": 3716
   },
   {
    "path": "cases/qinghua/工具代码/index.html",
@@ -1904,7 +2352,7 @@
   },
   {
    "path": "cases/qinghua/缩略/index.html",
-   "size": 3029
+   "size": 3059
   },
   {
    "path": "cases/qinghua/青花纹饰谱.html",
@@ -3524,7 +3972,7 @@
   },
   {
    "path": "scripts/mkwall.py",
-   "size": 4655
+   "size": 4787
   },
   {
    "path": "src/README.md",
