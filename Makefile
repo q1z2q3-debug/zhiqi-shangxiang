@@ -1,10 +1,12 @@
 PY := python3
 
-.PHONY: help verify test-core manifest repro8 repro6 baseline boards e2e package
+.PHONY: help verify test-core manifest home wall patterns repro8 repro6 baseline boards e2e package
 
 help:
 	@echo "verify    静态校验整个仓库（不需要浏览器）"
 	@echo "test-core 内核契约测试（剖面/投影/接缝/展平/内嵌）"
+	@echo "home      重生成总站首页 index.html（缩略图现压内嵌）"
+	@echo "wall      重生成三十卷谱系墙"
 	@echo "manifest  重生成 MANIFEST.json（--check 只比对）"
 	@echo "repro8    从参考图重跑八方梅瓶（正8棱）"
 	@echo "repro6    从参考图重跑六方瓶（正6棱）"
@@ -18,6 +20,12 @@ verify:
 
 test-core:
 	$(PY) tests/test_core.py
+
+home:
+	$(PY) scripts/mkhome.py
+
+wall:
+	$(PY) scripts/mkwall.py
 
 manifest:
 	$(PY) scripts/mkmanifest.py
