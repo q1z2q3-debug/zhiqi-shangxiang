@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 724,
- "total_bytes": 392643556,
+ "files": 740,
+ "total_bytes": 444145490,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -48,7 +48,7 @@
   },
   {
    "path": "MANIFEST.json",
-   "size": 55090
+   "size": 56936
   },
   {
    "path": "Makefile",
@@ -828,7 +828,7 @@
   },
   {
    "path": "cases/patterns/README.md",
-   "size": 2168
+   "size": 3591
   },
   {
    "path": "cases/patterns/chanzhilian/01_展开贴图.png",
@@ -852,19 +852,79 @@
   },
   {
    "path": "cases/patterns/gen.py",
-   "size": 9617
+   "size": 13542
   },
   {
    "path": "cases/patterns/index.html",
-   "size": 227166
+   "size": 1000256
+  },
+  {
+   "path": "cases/patterns/mdt_nei/01_展开贴图.png",
+   "size": 3285828
+  },
+  {
+   "path": "cases/patterns/mdt_nei/02_线稿.png",
+   "size": 2552587
+  },
+  {
+   "path": "cases/patterns/mdt_nei/03_曼陀罗内.html",
+   "size": 4369887
+  },
+  {
+   "path": "cases/patterns/mdt_nei/04_上器.png",
+   "size": 1087951
+  },
+  {
+   "path": "cases/patterns/mdt_nei/ref/master.jpg",
+   "size": 4093097
+  },
+  {
+   "path": "cases/patterns/mdt_wai/01_展开贴图.png",
+   "size": 3599153
+  },
+  {
+   "path": "cases/patterns/mdt_wai/02_线稿.png",
+   "size": 2073266
+  },
+  {
+   "path": "cases/patterns/mdt_wai/03_曼陀罗外.html",
+   "size": 6980402
+  },
+  {
+   "path": "cases/patterns/mdt_wai/04_上器.png",
+   "size": 1141928
+  },
+  {
+   "path": "cases/patterns/mdt_wai/ref/master.jpg",
+   "size": 4568246
+  },
+  {
+   "path": "cases/patterns/mdt_zhong/01_展开贴图.png",
+   "size": 3715832
+  },
+  {
+   "path": "cases/patterns/mdt_zhong/02_线稿.png",
+   "size": 2688413
+  },
+  {
+   "path": "cases/patterns/mdt_zhong/03_曼陀罗中.html",
+   "size": 5256006
+  },
+  {
+   "path": "cases/patterns/mdt_zhong/04_上器.png",
+   "size": 1149095
+  },
+  {
+   "path": "cases/patterns/mdt_zhong/ref/master.jpg",
+   "size": 4152459
   },
   {
    "path": "cases/patterns/metrics.json",
-   "size": 649
+   "size": 1298
   },
   {
    "path": "cases/patterns/spec.json",
-   "size": 1811
+   "size": 3778
   },
   {
    "path": "cases/patterns/suihan/01_展开贴图.png",
@@ -2517,6 +2577,10 @@
   {
    "path": "scripts/mkmanifest.py",
    "size": 2702
+  },
+  {
+   "path": "scripts/mkpatterns.py",
+   "size": 4884
   },
   {
    "path": "src/README.md",

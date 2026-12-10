@@ -9,14 +9,34 @@
     "horizon": 0.978,
     "phi_gap": 0.02
   },
-  "yunchuan": {
-    "seam_joint": 5.53,
-    "seam_median": 5.98,
-    "seam_ratio": 0.925,
-    "body_cover_min": 99.9,
+  "mdt_nei": {
+    "seam_joint": 5.13,
+    "seam_median": 5.95,
+    "seam_ratio": 0.863,
+    "body_cover_min": 98.7,
     "body_cover_median": 100.0,
     "gap_rows": 0,
-    "horizon": 0.99,
+    "horizon": 0.963,
+    "phi_gap": 0.02
+  },
+  "mdt_wai": {
+    "seam_joint": 18.31,
+    "seam_median": 16.81,
+    "seam_ratio": 1.09,
+    "body_cover_min": 17.6,
+    "body_cover_median": 39.0,
+    "gap_rows": 149,
+    "horizon": 0.885,
+    "phi_gap": 0.02
+  },
+  "mdt_zhong": {
+    "seam_joint": 9.94,
+    "seam_median": 12.2,
+    "seam_ratio": 0.815,
+    "body_cover_min": 12.0,
+    "body_cover_median": 84.2,
+    "gap_rows": 12,
+    "horizon": 0.454,
     "phi_gap": 0.02
   },
   "suihan": {
@@ -27,6 +47,16 @@
     "body_cover_median": 100.0,
     "gap_rows": 0,
     "horizon": 0.236,
+    "phi_gap": 0.02
+  },
+  "yunchuan": {
+    "seam_joint": 5.53,
+    "seam_median": 5.98,
+    "seam_ratio": 0.925,
+    "body_cover_min": 99.9,
+    "body_cover_median": 100.0,
+    "gap_rows": 0,
+    "horizon": 0.99,
     "phi_gap": 0.02
   }
 }

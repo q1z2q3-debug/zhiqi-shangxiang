@@ -76,6 +76,59 @@ def to_wrap(im, k=220, height=None):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB')
 
 
+def add_fret(im, rows=64, units=26, feather=10, ground=(223, 233, 246)):
+    """units 仅作参考，实际按带高自算，确保格子是方的。"""
+    """回纹带：方形螺旋单元等距连缀，上下弦纹收边。
+
+    回纹是纯几何，交给程序 —— AI 画回纹十有八九转角不方、间距不齐。
+    units 取整数，跨 u=0 的单元按周期复制，环向闭合。
+    """
+    a = np.array(im).astype(np.float32)
+    _, w = a.shape[:2]
+    band = Image.new('RGB', (w, rows), ground)
+    d = ImageDraw.Draw(band)
+    # 单元必须是方的：按带高定间距，再由整宽回算，保证跨 u=0 闭合
+    pitch = rows * 1.04
+    units = max(4, int(round(w / pitch)))
+    uw = w / float(units)
+    size = min(uw * 0.82, rows * 0.68)
+    cy = rows * 0.5
+    seq = [(-0.50, 0.50), (0.50, 0.50), (0.50, -0.50), (-0.34, -0.50), (-0.34, 0.34),
+           (0.34, 0.34), (0.34, -0.34), (-0.18, -0.34), (-0.18, 0.18), (0.18, 0.18)]
+    for i in range(units):
+        cx = (i + 0.5) * uw
+        for off in (-w, 0, w):
+            d.line([(cx + off + x * size, cy + y * size) for x, y in seq],
+                   fill=(26, 58, 104), width=3, joint='curve')
+    d.line([(0, 2), (w, 2)], fill=(26, 58, 104), width=4)
+    d.line([(0, rows - 3), (w, rows - 3)], fill=(26, 58, 104), width=4)
+    b = np.array(band).astype(np.float32)
+    a[:rows] = b
+    for j in range(feather):
+        t = j / float(feather)
+        a[rows + j] = a[rows + j] * t + b[-1] * (1 - t)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB')
+
+
+def add_fret_at(im, frac=0.24, rows=56, units=26, feather=6):
+    """器身中部一圈回纹带（传统挂肩上）。
+
+    回纹要方正，就不能放在细颈上 —— 颈部圆周只有肩部六分之一，同样宽度的格子压上去
+    会变成竖条。肩部圆周大，26 个单元上去正好近方。
+    """
+    a = np.array(im).astype(np.float32)
+    _, w = a.shape[:2]
+    band = add_fret(Image.new('RGB', (w, rows + feather), (223, 233, 246)),
+                    rows=rows, units=units, feather=0)
+    b = np.array(band).astype(np.float32)
+    y0 = int(a.shape[0] * frac)
+    a[y0:y0 + rows] = b[:rows]
+    for j in range(feather):
+        t = 1 - j / float(feather)
+        a[y0 + rows + j] = a[y0 + rows + j] * t + b[rows + j] * (1 - t)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB')
+
+
 def add_neck(im, rows, leaves=12, feather=14, ground=(246, 249, 252)):
     """颈部蕉叶：等分绕圈、叶尖同高、跨 u=0 周期复制。
 
@@ -158,10 +211,33 @@ def build_one(spec, exact=False, shoot=True):
     hh = H_EXACT if exact else H
 
     im = trim_white(master)
+    if spec.get('crop'):
+        # 母本自带的上下白边/弦纹外留白，裁掉再拉满，否则上器后是一圈空白断层
+        t, b = spec['crop']
+        w0, h0 = im.size
+        im = im.crop((0, int(h0 * t), w0, int(h0 * (1 - b))))
     wrap = to_wrap(im, k=220, height=hh)
-    if spec.get('neck', True):
+    band = spec.get('band', 'leaf')
+    if band in ('leaf', 'leaf+fret'):
         wrap = add_neck(wrap, rows=int(round(hh * spec.get('neck_frac', 0.112))),
                         leaves=spec.get('leaves', 12))
+    if band in ('fret', 'leaf+fret'):
+        wrap = add_fret(wrap, rows=int(round(hh * spec.get('fret_frac', 0.052))),
+                        units=spec.get('neck_units', spec.get('units', 26)))
+    if spec.get('mid_fret'):
+        wrap = add_fret_at(wrap, frac=spec.get('mid_frac', 0.24),
+                           rows=int(round(hh * spec.get('mid_rows', 0.045))),
+                           units=spec.get('mid_units', 26))
+    if spec.get('foot_fret'):
+        # 足墙一圈回纹：把带贴回去（自下而上），同样靠周期复制闭合
+        foot = add_fret(Image.new('RGB', (wrap.width, wrap.height), (246, 249, 252)),
+                        rows=int(round(hh * spec.get('fret_frac', 0.052))),
+                        units=spec.get('units', 26))
+        fa = np.array(foot)[:int(round(hh * spec.get('fret_frac', 0.052))) + 10]
+        wa = np.array(wrap)
+        n = fa.shape[0]
+        wa[-n:] = fa
+        wrap = Image.fromarray(wa, 'RGB')
     wrap.save(os.path.join(out, '01_展开贴图.png'))
     line = to_line(wrap)
     line.save(os.path.join(out, '02_线稿.png'))
@@ -215,8 +291,16 @@ def main():
     res = {}
     for s in todo:
         res[s['key']] = build_one(s, exact=a.exact, shoot=not a.no_shot)
-    json.dump(res, open(os.path.join(HERE, 'metrics.json'), 'w', encoding='utf-8'),
-              ensure_ascii=False, indent=2)
+    mp = os.path.join(HERE, 'metrics.json')   # 合并写，别把别的纹饰指标冲掉
+    old = {}
+    if os.path.exists(mp):
+        try:
+            old = json.load(open(mp, encoding='utf-8'))
+        except Exception:
+            old = {}
+    old.update(res)
+    old = {k: old[k] for k in sorted(old)}
+    json.dump(old, open(mp, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     print('→ cases/patterns/metrics.json')
 
 
