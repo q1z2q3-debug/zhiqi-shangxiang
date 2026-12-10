@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+<title>小桥流水人家 · 制器尚象</title>
+<style>
+  :root{--ink:#1b3a63;--paper:#f7f3e8;--line:#d8cfba}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;color:var(--ink);
+    font-family:"Noto Serif CJK SC","Songti SC","AR PL UKai CN",serif;
+    background:radial-gradient(120% 90% at 50% 0%,#fbf8ef 0%,#f2ecdd 55%,#e8e0cd 100%)}
+  #c{display:block;width:100%;height:100%}
+  header{position:fixed;left:24px;top:18px;z-index:5;pointer-events:none}
+  h1{margin:0;font-size:19px;letter-spacing:.16em;font-weight:600}
+  header p{margin:6px 0 0;font-size:12px;letter-spacing:.06em;color:#6b7f96}
+  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:6;display:flex;gap:2px;
+      background:rgba(255,253,246,.86);border:1px solid var(--line);border-radius:999px;padding:5px;
+      max-width:calc(100vw - 24px)}
+  nav button{border:0;background:transparent;color:#5b6f86;font:inherit;font-size:13px;
+      padding:8px 13px;border-radius:999px;cursor:pointer;letter-spacing:.04em;white-space:nowrap}
+  nav button[aria-pressed="true"]{background:#1b3a63;color:#f7f3e8}
+  #tools{position:fixed;right:20px;top:16px;z-index:6;display:flex;flex-direction:column;gap:7px}
+  #tools button{border:1px solid var(--line);background:rgba(255,253,246,.86);color:#3c5573;
+      font:inherit;font-size:12px;padding:6px 11px;border-radius:9px;cursor:pointer;letter-spacing:.04em}
+  .pane{position:fixed;inset:0;display:none;overflow:auto;-webkit-overflow-scrolling:touch;
+      padding:78px 16px 86px}
+  .pane.on{display:block}
+  .pane svg{display:block;margin:0 auto;max-width:min(1480px,100%);height:auto}
+  .pane img{display:block;margin:0 auto;max-width:min(880px,100%);height:auto}
+  #hud{position:fixed;left:20px;bottom:80px;z-index:6;font-size:11px;color:#7c8b9b;
+      letter-spacing:.03em;line-height:1.7;white-space:pre;pointer-events:none}
+  .note{max-width:760px;margin:14px auto 0;font-size:12px;line-height:1.9;color:#68788a;text-align:center}
+  @media (max-width:760px){
+    header{left:14px;top:12px}
+    h1{font-size:16px;letter-spacing:.10em}
+    header p{display:none}
+    #tools{right:8px;top:10px;flex-direction:row;gap:4px}
+    #tools button{font-size:10.5px;padding:4px 7px;border-radius:7px}
+    #hud{display:none}
+    nav{bottom:10px;padding:4px}
+    nav button{font-size:11.5px;padding:7px 8px;letter-spacing:0}
+    .pane{padding:56px 8px 70px}
+    .note{font-size:11px;line-height:1.8}
+  }
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<header><h1>小桥流水人家</h1>
+  <p>制器尚象 · 形（梅瓶）／象（天净沙）／工（满铺青花）</p></header>
+<div id="tools">
+  <button id="btnSpin">暂停旋转</button>
+  <button id="btnWire">线稿</button>
+  <button id="btnReset">复位</button>
+</div>
+<section class="pane" id="p1">__FLAT__
+<p class="note">整圈展开贴图 2048×1024（2:1，u 绕一圈、v 自口沿至足）。满铺：从口沿到足墙一路铺到底，不设分带、不留弦纹断口。</p></section>
+<section class="pane" id="p2">__SOLID__
+<p class="note">线稿档：同一张母本压出的笔道，观感检查用。贴到器身上按「线稿」键即可换看。</p></section>
+<nav>
+  <button data-p="p1" aria-pressed="false">① 展开</button>
+  <button data-p="p2" aria-pressed="false">② 线稿</button>
+  <button data-p="p3" aria-pressed="true">③ 三维</button>
+</nav>
+<div id="hud"></div>
+<script>__THREE__</script>
+<script>
+(function(){
+  var TEX_LINE = "__TEX_LINE__", TEX_COL = "__TEX_COL__";
+  var PROF = __PROF__;
+
+  var canvas = document.getElementById('c');
+  var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(34, 1, 1, 20000);
+
+  var root = new THREE.Group(); scene.add(root);
+
+  var pts = PROF.map(function(p){ return new THREE.Vector2(p[0], p[1] - 500); });
+  var inner = [];
+  for (var i = pts.length - 1; i >= 0; i--) {
+    var k = (i > 140) ? 0.90 : 0.94;
+    inner.push(new THREE.Vector2(Math.max(pts[i].x * k, 4), pts[i].y));
+  }
+  var ring = pts.concat(inner);
+
+  var SEG = 168;
+  var geo = new THREE.LatheGeometry(ring, SEG);
+  (function fixUV(){
+    var uv = geo.attributes.uv, RL = ring.length, N = 160;
+    for (var k = 0; k < uv.count; k++) {
+      var j = k % RL, i = Math.floor(k / RL);
+      var vv = (j <= N) ? (N - j) / N : (j - N) / N;
+      uv.setXY(k, i / SEG, Math.min(1, Math.max(0, vv)));
+    }
+    uv.needsUpdate = true;
+  })();
+  var loader = new THREE.TextureLoader();
+  var tCol = loader.load(TEX_COL), tLine = loader.load(TEX_LINE);
+  [tCol, tLine].forEach(function(t){ t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; });
+
+  var matCol = new THREE.MeshPhysicalMaterial({map:tCol, roughness:0.46, metalness:0.0,
+      clearcoat:0.26, clearcoatRoughness:0.30, side:THREE.DoubleSide});
+  var matLine = new THREE.MeshBasicMaterial({map:tLine, side:THREE.DoubleSide});
+  var mesh = new THREE.Mesh(geo, matCol); root.add(mesh);
+
+  var wire = new THREE.LineSegments(new THREE.WireframeGeometry(geo),
+    new THREE.LineBasicMaterial({color:0x2c4f7c, transparent:true, opacity:0.16}));
+  wire.visible = false; root.add(wire);
+
+  var cav = new THREE.Mesh(new THREE.LatheGeometry(
+      pts.map(function(p){ return new THREE.Vector2(p.x*0.86, p.y); }), 96),
+    new THREE.MeshBasicMaterial({color:0x2b3f5c, side:THREE.BackSide}));
+  root.add(cav);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xc9bda3, 0.72));
+  var key = new THREE.DirectionalLight(0xfff6e6, 0.95); key.position.set(-900,1400,1300); scene.add(key);
+  var fill = new THREE.DirectionalLight(0xdfe9f7, 0.50); fill.position.set(1200,300,700); scene.add(fill);
+  var rim = new THREE.DirectionalLight(0xbcd2ee, 0.60); rim.position.set(400,600,-1500); scene.add(rim);
+
+  // ---- 取景：按可用区域把整器装进画面（上下留出标题与页签）
+  var VFOV = 34 * Math.PI / 180;
+  var BBOX = (function(){
+    var mx = 0, my = 0;
+    pts.forEach(function(p){ mx = Math.max(mx, p.x); my = Math.max(my, Math.abs(p.y)); });
+    return [mx, my, mx];
+  })();
+  var base = 2280, zoom = 1, yaw = Math.PI + 0.30, pitch = 0.05, spin = true;
+
+  function avail(){
+    var narrow = innerWidth < 761;
+    var top = narrow ? 52 : 84, bot = narrow ? 62 : 96;
+    return {h: Math.max(160, innerHeight - top - bot), w: Math.max(160, innerWidth - 24)};
+  }
+  function camDir(){
+    return [Math.sin(yaw)*Math.cos(pitch), Math.sin(pitch), Math.cos(yaw)*Math.cos(pitch)];
+  }
+  // 逐角点解算：把整器（含内壁）的包围盒 8 角投到 NDC，缩放到刚好装进安全区
+  function fitDist(){
+    var a = avail();
+    var tanV = Math.tan(VFOV / 2), tanH = tanV * (innerWidth / innerHeight);
+    var ay = (a.h / innerHeight) * 0.97;          // 纵向可用比例
+    var ax = Math.min(0.97, (a.w / innerWidth)) * 0.97;
+    var R = BBOX, d = 2600;
+    for (var it = 0; it < 10; it++){
+      var dir = camDir();
+      var f = [-dir[0], -dir[1], -dir[2]];
+      var r = [Math.cos(yaw), 0, -Math.sin(yaw)];
+      var u = [r[1]*f[2]-r[2]*f[1], r[2]*f[0]-r[0]*f[2], r[0]*f[1]-r[1]*f[0]];
+      var worst = 0;
+      for (var i = 0; i < 8; i++){
+        var Q = [ (i&1? R[0] : -R[0]), (i&2? R[1] : -R[1]), (i&4? R[2] : -R[2]) ];
+        var P = [d*dir[0], d*dir[1], d*dir[2]];
+        var V = [Q[0]-P[0], Q[1]-P[1], Q[2]-P[2]];
+        var z = V[0]*f[0] + V[1]*f[1] + V[2]*f[2];
+        if (z < 1) { worst = 99; break; }
+        var sx = Math.abs((V[0]*r[0]+V[1]*r[1]+V[2]*r[2]) / (z * tanH)) / ax;
+        var sy = Math.abs((V[0]*u[0]+V[1]*u[1]+V[2]*u[2]) / (z * tanV)) / ay;
+        worst = Math.max(worst, sx, sy);
+      }
+      d *= Math.max(0.6, Math.min(1.8, worst));
+      if (Math.abs(worst - 1) < 0.005) break;
+    }
+    return d;
+  }
+  function layout(){
+    var a = avail();
+    camera.aspect = innerWidth / innerHeight;
+    var d = fitDist() * zoom;
+    camera.position.set(d*Math.sin(yaw)*Math.cos(pitch), 20*zoom + d*Math.sin(pitch),
+                        d*Math.cos(yaw)*Math.cos(pitch));
+    // 目标点略上移，使器身落在标题与页签之间的正中
+    var top = innerWidth < 761 ? 52 : 84, bot = innerWidth < 761 ? 62 : 96;
+    var shift = (top - bot) / 2;
+    var world = shift * (2 * d * Math.tan(VFOV/2)) / innerHeight;
+    camera.lookAt(0, -world + 0, 0);
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  }
+  addEventListener('resize', layout); layout();
+
+  // ---- 交互：单指旋转 / 双指缩放 / 滚轮缩放
+  var drag = false, px = 0, py = 0, pinch = 0;
+  canvas.addEventListener('pointerdown', function(e){
+    if (e.isPrimary) { drag = true; px = e.clientX; py = e.clientY; }
+  });
+  addEventListener('pointerup', function(){ drag = false; pinch = 0; });
+  canvas.addEventListener('pointercancel', function(){ drag = false; pinch = 0; });
+  addEventListener('pointermove', function(e){
+    if (e.pointerType === 'touch' && e.isPrimary === false) return;
+    if (!drag) return;
+    if (yaw === null) return;
+    yaw -= (e.clientX - px) * 0.006;
+    pitch = Math.max(-0.55, Math.min(0.75, pitch + (e.clientY - py) * 0.004));
+    px = e.clientX; py = e.clientY;
+  });
+  canvas.addEventListener('wheel', function(e){
+    e.preventDefault();
+    zoom = Math.max(0.75, Math.min(3.2, zoom * (e.deltaY > 0 ? 1.06 : 0.94)));
+  }, {passive:false});
+  // 双指捏合
+  var touches = {};
+  canvas.addEventListener('touchstart', function(e){
+    if (e.touches.length === 2){
+      pinch = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                         e.touches[0].clientY - e.touches[1].clientY);
+      drag = false;
+    }
+  }, {passive:true});
+  canvas.addEventListener('touchmove', function(e){
+    if (e.touches.length === 2 && pinch){
+      var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                         e.touches[0].clientY - e.touches[1].clientY);
+      zoom = Math.max(0.75, Math.min(3.2, zoom * (pinch / d)));
+      pinch = d;
+      e.preventDefault();
+    }
+  }, {passive:false});
+  canvas.addEventListener('touchend', function(){ pinch = 0; }, {passive:true});
+
+  document.getElementById('btnSpin').onclick = function(){
+    spin = !spin; this.textContent = spin ? '暂停旋转' : '继续旋转';
+  };
+  document.getElementById('btnWire').onclick = function(){
+    wire.visible = !wire.visible;
+    this.textContent = wire.visible ? '回到青花' : '线稿';
+    mesh.material = wire.visible ? matLine : matCol;
+  };
+  document.getElementById('btnReset').onclick = function(){
+    yaw = Math.PI + 0.30; pitch = 0.05; zoom = 1;
+  };
+
+  function show(id){
+    ['p1','p2'].forEach(function(k){
+      document.getElementById(k).classList.toggle('on', k === id);
+    });
+    canvas.style.display = (id === 'p3') ? 'block' : 'none';
+    document.querySelectorAll('nav button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.p === id ? 'true' : 'false');
+    });
+    if (id === 'p3') layout();
+  }
+  document.querySelectorAll('nav button').forEach(function(b){
+    b.onclick = function(){ show(b.dataset.p); };
+  });
+  show('p3');
+
+  var bad = 0;
+  for (var i = 0; i < ring.length; i++){
+    if(!isFinite(ring[i].x) || !isFinite(ring[i].y) || ring[i].x < 0) bad++;
+  }
+  var tri = geo.index ? geo.index.count/3 : geo.attributes.position.count/3;
+  var hud = document.getElementById('hud');
+  function report(){
+    hud.textContent = '剖面点 ' + ring.length + ' · 顶点 ' + geo.attributes.position.count +
+      ' · 三角面 ' + Math.round(tri) +
+      '\n自检：' + (bad === 0 ? '几何无 NaN ✓' : '异常点 ' + bad + ' ✗') +
+      ' · 贴图 ' + (tCol.image ? tCol.image.width + '×' + tCol.image.height : '载入中') +
+      '\n拖拽旋转 · 滚轮/双指缩放';
+  }
+  report();
+  setTimeout(report, 900);
+
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(spin && canvas.style.display !== 'none') yaw += 0.0032;
+    layout();
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+</body></html>

@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 685,
- "total_bytes": 310151385,
+ "files": 692,
+ "total_bytes": 326130217,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -825,6 +825,34 @@
   {
    "path": "cases/craft/underglaze-red-3d.html",
    "size": 3612811
+  },
+  {
+   "path": "cases/xiaoqiao/01_展开贴图.png",
+   "size": 3767991
+  },
+  {
+   "path": "cases/xiaoqiao/02_线稿.png",
+   "size": 3036710
+  },
+  {
+   "path": "cases/xiaoqiao/03_小桥流水人家.html",
+   "size": 4788258
+  },
+  {
+   "path": "cases/xiaoqiao/README.md",
+   "size": 1186
+  },
+  {
+   "path": "cases/xiaoqiao/build.py",
+   "size": 4579
+  },
+  {
+   "path": "cases/xiaoqiao/ref/xiaoqiao_ai.jpg",
+   "size": 4367850
+  },
+  {
+   "path": "cases/xiaoqiao/template.html",
+   "size": 12258
   },
   {
    "path": "cases/yonge/01_平面线稿.png",
