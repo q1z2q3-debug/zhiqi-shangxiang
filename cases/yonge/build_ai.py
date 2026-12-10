@@ -265,6 +265,41 @@ def cmd_html():
     print('html ok', round(os.path.getsize(p) / 1048576, 2), 'MB')
 
 
+
+# ------------------------------------------------------------------ ⑤ 拓扑 / 浮绘版
+def _ink_alpha(w=1500):
+    """把白描母本转成「墨线=亮」的灰度图，给 alphaMap 用。"""
+    im = Image.open(LINE_PNG).convert('L').crop((CROP[2], CROP[0], CROP[3], CROP[1]))
+    im = im.resize((w, int(round(w * im.height / im.width))), Image.LANCZOS)
+    a = 255.0 - np.asarray(im).astype(np.float32)
+    a = np.clip((a - 26) * 2.0, 0, 255).astype(np.uint8)
+    out = Image.fromarray(a, 'L')
+    buf = io.BytesIO(); out.save(buf, 'JPEG', quality=92)
+    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
+def cmd_html_topo():
+    three = open('/home/user/Doubao/chats/38459344203890434/zhiqi-shangxiang/'
+                 'cases/yuhuchun/vendor/three.min.js', encoding='utf-8').read()
+    flat_svg = open(os.path.join(OUT, '01_平面线稿.svg'), encoding='utf-8').read().replace(
+        '<?xml version="1.0" encoding="UTF-8"?>', '')
+    solid_svg = open(os.path.join(OUT, '02_立体线稿.svg'), encoding='utf-8').read().replace(
+        '<?xml version="1.0" encoding="UTF-8"?>', '')
+    prof = [[round(B.r_of(i / 160.0), 2), round((1 - i / 160.0) * B.H, 2)] for i in range(161)]
+    col_b64 = base64.b64encode(open(os.path.join(OUT, '03_上色.png'), 'rb').read()).decode()
+    tpl = open(os.path.join(B.HERE, 'template_topo.html'), encoding='utf-8').read()
+    html = (tpl.replace('__THREE__', three)
+               .replace('__TEX_COL__', _b64(COLOR_PNG, 1600))
+               .replace('__TEX_LINE__', _b64(LINE_PNG, 800))
+               .replace('__TEX_ALPHA__', _ink_alpha(1500))
+               .replace('__PROF__', repr(prof))
+               .replace('__FLAT__', flat_svg).replace('__SOLID__', solid_svg)
+               .replace('__COLOR_PNG__', col_b64))
+    p = os.path.join(OUT, '05_咏鹅梅瓶_拓扑浮绘.html')
+    open(p, 'w', encoding='utf-8').write(html)
+    print('html_topo ok', round(os.path.getsize(p) / 1048576, 2), 'MB')
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'flat'
-    {'flat': cmd_flat, 'solid': cmd_solid, 'color': cmd_color, 'html': cmd_html}[cmd]()
+    {'flat': cmd_flat, 'solid': cmd_solid, 'color': cmd_color, 'html': cmd_html, 'html2': cmd_html_topo}[cmd]()
