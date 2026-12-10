@@ -55,12 +55,16 @@ def trim_white(im, tol=248):
                     min(im.width, cols[-1] + 5), min(im.height, rows[-1] + 5)))
 
 
-def to_wrap(im, k=96):
-    """整圈贴图：拉伸到 2048×1024，再做首尾交叉淡化，消掉竖缝。"""
+def to_wrap(im, k=220):
+    """整圈贴图：拉伸到 2048×1024，首尾 k 列交叉淡化，输出宽度 2048−k。
+
+    关键在**不再缩回 2048**：wrap_blend 的产物的第 0 列正是原图第 W−k 列，
+    而末列是第 W−k−1 列，两者在原图里本来就相邻 —— 所以绕一圈是严格闭合的。
+    一旦再 resize 回 2048，重采样会把这份相邻关系抹掉，接缝就又回来了。
+    """
     im = im.resize((W, HH), Image.LANCZOS)
-    a = CT.wrap_blend(np.array(im), k)                # 输出宽度 W−k
-    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB')
-    return im.resize((W, HH), Image.LANCZOS)          # 补回 W，行内拉伸可忽略
+    a = CT.wrap_blend(np.array(im), k)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB')
 
 
 def to_line(im, paper=(247, 244, 236), ink=(22, 61, 110)):
