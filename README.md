@@ -244,6 +244,16 @@ zhiqi-shangxiang/
 | 许可 | MIT（见 `LICENSE`；案例轨另附 `cases/yuhuchun/LICENSE` 与 `NOTICE.md`） |
 | 版本 | 引擎轨 v13.0 · 案例轨 v4.1 · 工序轨 v3 |
 
+### 冷存（大件不在仓内）
+
+| tag | 装什么 | 资产 |
+|---|---|---|
+| [`v-coldstore-2026-12-10`](https://github.com/q1z2q3-debug/zhiqi-shangxiang/releases/tag/v-coldstore-2026-12-10) | 二十卷青花母本原图、旧大 3D 页、玉壶春 v4.1 发布包 | `zhiqi-shangxiang-coldstore-2026-12-10.zip` 281 MB |
+| [`v-coldstore-daojiao4-2026-12-10`](https://github.com/q1z2q3-debug/zhiqi-shangxiang/releases/tag/v-coldstore-daojiao4-2026-12-10) | 道教纹饰谱第四批（卷 31–40）十张 AI 母本 | `daojiao4-muben-31-40.zip` 49.1 MB |
+| [`v-coldstore-tracks-2026-12-10`](https://github.com/q1z2q3-debug/zhiqi-shangxiang/releases/tag/v-coldstore-tracks-2026-12-10) | 早期三轨里未被页面引用的大件：玉壶春 v4.1 发布包（与主冷存重复）、`cases/craft/pattern` 14–16 系列源图与统一 SVG、线描 PNG | `tracks-bigfiles-2026-12-10.zip` 37 MB |
+
+冷存资产名一律 ASCII（平台会把中文名替换成 `_._`），路径结构在包内完整保留，解压按原路径放回即可。
+
 > 十份成品 HTML 合计约 96 MB（base64 内嵌贴图），单文件均 < GitHub 100 MB 上限，可直接随仓托管；若希望仓库轻量，可把 `examples/*.html` 加入 `.gitignore`，用 `make repro8` 本地重建。
 
 ---

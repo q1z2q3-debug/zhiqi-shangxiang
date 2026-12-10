@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1088,
- "total_bytes": 887786137,
+ "files": 1068,
+ "total_bytes": 840910194,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -48,7 +48,7 @@
   },
   {
    "path": "MANIFEST.json",
-   "size": 78557
+   "size": 88662
   },
   {
    "path": "Makefile",
@@ -56,7 +56,7 @@
   },
   {
    "path": "README.md",
-   "size": 15800
+   "size": 16837
   },
   {
    "path": "assets/README.md",
@@ -491,14 +491,6 @@
    "size": 115081
   },
   {
-   "path": "cases/craft/pattern/14_blue_top_color.jpg",
-   "size": 234891
-  },
-  {
-   "path": "cases/craft/pattern/14_blue_top_lineart.jpg",
-   "size": 230340
-  },
-  {
    "path": "cases/craft/pattern/14_celadon_top.svg",
    "size": 115081
   },
@@ -515,80 +507,12 @@
    "size": 437138
   },
   {
-   "path": "cases/craft/pattern/15_blue_color_annotated.jpg",
-   "size": 545831
-  },
-  {
-   "path": "cases/craft/pattern/15_blue_lineart_annotated.jpg",
-   "size": 556801
-  },
-  {
    "path": "cases/craft/pattern/15_full_lineart_all.png",
    "size": 1684471
   },
   {
-   "path": "cases/craft/pattern/16_blue_source.jpg",
-   "size": 2165523
-  },
-  {
-   "path": "cases/craft/pattern/16_blue_unified.svg",
-   "size": 1451408
-  },
-  {
-   "path": "cases/craft/pattern/16_blue_unified_lineart.png",
-   "size": 291686
-  },
-  {
-   "path": "cases/craft/pattern/16_celadon_source.jpg",
-   "size": 1513583
-  },
-  {
-   "path": "cases/craft/pattern/16_celadon_unified.svg",
-   "size": 2600801
-  },
-  {
-   "path": "cases/craft/pattern/16_celadon_unified_lineart.png",
-   "size": 303438
-  },
-  {
    "path": "cases/craft/pattern/16_full_lineart_all.png",
    "size": 1635926
-  },
-  {
-   "path": "cases/craft/pattern/16_octagonal_source.jpg",
-   "size": 2554031
-  },
-  {
-   "path": "cases/craft/pattern/16_octagonal_unified.svg",
-   "size": 1662057
-  },
-  {
-   "path": "cases/craft/pattern/16_octagonal_unified_lineart.png",
-   "size": 310895
-  },
-  {
-   "path": "cases/craft/pattern/16_painted_source.jpg",
-   "size": 3018546
-  },
-  {
-   "path": "cases/craft/pattern/16_painted_unified.svg",
-   "size": 1285851
-  },
-  {
-   "path": "cases/craft/pattern/16_painted_unified_lineart.png",
-   "size": 207847
-  },
-  {
-   "path": "cases/craft/pattern/16_red_source.jpg",
-   "size": 2450340
-  },
-  {
-   "path": "cases/craft/pattern/16_red_unified.svg",
-   "size": 2515388
-  },
-  {
-   "path": "cases/craft/pattern/16_red_unified_lineart.png",
-   "size": 340841
   },
   {
    "path": "cases/craft/pattern/craft_report.json",
@@ -2629,10 +2553,6 @@
   {
    "path": "cases/yuhuchun/README.md",
    "size": 5966
-  },
-  {
-   "path": "cases/yuhuchun/archive/青花瓷瓶3D复原项目_v4.1_发布包.zip",
-   "size": 22646987
   },
   {
    "path": "cases/yuhuchun/assets/01_纹饰复刻.png",
