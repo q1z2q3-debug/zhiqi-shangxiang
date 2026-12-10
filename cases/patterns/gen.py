@@ -205,10 +205,16 @@ def horizon_ratio(master):
 # ------------------------------------------------------------------ 出页
 def build_one(spec, exact=False, shoot=True):
     key = spec['key']
-    out = os.path.join(HERE, key)
+    out = os.path.join(REPO, spec.get('dir', os.path.join('cases/patterns', key)))
     os.makedirs(os.path.join(out, 'ref'), exist_ok=True)
     master = Image.open(spec['master']).convert('RGB')
-    hh = H_EXACT if exact else H
+    pr = CP.get(spec.get('profile', '梅瓶'), H=HEIGHT)   # 器型可按 spec 换（梅瓶／葫芦）
+    if exact:
+        hh = int(round(W / (2 * math.pi * pr.rmax)))     # 该器型自己的零畸变画幅
+    elif spec.get('fit'):
+        hh = int(round(W / (2 * math.pi * pr.rmax)))
+    else:
+        hh = H
 
     im = trim_white(master)
     if spec.get('crop'):
@@ -242,7 +248,7 @@ def build_one(spec, exact=False, shoot=True):
     line = to_line(wrap)
     line.save(os.path.join(out, '02_线稿.png'))
 
-    prof = [[round(PROF.r(i / 160.0), 2), round((1 - i / 160.0) * HEIGHT, 2)] for i in range(161)]
+    prof = [[round(pr.r(i / 160.0), 2), round((1 - i / 160.0) * HEIGHT, 2)] for i in range(161)]
     tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     html = (tpl.replace('__THREE__', open(THREE, encoding='utf-8').read())
                .replace('__TITLE__', spec['title'])
