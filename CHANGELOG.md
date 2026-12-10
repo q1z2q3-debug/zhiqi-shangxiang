@@ -13,6 +13,10 @@
 - 新增 `scripts/mkmanifest.py`（MANIFEST 由生成取代手写，`--check` 只比对）；清单 372 → 682，校验唯一红灯熄灭
 - 新增 `tests/test_core.py` 29 条契约；`tests/verify_repo.py` 增 `[8] core 内核整合` 十项
 - `.gitignore` 增加 `out/`、`out_math/`、`_solid_raster.png`（重跑中间物）
+- 新增 `core/mesh.py`：车削 `revolution` / 正 n 棱 `faceted` / `write_obj` / `R_at`，把引擎轨三份同名实现收拢
+- `src/adapt.py`、`adapt_v13.py`、`facet_proto.py` 的车削各降为 3–4 行薄封装；等价性已证：`write_obj` 输出逐字节相同（144334 B）、八方重跑 `梅瓶_棱角.obj` 40611 行顶点段与 `data/meshes/八方_棱角.obj` 逐字节相同、`适配实测.json` 除文件名字段外全同
+- `tests/verify_repo.py` 增薄封装守卫：`def lathe` 函数体 > 6 行或不调 `CORE_MESH` 即红
+- `tests/test_core.py` 扩到 38 条，新增网格一节（顶点公式、包围盒对称、法线按面恒定 8 种、SEG 上取整、绕序非退化、OBJ 三段行数）
 
 ## v13.0 · 复杂器形突破（本会话第二轮）
 
