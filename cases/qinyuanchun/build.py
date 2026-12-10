@@ -18,7 +18,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -67,6 +67,50 @@ def to_wrap(im, k=220):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB')
 
 
+def add_neck(im, rows=110, leaves=12, feather=14):
+    """颈部蕉叶纹：一圈 18 片，叶尖朝口，下设双弦纹，纹饰与器身同用一色。
+
+    为什么程序画而不是再 AI 生成：蕉叶要**等分绕圈**、叶尖要落在口沿同一高度、
+    叶片左右对称，AI 给不了这种几何精度；而器身山水本来就需要写意，才交给母本。
+    画在融合后的整圈图上，元素跨 u=0 时按周期复制，接缝自然跟着闭合。
+    """
+    a = np.array(im).astype(np.float32)
+    H, W = a.shape[:2]
+    band = Image.new('RGB', (W, rows + 34), (246, 249, 252))   # 极淡影青地，不是纯白纸
+    d = ImageDraw.Draw(band)
+    step = W / float(leaves)
+    ink = (26, 58, 104)
+    wash = (204, 218, 240)
+    deep = (163, 189, 222)
+    for i in range(leaves):
+        cx = (i + 0.5) * step
+        for off in (-W, 0, W):                       # 周期复制，跨缝不缺口
+            x = cx + off
+            hw = step * 0.50
+            base = rows
+            tip = 14
+            mid = base - rows * 0.52
+            poly = [(x - hw, base), (x - hw * 0.62, mid), (x, tip),
+                    (x + hw * 0.62, mid), (x + hw, base)]
+            d.polygon(poly, fill=wash)
+            # 叶内只留一道淡分水，靠中脉略浓；画满会成竖条，反而看不出蕉叶
+            d.polygon([(x - hw * 0.30, base), (x - hw * 0.14, mid + 16), (x, tip + 14),
+                       (x, base)], fill=deep)
+            d.line(poly + [poly[0]], fill=ink, width=3)
+            d.line([(x, tip + 8), (x, base)], fill=ink, width=2)
+    d.line([(0, 6), (W, 6)], fill=ink, width=4)      # 口沿下一道细弦，收住最上缘
+    for y in (rows + 9, rows + 19):                  # 颈肩交界的双弦纹
+        d.line([(0, y), (W, y)], fill=ink, width=4)
+    b = np.array(band).astype(np.float32)
+    a[:b.shape[0]] = b
+    # 下沿羽化：弦纹之下 16 行把蕉叶底与器身接上，不留硬白线
+    y0 = b.shape[0]
+    for j in range(feather):
+        t = j / float(feather)
+        a[y0 + j] = a[y0 + j] * t + b[-1] * (1 - t)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB')
+
+
 def to_line(im, paper=(247, 244, 236), ink=(22, 61, 110)):
     """线稿档：亮度压成墨量，纸底上只留笔道。
 
@@ -90,7 +134,7 @@ def data_uri(im, fmt='PNG', **kw):
 def build():
     master, mp = load_master()
     print('母本', mp, master.size)
-    wrap = to_wrap(trim_white(master))
+    wrap = add_neck(to_wrap(trim_white(master)))
     wrap.save(os.path.join(OUT, '01_展开贴图.png'))
     print('贴图 01_展开贴图.png', wrap.size)
 
