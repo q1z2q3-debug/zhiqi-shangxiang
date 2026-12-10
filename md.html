@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文档阅读 · 制器尚象</title>
+<style>
+  :root{--ink:#22354c;--sub:#6b7c8f;--line:#e2e8ee;--bg:#fbfaf6;--accent:#2f5d8a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.85 -apple-system,"PingFang SC","Noto Serif CJK SC",serif}
+  header{position:sticky;top:0;background:rgba(251,250,246,.94);border-bottom:1px solid var(--line);
+         padding:12px 20px;display:flex;gap:14px;align-items:center;backdrop-filter:blur(6px);z-index:5}
+  header a{color:var(--accent);text-decoration:none;font-size:14px}
+  header .t{font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  main{max-width:760px;margin:0 auto;padding:28px 22px 90px}
+  h1{font-size:26px;line-height:1.4;margin:8px 0 20px;font-weight:600}
+  h2{font-size:20px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 8px;color:#2c4763}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0 12px 1.3em;padding:0}
+  li{margin:6px 0}
+  code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.9em}
+  pre{background:#f2f4f7;padding:14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.6}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#f4f6f9}
+  blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid #cdd8e3;color:var(--sub)}
+  a{color:var(--accent)}
+  .err{color:#a4402f}
+</style></head>
+<body>
+<header><a href="javascript:history.back()">← 返回</a><span class="t" id="path"></span></header>
+<main id="view"><p class="err">载入中…</p></main>
+<script>
+const file = new URLSearchParams(location.search).get('f') || '';
+document.getElementById('path').textContent = file;
+
+function inline(s){
+  s = s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  s = s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+  return s;
+}
+function render(md){
+  const L = md.split(/\r?\n/); let out=[]; let i=0; let inCode=false, buf=[];
+  const flush = () => { if(buf.length){ out.push('<p>'+inline(buf.join(' '))+'</p>'); buf=[]; } };
+  while(i < L.length){
+    let s = L[i];
+    if(/^```/.test(s)){ flush();
+      if(!inCode){ inCode=true; out.push('<pre><code>'); }
+      else { inCode=false; out.push('</code></pre>'); }
+      i++; continue; }
+    if(inCode){ out.push(L[i].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'\n'); i++; continue; }
+    if(/^\s*$/.test(s)){ flush(); i++; continue; }
+    let m;
+    if(m = s.match(/^(#{1,6})\s+(.*)$/)){ flush(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
+    if(/^\s*\|/.test(s)){ flush(); let rows=[];
+      while(i<L.length && /^\s*\|/.test(L[i])){ rows.push(L[i]); i++; }
+      const cells = r => r.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+      const head = cells(rows[0]); const body = rows.slice(2).map(cells);
+      out.push('<table><thead><tr>'+head.map(h=>`<th>${inline(h)}</th>`).join('')+'</tr></thead><tbody>'+
+        body.map(r=>'<tr>'+r.map(c=>`<td>${inline(c)}</td>`).join('')+'</tr>').join('')+'</tbody></table>');
+      continue; }
+    if(m = s.match(/^\s*[-*+]\s+(.*)$/)){ flush(); let items=[];
+      while(i<L.length && (m = L[i].match(/^\s*[-*+]\s+(.*)$/))){ items.push(`<li>${inline(m[1])}</li>`); i++; }
+      out.push('<ul>'+items.join('')+'</ul>'); continue; }
+    if(m = s.match(/^\s*(\d+)[.)]\s+(.*)$/)){ flush(); let items=[];
+      while(i<L.length && (m = L[i].match(/^\s*(\d+)[.)]\s+(.*)$/))){ items.push(`<li>${inline(m[2])}</li>`); i++; }
+      out.push('<ol>'+items.join('')+'</ol>'); continue; }
+    if(/^>\s?/.test(s)){ flush(); let qs=[];
+      while(i<L.length && /^>\s?/.test(L[i])){ qs.push(L[i].replace(/^>\s?/,'')); i++; }
+      out.push('<blockquote>'+inline(qs.join(' '))+'</blockquote>'); continue; }
+    if(/^(-{3,}|\*{3,})$/.test(s.trim())){ flush(); out.push('<hr>'); i++; continue; }
+    buf.push(s.trim()); i++;
+  }
+  flush(); return out.join('\n');
+}
+fetch(encodeURI(file)).then(r=>{ if(!r.ok) throw new Error(r.status); return r.text(); })
+ .then(t=>{ document.getElementById('view').innerHTML = render(t); })
+ .catch(e=>{ document.getElementById('view').innerHTML =
+   '<p class="err">读不到这个文件（'+e.message+'）。源文件与当前页面同目录，可直接打开。</p>'; });
+</script>
+</body></html>
