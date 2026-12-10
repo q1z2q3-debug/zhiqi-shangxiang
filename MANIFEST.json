@@ -3,12 +3,12 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1073,
- "total_bytes": 842158775,
+ "files": 1065,
+ "total_bytes": 838009808,
  "items": [
   {
    "path": ".github/workflows/check.yml",
-   "size": 1020
+   "size": 1684
   },
   {
    "path": ".github/workflows/pages.yml",
@@ -2459,38 +2459,6 @@
    "size": 289189
   },
   {
-   "path": "cases/yonge/math/out_math/01_平面线稿.png",
-   "size": 846852
-  },
-  {
-   "path": "cases/yonge/math/out_math/01_平面线稿.svg",
-   "size": 288448
-  },
-  {
-   "path": "cases/yonge/math/out_math/02_立体线稿.png",
-   "size": 174947
-  },
-  {
-   "path": "cases/yonge/math/out_math/02_立体线稿.svg",
-   "size": 32627
-  },
-  {
-   "path": "cases/yonge/math/out_math/03_上色.png",
-   "size": 298334
-  },
-  {
-   "path": "cases/yonge/math/out_math/03_展开贴图.png",
-   "size": 275440
-  },
-  {
-   "path": "cases/yonge/math/out_math/06_咏鹅梅瓶_数理.html",
-   "size": 1998030
-  },
-  {
-   "path": "cases/yonge/math/out_math/_solid_raster.png",
-   "size": 235938
-  },
-  {
    "path": "cases/yonge/ref/math_color.png",
    "size": 187174
   },
@@ -3904,7 +3872,7 @@
   },
   {
    "path": "scripts/mkmanifest.py",
-   "size": 2791
+   "size": 3495
   },
   {
    "path": "scripts/mkpatterns.py",
@@ -4292,7 +4260,7 @@
   },
   {
    "path": "tests/verify_repo.py",
-   "size": 13876
+   "size": 14157
   },
   {
    "path": "viewer/index.html",

@@ -25,8 +25,20 @@ jobs:
             test -f "$f" || { echo "缺 $f"; exit 1; }
           done
           echo "OK: repo skeleton complete"
-      - name: Homepage is reproducible
+      - name: Homepage is regenerable and stays offline
         run: |
+          # 缩略图经 JPEG/WebP 编码，跨机器的字节不可能一致，故只验「能重生成且判据仍过」：
           python3 scripts/mkhome.py
-          git diff --exit-code -- index.html \
-            || { echo "index.html 与脚本产物不一致，请跑 make home 后提交"; exit 1; }
+          python3 - <<'PY'
+          import re, os, sys, urllib.parse
+          sys.path.insert(0, '.')
+          from core.page import assert_offline
+          s = open('index.html', encoding='utf-8').read()
+          assert_offline(s, allow_hosts=('www.w3.org', 'github.com'))
+          bad = [h for h in re.findall(r'href="([^"]+)"', s)
+                 if not (h.startswith('#') or h.startswith('http'))
+                 and not os.path.exists(urllib.parse.unquote(h.split('?')[0]))]
+          assert not bad, bad[:3]
+          assert '三十卷' in s and '方法与边界' in s
+          print('OK: 首页可重生成，零外链，内链 0 坏链')
+          PY

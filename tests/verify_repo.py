@@ -180,12 +180,18 @@ def main():
     # 7) MANIFEST
     print('\n[7] MANIFEST')
     man = json.loads(rd('MANIFEST.json'))
-    actual = []
-    for dp, dns, fns in os.walk(REPO):
-        dns[:] = [d for d in dns if d not in ('__pycache__', '.git', 'build')]
-        for f in fns:
-            if f.endswith('.pyc') or f == 'MANIFEST.json': continue   # 清单不录自己
-            actual.append(os.path.relpath(os.path.join(dp, f), REPO))
+    import subprocess
+    try:
+        actual = [x for x in subprocess.run(['git', 'ls-files', '-z'], cwd=REPO,
+                  capture_output=True, check=True).stdout.decode().split('\0') if x]
+        actual = [a for a in actual if a != 'MANIFEST.json']
+    except Exception:
+        actual = []
+        for dp, dns, fns in os.walk(REPO):
+            dns[:] = [d for d in dns if d not in ('__pycache__', '.git', 'build')]
+            for f in fns:
+                if f.endswith('.pyc') or f == 'MANIFEST.json': continue
+                actual.append(os.path.relpath(os.path.join(dp, f), REPO))
     listed = set(x['path'] for x in man['items'])
     chk(len(listed - set(actual)) == 0 and len(set(actual) - listed) == 0,
         'MANIFEST 与文件树一致',

@@ -10,6 +10,7 @@
 排除项与 tests/verify_repo.py 的 [7] 完全一致，两边都不许各自定义。
 """
 import os
+import subprocess
 import sys
 import json
 
@@ -18,16 +19,35 @@ SKIP_DIRS = {'__pycache__', '.git', 'build'}
 VERSION = 'v14.0+core-1.0'
 
 
+def tracked():
+    """以 git 跟踪为准：gitignore 里的重跑产物不该进清单（CI 上没有这些文件）。"""
+    try:
+        out = subprocess.run(['git', 'ls-files', '-z'], cwd=REPO,
+                             capture_output=True, check=True).stdout
+        return [x for x in out.decode('utf-8').split('\0') if x]
+    except Exception:
+        return None
+
+
 def walk():
     items = []
-    for dp, dns, fns in os.walk(REPO):
-        dns[:] = [d for d in dns if d not in SKIP_DIRS]
-        for f in sorted(fns):
-            if f.endswith('.pyc') or f == 'MANIFEST.json':   # 清单不录自己，否则改一次尺寸就永远对不上
+    files = tracked()
+    if files is not None:
+        for rel in files:
+            if rel.endswith('.pyc') or rel == 'MANIFEST.json':   # 清单不录自己
                 continue
-            p = os.path.join(dp, f)
-            items.append({'path': os.path.relpath(p, REPO).replace(os.sep, '/'),
-                          'size': os.path.getsize(p)})
+            p = os.path.join(REPO, rel)
+            if os.path.exists(p):
+                items.append({'path': rel, 'size': os.path.getsize(p)})
+    else:
+        for dp, dns, fns in os.walk(REPO):
+            dns[:] = [d for d in dns if d not in SKIP_DIRS]
+            for f in sorted(fns):
+                if f.endswith('.pyc') or f == 'MANIFEST.json':
+                    continue
+                p = os.path.join(dp, f)
+                items.append({'path': os.path.relpath(p, REPO).replace(os.sep, '/'),
+                              'size': os.path.getsize(p)})
     items.sort(key=lambda x: x['path'])
     return items
 
