@@ -184,7 +184,7 @@ def main():
     for dp, dns, fns in os.walk(REPO):
         dns[:] = [d for d in dns if d not in ('__pycache__', '.git', 'build')]
         for f in fns:
-            if f.endswith('.pyc'): continue
+            if f.endswith('.pyc') or f == 'MANIFEST.json': continue   # 清单不录自己
             actual.append(os.path.relpath(os.path.join(dp, f), REPO))
     listed = set(x['path'] for x in man['items'])
     chk(len(listed - set(actual)) == 0 and len(set(actual) - listed) == 0,
@@ -211,7 +211,7 @@ def main():
             '母本按名解析（jpg 亦认）')
 
     # 三轨的入口脚本必须能在仓库原位 import（旧版路径错位，cases/yonge 跑不起来）
-    import importlib
+    import importlib.util
     for mod, path in [('yonge_build', 'cases/yonge/build.py'),
                       ('yonge_build_ai', 'cases/yonge/build_ai.py')]:
         try:

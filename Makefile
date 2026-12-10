@@ -1,8 +1,9 @@
 PY := python3
 
-.PHONY: help verify test-core manifest home wall patterns repro8 repro6 baseline boards e2e package
+.PHONY: help gate verify test-core manifest home wall patterns repro8 repro6 baseline boards e2e package
 
 help:
+	@echo "gate      发布闸门：八道判据一次跑完（CI 同款）"
 	@echo "verify    静态校验整个仓库（不需要浏览器）"
 	@echo "test-core 内核契约测试（剖面/投影/接缝/展平/内嵌）"
 	@echo "home      重出葫芦封面 + 总站首页 index.html（缩略图现压内嵌）"
@@ -14,6 +15,9 @@ help:
 	@echo "boards    重生成棱角原型、压力测试对照板、V13 对照板"
 	@echo "e2e       Playwright 浏览器终验（需 playwright install chromium）"
 	@echo "package   打包为 zip（排除缓存与 build）"
+
+gate:
+	$(PY) scripts/gate.py
 
 verify:
 	$(PY) tests/verify_repo.py

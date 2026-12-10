@@ -23,7 +23,7 @@ def walk():
     for dp, dns, fns in os.walk(REPO):
         dns[:] = [d for d in dns if d not in SKIP_DIRS]
         for f in sorted(fns):
-            if f.endswith('.pyc'):
+            if f.endswith('.pyc') or f == 'MANIFEST.json':   # 清单不录自己，否则改一次尺寸就永远对不上
                 continue
             p = os.path.join(dp, f)
             items.append({'path': os.path.relpath(p, REPO).replace(os.sep, '/'),

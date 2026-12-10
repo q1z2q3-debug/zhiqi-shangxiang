@@ -3,12 +3,12 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1072,
- "total_bytes": 842234934,
+ "files": 1073,
+ "total_bytes": 842158775,
  "items": [
   {
    "path": ".github/workflows/check.yml",
-   "size": 1120
+   "size": 1020
   },
   {
    "path": ".github/workflows/pages.yml",
@@ -16,7 +16,7 @@
   },
   {
    "path": ".github/workflows/verify.yml",
-   "size": 397
+   "size": 434
   },
   {
    "path": ".gitignore",
@@ -47,16 +47,12 @@
    "size": 1517
   },
   {
-   "path": "MANIFEST.json",
-   "size": 86971
-  },
-  {
    "path": "Makefile",
-   "size": 2088
+   "size": 2197
   },
   {
    "path": "README.md",
-   "size": 16837
+   "size": 17350
   },
   {
    "path": "assets/README.md",
@@ -3215,12 +3211,16 @@
    "size": 8234
   },
   {
+   "path": "docs/08-工作流.md",
+   "size": 4233
+  },
+  {
    "path": "docs/README.md",
    "size": 984
   },
   {
    "path": "docs/index.html",
-   "size": 3650
+   "size": 3812
   },
   {
    "path": "docs/声律/index.html",
@@ -3887,6 +3887,10 @@
    "size": 906
   },
   {
+   "path": "scripts/gate.py",
+   "size": 5717
+  },
+  {
    "path": "scripts/mkhome.py",
    "size": 19954
   },
@@ -3900,7 +3904,7 @@
   },
   {
    "path": "scripts/mkmanifest.py",
-   "size": 2702
+   "size": 2791
   },
   {
    "path": "scripts/mkpatterns.py",
@@ -4288,7 +4292,7 @@
   },
   {
    "path": "tests/verify_repo.py",
-   "size": 13824
+   "size": 13876
   },
   {
    "path": "viewer/index.html",

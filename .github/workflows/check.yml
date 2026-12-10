@@ -12,25 +12,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
       - name: Compile all Python sources
-        run: python -m compileall -q src
-      - name: Check deliverables
+        run: python -m compileall -q src core scripts tests
+      - name: Repo skeleton
         run: |
-          test -f index.html
-          test -f .nojekyll
-          test -f README.md
-          test -f src/yuhuchun/run_workflow.py
-          test -f playbook/README.md
-          test -f prompts/README.md
-          test -f examples/README.md
+          for f in index.html .nojekyll README.md MANIFEST.json \
+                   cases/patterns/gen.py scripts/mkhome.py scripts/mkwall.py \
+                   scripts/gate.py docs/08-工作流.md; do
+            test -f "$f" || { echo "缺 $f"; exit 1; }
+          done
           echo "OK: repo skeleton complete"
-      - name: Verify index matches workflow output
+      - name: Homepage is reproducible
         run: |
-          python3 - <<'PY'
-          import hashlib, pathlib
-          a = pathlib.Path('index.html').read_bytes()
-          b = pathlib.Path('src/yuhuchun/矢量诗器_玉壶春·视觉效果谱.html').read_bytes()
-          assert hashlib.md5(a).hexdigest() == hashlib.md5(b).hexdigest(), 'index.html 与工作流产物不一致'
-          print('OK: index.html == workflow output')
-          PY
+          python3 scripts/mkhome.py
+          git diff --exit-code -- index.html \
+            || { echo "index.html 与脚本产物不一致，请跑 make home 后提交"; exit 1; }

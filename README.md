@@ -130,6 +130,19 @@ python3 tests/e2e_browser.py --html examples/八方梅瓶_突破版3D.html   # �
 
 ---
 
+## 工作流
+
+一条链贯通「长卷 → 上器 → 谱系墙 → 首页 → 冷存 → 发布」，每步有命令、有产物、有判据：
+
+```bash
+make home      # 重出葫芦封面 + 总站首页
+make wall      # 三十卷谱系墙
+make manifest  # 重写 MANIFEST.json
+make gate      # 八道发布闸（CI 同款）：校验／清单／内链／外链／上器齐全／接缝／贴图／体积
+```
+
+细节、新接一批卷的步骤、回滚办法见 [`docs/08-工作流.md`](docs/08-工作流.md)。
+
 ## 仓库结构
 
 ```

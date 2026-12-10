@@ -15,5 +15,5 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Static repository checks
-        run: python tests/verify_repo.py
+      - name: Release gate（体积预算在 CI 浅克隆上跳过）
+        run: python3 scripts/gate.py --no-size
