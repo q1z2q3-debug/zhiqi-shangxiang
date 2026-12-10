@@ -13,8 +13,11 @@ import html
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIRS = ['demos', 'playbook', 'prompts', 'docs',
-        'docs/声律', 'docs/梅瓶', 'docs/玉壶春', 'docs/鸮尊']
+DIRS = ['demos', 'playbook', 'prompts', 'docs', 'assets', 'src',
+        'docs/声律', 'docs/梅瓶', 'docs/玉壶春', 'docs/鸮尊',
+        'assets/母本', 'assets/成品', 'assets/矢量', 'assets/长卷母本',
+        'assets/设计稿', 'assets/内容', 'assets/数据', 'assets/模型',
+        'assets/字体', 'assets/references']
 
 CSS = """
 :root{--ink:#22354c;--sub:#6b7c8f;--line:#e2e8ee;--bg:#fbfaf6;--accent:#2f5d8a}
@@ -28,8 +31,11 @@ p.sub{color:var(--sub);font-size:14px;margin:0}
 main{max-width:820px;margin:0 auto;padding:8px 22px 80px}
 ul{list-style:none;padding:0;margin:18px 0}
 li{border-bottom:1px solid var(--line)}
-a.item{display:flex;justify-content:space-between;gap:16px;align-items:baseline;
-       padding:13px 4px;text-decoration:none;color:var(--ink)}
+a.item{display:flex;justify-content:space-between;gap:14px;align-items:center;
+       padding:11px 4px;text-decoration:none;color:var(--ink)}
+a.item .n{margin-right:auto}
+img.thumb{width:58px;height:58px;object-fit:cover;border-radius:6px;
+          border:1px solid var(--line);background:#eef2f6;flex:0 0 58px}
 a.item:hover{background:#f3f6fa}
 a.item .n{font-size:16px}
 a.item .m{color:var(--sub);font-size:12.5px;white-space:nowrap}
@@ -62,13 +68,23 @@ def build(d, rel_up):
         elif dn.endswith('.md'):
             items.append((nice(dn), rel_up + 'md.html?f=' +
                           urllib.parse.quote(d + '/' + dn), 'Markdown · ' + kb(p), 2))
+        elif dn.lower().endswith(('.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg')):
+            items.append((nice(dn), urllib.parse.quote(dn),
+                          dn.rsplit('.', 1)[-1].upper() + ' · ' + kb(p), 3, dn))
+        elif dn.lower().endswith(('.json', '.obj', '.glb', '.gltf', '.csv', '.txt',
+                                  '.py', '.js', '.html', '.zip', '.ttf', '.otf', '.woff2')):
+            items.append((nice(dn), urllib.parse.quote(dn),
+                          dn.rsplit('.', 1)[-1].upper() + ' · ' + kb(p), 4))
     items.sort(key=lambda x: (x[3], x[0]))
     rows = []
-    for name, href, meta, _ in items:
+    for it in items:
+        name, href, meta = it[0], it[1], it[2]
+        thumb = it[4] if len(it) > 4 else None
         tgt = ' target="_blank" rel="noopener"' if href.endswith('.html') and 'md.html' not in href else ''
-        rows.append('<li><a class="item" href="%s"%s><span class="n">%s</span>'
+        pic = ('<img class="thumb" loading="lazy" src="%s" alt="">' % html.escape(thumb)) if thumb else ''
+        rows.append('<li><a class="item" href="%s"%s>%s<span class="n">%s</span>'
                     '<span class="m">%s</span></a></li>'
-                    % (html.escape(href), tgt, html.escape(name), html.escape(str(meta))))
+                    % (html.escape(href), tgt, pic, html.escape(name), html.escape(str(meta))))
     title = d.replace('/', ' · ')
     page = ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
