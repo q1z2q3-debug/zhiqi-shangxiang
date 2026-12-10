@@ -244,7 +244,10 @@ def build_one(spec, exact=False, shoot=True):
         t, b = spec['crop']
         w0, h0 = im.size
         im = im.crop((0, int(h0 * t), w0, int(h0 * (1 - b))))
-    wrap = to_wrap(im, k=220, height=hh)
+    if spec.get('roll'):
+        # 相位平移：把接缝挪到图案的空档处（开光、分段构图尤需）
+        im = Image.fromarray(np.roll(np.array(im), int(im.width * float(spec['roll'])), axis=1), 'RGB')
+    wrap = to_wrap(im, k=int(spec.get('blend_k', 220)), height=hh)
     band = spec.get('band', 'leaf')
     if band in ('leaf', 'leaf+fret'):
         wrap = add_neck(wrap, rows=int(round(hh * spec.get('neck_frac', 0.112))),
