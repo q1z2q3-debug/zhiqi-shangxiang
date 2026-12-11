@@ -1,0 +1,28 @@
+{
+  "case": "cases/bodhi",
+  "page": "13_六相材质层.html",
+  "page_md5": "eedf2fbaa8eaa49bc90a42868933ea8d",
+  "page_bytes": 2529363,
+  "selfcheck": "66/66",
+  "selfcheck_j": "13/13",
+  "checks": 66,
+  "fails": 0,
+  "fail_lines": [],
+  "export": {
+    "ok": true,
+    "bytes": 331918,
+    "parts": 5,
+    "verts": 3588,
+    "faces": 3544
+  },
+  "shots": [],
+  "buttons": 30,
+  "viewport": [
+    1400,
+    1000
+  ],
+  "external_refs": 0,
+  "pageerrors": [],
+  "clean": true,
+  "note": "v15.5 六相材质层页；审计在临时目录跑，产物在此，page_md5 对 cases/bodhi/13_六相材质层.html"
+}
