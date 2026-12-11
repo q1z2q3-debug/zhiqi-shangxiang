@@ -252,6 +252,15 @@ def main():
                       thumb(img, box=box, crop=c.get('crop', 'vase')),
                       c.get('badge')))
     H.append('</div>')
+    # 并排仓：专题仓独立开发布，本站只挂入口，不搬它的历史证据
+    twin = [c for c in reg['cases'] if c.get('site')]
+    for c in twin:
+        H.append('<p class="note" style="margin:16px 0 0">并排仓 · '
+                 '<a href="%s" style="color:var(--accent)">%s 专题站</a>'
+                 '（<a href="%s" style="color:var(--accent)">源码</a>）——'
+                 '本站收其成品页、构建链与 %s 张方法卡；16 个历史成品、308 张逐版截图、'
+                 '20 余份网格史留在专题仓查。两仓并排，不覆盖、不合并。</p>'
+                 % (c['site'], c['title'], c.get('repo', c['site']), 11))
     cover = os.path.join(ROOT, 'cases/hulu/07_七子记封面_小.webp')
     if os.path.exists(cover):
         H.append('<a class="strip" href="%s">'
@@ -318,7 +327,8 @@ def main():
     out = ''.join(H)
     sys.path.insert(0, ROOT)
     from core.page import assert_offline
-    assert_offline(out, allow_hosts=('www.w3.org','github.com'))
+    assert_offline(out, allow_hosts=('www.w3.org', 'github.com',
+                                     'q1z2q3-debug.github.io'))
     p = os.path.join(ROOT, 'index.html')
     open(p, 'w', encoding='utf-8').write(out)
     print('写出 %s  %.0f KB' % (p, os.path.getsize(p) / 1024))

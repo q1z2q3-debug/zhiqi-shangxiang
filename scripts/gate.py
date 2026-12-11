@@ -87,7 +87,9 @@ def gate_offline():
     from core.page import assert_offline
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     try:
-        assert_offline(s, allow_hosts=('www.w3.org', 'github.com'))
+        # 放行自家 Pages 的两个域：首页作为门户要指得到并排仓，仍属自有资产
+        assert_offline(s, allow_hosts=('www.w3.org', 'github.com',
+                                       'q1z2q3-debug.github.io'))
         add('首页外链', True, '零外链')
     except Exception as e:
         add('首页外链', False, str(e)[:70])

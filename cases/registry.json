@@ -124,7 +124,10 @@
         "playbook": "playbook/菩提壶/",
         "prompts": "prompts/菩提壶/",
         "shots": "cases/bodhi/验收图/"
-      }
+      },
+      "site": "https://q1z2q3-debug.github.io/bodhi-teapot-3d/",
+      "repo": "https://github.com/q1z2q3-debug/bodhi-teapot-3d",
+      "relation": "并排不合并：成品页、构建链、方法卡入本站；历史成品、逐版截图、网格史留在专题仓"
     }
   ]
 }

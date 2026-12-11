@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## v15.1 · 并排仓落地（本轮第五段）
+
+- 用户「可以并排吧」→ 建公开仓 [`bodhi-teapot-3d`](https://github.com/q1z2q3-debug/bodhi-teapot-3d)，
+  整包 98 MB／309 文件入库，Pages 走 **main 根 + `.nojekyll` 直发**：
+  https://q1z2q3-debug.github.io/bodhi-teapot-3d/ （`index.html` 2525821 B，与上传件 md5 同）
+- 部署踩坑：`actions/deploy-pages` 连续两轮「Found 0 artifact(s)」——上传 67.9 MB 成功、
+  deploy 端读不到，与仓库内容无关；改分支直发后一次成功。已撤掉该仓的 artifact 部署工作流。
+- 本仓与专题仓分工定型（见 `docs/09` 第六节）：结论/方法/可复现链进主干，逐版截图与网格史留专题仓。
+- 首页器型谱下方增「并排仓」入口（专题站 + 源码两条链接）；`cases/registry.json` 增
+  `site`/`repo`/`relation` 三字段，入口由登记册生成。
+- `assert_offline` 与闸门 4 的放行名单增 `q1z2q3-debug.github.io`：首页作为门户须指得到并排仓，
+  仍是自有资产，不算外链失守。
+
 ## v15.0 · 案例登记与形制审计（本会话第四轮）
 
 - 用户把菩提無礙壺整包（`bodhi-teapot-3d`，98 MB／308 文件）交来，要求「增量升级融合突破」。

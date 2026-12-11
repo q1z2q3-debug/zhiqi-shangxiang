@@ -4,7 +4,7 @@
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
  "files": 1137,
- "total_bytes": 850683561,
+ "total_bytes": 850687874,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 8728
+   "size": 9804
   },
   {
    "path": "CONTRIBUTING.md",
@@ -356,7 +356,7 @@
   },
   {
    "path": "cases/bodhi/README.md",
-   "size": 5615
+   "size": 5973
   },
   {
    "path": "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
@@ -2512,7 +2512,7 @@
   },
   {
    "path": "cases/registry.json",
-   "size": 4117
+   "size": 4386
   },
   {
    "path": "cases/xiaoqiao/01_展开贴图.png",
@@ -3372,7 +3372,7 @@
   },
   {
    "path": "docs/09-形制对齐与案例审计.md",
-   "size": 5607
+   "size": 6836
   },
   {
    "path": "docs/README.md",
@@ -3868,7 +3868,7 @@
   },
   {
    "path": "index.html",
-   "size": 849771
+   "size": 850227
   },
   {
    "path": "md.html",
@@ -4144,11 +4144,11 @@
   },
   {
    "path": "scripts/gate.py",
-   "size": 10696
+   "size": 10866
   },
   {
    "path": "scripts/mkhome.py",
-   "size": 19377
+   "size": 20132
   },
   {
    "path": "scripts/mkhulu_cover.py",
