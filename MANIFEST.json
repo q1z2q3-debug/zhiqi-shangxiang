@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1135,
- "total_bytes": 850676798,
+ "files": 1137,
+ "total_bytes": 850683561,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -363,8 +363,16 @@
    "size": 5857052
   },
   {
+   "path": "cases/bodhi/assets/fonts/NotoSerif_壺_subset.ttf",
+   "size": 4292
+  },
+  {
    "path": "cases/bodhi/assets/fonts/README.md",
    "size": 167
+  },
+  {
+   "path": "cases/bodhi/assets/fonts/许可说明.txt",
+   "size": 1708
   },
   {
    "path": "cases/bodhi/index.html",
@@ -436,7 +444,7 @@
   },
   {
    "path": "cases/bodhi/源/复现说明.md",
-   "size": 1924
+   "size": 2624
   },
   {
    "path": "cases/bodhi/源/生成_单纯壶隐藏托盘版.py",
@@ -2504,7 +2512,7 @@
   },
   {
    "path": "cases/registry.json",
-   "size": 4054
+   "size": 4117
   },
   {
    "path": "cases/xiaoqiao/01_展开贴图.png",

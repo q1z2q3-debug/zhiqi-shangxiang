@@ -113,7 +113,8 @@
         "needs": [
           "cases/bodhi/源/菩提無礙壺_网格.json",
           "cases/bodhi/源/菩提無礙壺_题名子集.ttf",
-          "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf"
+          "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
+          "cases/bodhi/assets/fonts/NotoSerif_壺_subset.ttf"
         ],
         "note": "洁净沙箱只带四个依赖重跑，成品 md5 逐字节相同；2026-12-12 实测通过"
       },
