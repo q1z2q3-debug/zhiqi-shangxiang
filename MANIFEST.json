@@ -4,7 +4,7 @@
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
  "files": 1137,
- "total_bytes": 850688121,
+ "total_bytes": 850691115,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 9804
+   "size": 10544
   },
   {
    "path": "CONTRIBUTING.md",
@@ -44,7 +44,7 @@
   },
   {
    "path": "LICENSE.md",
-   "size": 1517
+   "size": 3704
   },
   {
    "path": "Makefile",
@@ -52,7 +52,7 @@
   },
   {
    "path": "README.md",
-   "size": 17350
+   "size": 17417
   },
   {
    "path": "assets/README.md",

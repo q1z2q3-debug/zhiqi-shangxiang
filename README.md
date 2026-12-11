@@ -254,7 +254,7 @@ zhiqi-shangxiang/
 |---|---|
 | 仓库 | <https://github.com/q1z2q3-debug/zhiqi-shangxiang> |
 | 站点 | <https://q1z2q3-debug.github.io/zhiqi-shangxiang/>（Pages：`main` / 根目录） |
-| 许可 | MIT（见 `LICENSE`；案例轨另附 `cases/yuhuchun/LICENSE` 与 `NOTICE.md`） |
+| 许可 | 分层：代码 **MIT**（`LICENSE`）；图文/上器/网格 **CC BY-NC-SA 4.0**；字体 SIL OFL 1.1；用户原稿不授出。详见 `LICENSE.md` |
 | 版本 | 引擎轨 v13.0 · 案例轨 v4.1 · 工序轨 v3 |
 
 ### 冷存（大件不在仓内）
