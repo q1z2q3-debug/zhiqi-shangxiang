@@ -237,32 +237,20 @@ def main():
     H.append('<p class="sn">叁</p><h2>器型谱 · 梅瓶、葫芦与菩提壶</h2>')
     H.append('<p class="note">同一套内核换器型：梅瓶 35 点剖面、展开比 1.6462；'
              '葫芦 45 点、双鼓按 φ 反推、展开比 1.477，比 φ 窄 9%，故走 <code>fit</code> 而非等分。'
-             '曼陀罗三转是同一链路上的纯几何母本，用来校回纹与放射。</p>')
+             '曼陀罗三转是同一链路上的纯几何母本，用来校回纹与放射。'
+             '菩提壶不走展开贴图，走三视对齐与数字转译：读数、自检与审计全可复核。'
+             '谱上每一格都由 <code>cases/registry.json</code> 生成。</p>')
     H.append('<div class="grid">')
-    items = [
-        ('cases/patterns/mdt_wai/04_上器.png', 'cases/patterns/mdt_wai/03_%E6%9B%BC%E9%99%80%E7%BD%97%E5%A4%96.html',
-         '曼陀罗 · 外', '肩部回纹程序绘，格子近方', '接缝 1.09'),
-        ('cases/patterns/mdt_zhong/04_上器.png', 'cases/patterns/mdt_zhong/03_%E6%9B%BC%E9%99%80%E7%BD%97%E4%B8%AD.html',
-         '曼陀罗 · 中', '八瓣放射，三朵团花', '接缝 0.81'),
-        ('cases/hulu/04_上器.png', 'cases/hulu/03_%E8%91%AB%E8%8A%A6%E5%A8%83.html',
-         '葫芦瓶 · 七子', '口朝上，双鼓按 φ 反推', '接缝 0.96'),
-        ('cases/yonge/03_上色.png', 'cases/yonge/04_%E5%92%8F%E9%B9%85%E6%A2%85%E7%93%B6.html',
-         '咏鹅梅瓶', 'AI 白描母本 → 矢量 → 上色 → 上器', '四态'),
-        ('cases/xiaoqiao/04_上器.png', 'cases/xiaoqiao/03_%E5%B0%8F%E6%A1%A5%E6%B5%81%E6%B0%B4%E4%BA%BA%E5%AE%B6.html',
-         '小桥流水人家', '满铺构图，题句入画', '青花'),
-        ('cases/qinyuanchun/04_上器.png', 'cases/qinyuanchun/03_%E6%B2%81%E5%9B%AD%E6%98%A5%E9%9B%AA.html',
-         '沁园春 · 雪', '红料 1.79%，第一版定稿', '青花釉里红'),
-    ]
-    for img, href, title, meta, key in items:
-        if not exists(img):
+    # 器型谱一律由 cases/registry.json 生成：加一件器物 = 加一条记录，不改本文件
+    reg = json.load(open(os.path.join(ROOT, 'cases', 'registry.json'), encoding='utf-8'))
+    for c in reg['cases']:
+        img = os.path.join(ROOT, c['thumb'])
+        if not os.path.exists(img):
             continue
-        H.append(card(quote(unquote(href)), title, meta, thumb(os.path.join(ROOT, img),
-                                               box=(520, 760), crop='vase'), key))
-    bodhi = os.path.join(ROOT, 'cases/bodhi/03_正视.png')
-    if os.path.exists(bodhi):
-        H.append(card(quote('cases/bodhi/01_单纯壶版.html'), '菩提無礙壺',
-                      '按 TEA-01 三视逐行实测重建器形，默认单纯壶、V 键请回托碟',
-                      thumb(bodhi, box=(520, 760), crop='none'), '自检 65/65'))
+        box = tuple(c.get('box') or (520, 760))
+        H.append(card(quote(c['entry']), c['title'], c['meta'],
+                      thumb(img, box=box, crop=c.get('crop', 'vase')),
+                      c.get('badge')))
     H.append('</div>')
     cover = os.path.join(ROOT, 'cases/hulu/07_七子记封面_小.webp')
     if os.path.exists(cover):

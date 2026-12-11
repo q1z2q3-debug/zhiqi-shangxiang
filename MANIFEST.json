@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1074,
- "total_bytes": 842011664,
+ "files": 1135,
+ "total_bytes": 850674213,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 5116
+   "size": 8283
   },
   {
    "path": "CONTRIBUTING.md",
@@ -48,7 +48,7 @@
   },
   {
    "path": "Makefile",
-   "size": 2498
+   "size": 2666
   },
   {
    "path": "README.md",
@@ -324,31 +324,171 @@
   },
   {
    "path": "cases/bodhi/03_正视.png",
-   "size": 209592
+   "size": 333127
   },
   {
    "path": "cases/bodhi/04_侧视.png",
-   "size": 137293
+   "size": 269782
   },
   {
    "path": "cases/bodhi/05_俯视.png",
-   "size": 225535
+   "size": 352136
   },
   {
    "path": "cases/bodhi/06_连接点.png",
-   "size": 239235
+   "size": 358251
   },
   {
    "path": "cases/bodhi/07_比例表.png",
-   "size": 295775
+   "size": 380663
   },
   {
    "path": "cases/bodhi/08_自检.txt",
-   "size": 4731
+   "size": 4937
+  },
+  {
+   "path": "cases/bodhi/09_审计.json",
+   "size": 589
+  },
+  {
+   "path": "cases/bodhi/10_自审.txt",
+   "size": 9305
   },
   {
    "path": "cases/bodhi/README.md",
-   "size": 3583
+   "size": 5615
+  },
+  {
+   "path": "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
+   "size": 5857052
+  },
+  {
+   "path": "cases/bodhi/assets/fonts/README.md",
+   "size": 167
+  },
+  {
+   "path": "cases/bodhi/index.html",
+   "size": 3788
+  },
+  {
+   "path": "cases/bodhi/报告/00_项目总览.md",
+   "size": 2768
+  },
+  {
+   "path": "cases/bodhi/报告/01_连接处定位_读图报告.md",
+   "size": 8972
+  },
+  {
+   "path": "cases/bodhi/报告/02_曲面贴合升级与发布报告.md",
+   "size": 7806
+  },
+  {
+   "path": "cases/bodhi/报告/02b_完整壶嘴复刻报告.md",
+   "size": 8860
+  },
+  {
+   "path": "cases/bodhi/报告/02c_直纹壶嘴彻底复刻报告.md",
+   "size": 9746
+  },
+  {
+   "path": "cases/bodhi/报告/03_外圆内方形制翻案报告.md",
+   "size": 7105
+  },
+  {
+   "path": "cases/bodhi/报告/03_附件植入与壁厚_角色审视报告.md",
+   "size": 6671
+  },
+  {
+   "path": "cases/bodhi/报告/04_元认知审视报告.md",
+   "size": 7596
+  },
+  {
+   "path": "cases/bodhi/报告/04_壁厚与壶钮完整复刻报告.md",
+   "size": 8997
+  },
+  {
+   "path": "cases/bodhi/报告/05_TEA01形制对齐报告.md",
+   "size": 8493
+  },
+  {
+   "path": "cases/bodhi/报告/05_单纯壶托盘隐藏报告.md",
+   "size": 5708
+  },
+  {
+   "path": "cases/bodhi/报告/06_稿1定稿改判报告.md",
+   "size": 7833
+  },
+  {
+   "path": "cases/bodhi/报告/07_比例核对报告.md",
+   "size": 7210
+  },
+  {
+   "path": "cases/bodhi/报告/08_资料口径与边界.md",
+   "size": 1913
+  },
+  {
+   "path": "cases/bodhi/报告/index.html",
+   "size": 5094
+  },
+  {
+   "path": "cases/bodhi/源/index.html",
+   "size": 2243
+  },
+  {
+   "path": "cases/bodhi/源/复现说明.md",
+   "size": 1924
+  },
+  {
+   "path": "cases/bodhi/源/生成_单纯壶隐藏托盘版.py",
+   "size": 142681
+  },
+  {
+   "path": "cases/bodhi/源/菩提無礙壺_网格.json",
+   "size": 779
+  },
+  {
+   "path": "cases/bodhi/源/菩提無礙壺_题名子集.ttf",
+   "size": 3004
+  },
+  {
+   "path": "cases/bodhi/验收图/index.html",
+   "size": 3964
+  },
+  {
+   "path": "cases/bodhi/验收图/v6_10_原稿与形制对齐对照板.jpg",
+   "size": 493852
+  },
+  {
+   "path": "cases/bodhi/验收图/v70_06_壁厚对照板.jpg",
+   "size": 169709
+  },
+  {
+   "path": "cases/bodhi/验收图/v70_07_壶钮对照板.jpg",
+   "size": 128330
+  },
+  {
+   "path": "cases/bodhi/验收图/v70_08_壁厚与壶钮形制证据板.jpg",
+   "size": 283953
+  },
+  {
+   "path": "cases/bodhi/验收图/v70_读图_05_俯视_壶嘴端口.png",
+   "size": 138277
+  },
+  {
+   "path": "cases/bodhi/验收图/v71_01_元认知日志.png",
+   "size": 206630
+  },
+  {
+   "path": "cases/bodhi/验收图/v71_03_默认单纯壶_正视.png",
+   "size": 150175
+  },
+  {
+   "path": "cases/bodhi/验收图/v71_04_V显示托盘_正视.png",
+   "size": 175002
+  },
+  {
+   "path": "cases/bodhi/验收图/v71_10_托盘隐藏对照板.jpg",
+   "size": 114700
   },
   {
    "path": "cases/craft/CRAFT.md",
@@ -2363,6 +2503,10 @@
    "size": 12381
   },
   {
+   "path": "cases/registry.json",
+   "size": 4054
+  },
+  {
    "path": "cases/xiaoqiao/01_展开贴图.png",
    "size": 3767991
   },
@@ -3219,12 +3363,16 @@
    "size": 4233
   },
   {
+   "path": "docs/09-形制对齐与案例审计.md",
+   "size": 4856
+  },
+  {
    "path": "docs/README.md",
    "size": 984
   },
   {
    "path": "docs/index.html",
-   "size": 3812
+   "size": 4046
   },
   {
    "path": "docs/声律/index.html",
@@ -3619,6 +3767,10 @@
    "size": 22799541
   },
   {
+   "path": "examples/菩提壶_端到端.md",
+   "size": 1972
+  },
+  {
    "path": "figures/V13_突破升级_对照板.png",
    "size": 620498
   },
@@ -3708,7 +3860,7 @@
   },
   {
    "path": "index.html",
-   "size": 839349
+   "size": 849771
   },
   {
    "path": "md.html",
@@ -3772,7 +3924,55 @@
   },
   {
    "path": "playbook/index.html",
-   "size": 4355
+   "size": 4494
+  },
+  {
+   "path": "playbook/菩提壶/01_身份代入.md",
+   "size": 1826
+  },
+  {
+   "path": "playbook/菩提壶/02_读图定位.md",
+   "size": 1585
+  },
+  {
+   "path": "playbook/菩提壶/03_曲面贴合.md",
+   "size": 1612
+  },
+  {
+   "path": "playbook/菩提壶/04_元认知闭环.md",
+   "size": 1685
+  },
+  {
+   "path": "playbook/菩提壶/05_证伪档案.md",
+   "size": 1555
+  },
+  {
+   "path": "playbook/菩提壶/06_资料口径.md",
+   "size": 1355
+  },
+  {
+   "path": "playbook/菩提壶/07_端口复刻与判据迁移.md",
+   "size": 2241
+  },
+  {
+   "path": "playbook/菩提壶/08_换范式而非调参数.md",
+   "size": 2281
+  },
+  {
+   "path": "playbook/菩提壶/09_形制判断优先于量化指标.md",
+   "size": 1961
+  },
+  {
+   "path": "playbook/菩提壶/10_形制词落成判据且随几何迁移.md",
+   "size": 2543
+  },
+  {
+   "path": "playbook/菩提壶/11_显示状态与几何解耦.md",
+   "size": 1993
+  },
+  {
+   "path": "playbook/菩提壶/index.html",
+   "size": 4107
   },
   {
    "path": "prompts/00_用户指令语料.md",
@@ -3816,7 +4016,43 @@
   },
   {
    "path": "prompts/index.html",
-   "size": 3637
+   "size": 3776
+  },
+  {
+   "path": "prompts/菩提壶/00_硬约束前缀.md",
+   "size": 1003
+  },
+  {
+   "path": "prompts/菩提壶/01_AI现刻_把嘴三稿.md",
+   "size": 1290
+  },
+  {
+   "path": "prompts/菩提壶/02_画质硬约束.md",
+   "size": 935
+  },
+  {
+   "path": "prompts/菩提壶/03_审核六维.md",
+   "size": 709
+  },
+  {
+   "path": "prompts/菩提壶/04_端口判据与不动量清单.md",
+   "size": 1723
+  },
+  {
+   "path": "prompts/菩提壶/05_正交三视读图与判据迁移.md",
+   "size": 1954
+  },
+  {
+   "path": "prompts/菩提壶/06_形制合规硬约束.md",
+   "size": 1691
+  },
+  {
+   "path": "prompts/菩提壶/07_口沿壁厚与盖钮读图清单.md",
+   "size": 2006
+  },
+  {
+   "path": "prompts/菩提壶/index.html",
+   "size": 3427
   },
   {
    "path": "requirements.txt",
@@ -3891,12 +4127,20 @@
    "size": 906
   },
   {
+   "path": "scripts/case_audit.py",
+   "size": 9225
+  },
+  {
+   "path": "scripts/case_rebuild.py",
+   "size": 5243
+  },
+  {
    "path": "scripts/gate.py",
-   "size": 5717
+   "size": 10413
   },
   {
    "path": "scripts/mkhome.py",
-   "size": 20428
+   "size": 19377
   },
   {
    "path": "scripts/mkhulu_cover.py",
@@ -3904,7 +4148,7 @@
   },
   {
    "path": "scripts/mkindex.py",
-   "size": 4978
+   "size": 5118
   },
   {
    "path": "scripts/mkmanifest.py",

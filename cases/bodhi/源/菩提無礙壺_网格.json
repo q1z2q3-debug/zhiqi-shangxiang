@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "v": 3588,
+    "f": 3544,
+    "e": 7128,
+    "seg": 48,
+    "mode": "g1",
+    "pose": "TEA-01 方口定稿 · 原稿姿態",
+    "hmid": 0.19173,
+    "smid": 0.24652,
+    "gap": 0.05479,
+    "angle": 180.0,
+    "spout_z": 0.0
+  },
+  "parts": [
+    {
+      "name": "翁形壶身",
+      "vcount": 1489,
+      "fcount": 1488
+    },
+    {
+      "name": "浅拱盖",
+      "vcount": 720,
+      "fcount": 672
+    },
+    {
+      "name": "滴形钮",
+      "vcount": 476,
+      "fcount": 448
+    },
+    {
+      "name": "D形圈把",
+      "vcount": 420,
+      "fcount": 408
+    },
+    {
+      "name": "双层环带流_TEA01",
+      "vcount": 289,
+      "fcount": 288
+    },
+    {
+      "name": "朱红八边托碟",
+      "vcount": 194,
+      "fcount": 240
+    }
+  ]
+}

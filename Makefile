@@ -1,6 +1,6 @@
 PY := python3
 
-.PHONY: help gate bodhi verify test-core manifest home wall patterns repro8 repro6 baseline boards e2e package
+.PHONY: help gate bodhi audit rebuild verify test-core manifest home wall patterns repro8 repro6 baseline boards e2e package
 
 help:
 	@echo "gate      发布闸门：八道判据一次跑完（CI 同款）"
@@ -8,7 +8,9 @@ help:
 	@echo "test-core 内核契约测试（剖面/投影/接缝/展平/内嵌）"
 	@echo "home      重出葫芦封面 + 总站首页 index.html（缩略图现压内嵌）"
 	@echo "wall      重生成三十卷谱系墙"
-	@echo "bodhi     重出菩提無礙壺（STL/OBJ/三视图/3D 页，见 cases/bodhi/README.md)"
+	@echo "audit     单案例全自动审计：自检+OBJ导出+三视H/Q出图 → 08/09"
+	@echo "rebuild   案例可复现校验：洁净沙箱重跑构建脚本，比对成品 md5"
+	@echo "bodhi     复现并审计菩提無礙壺（rebuild + audit，一步到位)"
 	@echo "manifest  重生成 MANIFEST.json（--check 只比对）"
 	@echo "repro8    从参考图重跑八方梅瓶（正8棱）"
 	@echo "repro6    从参考图重跑六方瓶（正6棱）"
@@ -31,8 +33,14 @@ home:
 	$(PY) scripts/mkhome.py
 
 bodhi:
-	@echo "菩提無礙壺采用用户版 TEA-01（cases/bodhi/01_单纯壶版.html，自检 65/65）"
-	@echo "本仓不重生成该页；OBJ 由页面 S 键导出：cases/bodhi/02_模型.obj"
+	$(PY) scripts/case_rebuild.py --case bodhi
+	$(PY) scripts/case_audit.py cases/bodhi
+
+audit:
+	$(PY) scripts/case_audit.py cases/bodhi
+
+rebuild:
+	$(PY) scripts/case_rebuild.py
 
 wall:
 	$(PY) scripts/mkwall.py

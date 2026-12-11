@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "note": "器型谱的唯一数据源：首页卡片由本册生成，闸门据本册立判据。新增一件器物 = 加一条记录 + 落文件，不改 mkhome.py。entry/thumb 用仓库内相对路径原样写中文，生成时再 quote。 登记了 rebuild 的案例会被闸门在洁净沙箱里重跑一遍，md5 不符即红。",
+  "cases": [
+    {
+      "key": "mdt_wai",
+      "title": "曼陀罗 · 外",
+      "meta": "肩部回纹程序绘，格子近方",
+      "entry": "cases/patterns/mdt_wai/03_曼陀罗外.html",
+      "thumb": "cases/patterns/mdt_wai/04_上器.png",
+      "crop": "vase",
+      "badge": "接缝 1.09",
+      "class": "纹样轨"
+    },
+    {
+      "key": "mdt_zhong",
+      "title": "曼陀罗 · 中",
+      "meta": "八瓣放射，三朵团花",
+      "entry": "cases/patterns/mdt_zhong/03_曼陀罗中.html",
+      "thumb": "cases/patterns/mdt_zhong/04_上器.png",
+      "crop": "vase",
+      "badge": "接缝 0.81",
+      "class": "纹样轨"
+    },
+    {
+      "key": "hulu",
+      "title": "葫芦瓶 · 七子",
+      "meta": "口朝上，双鼓按 φ 反推",
+      "entry": "cases/hulu/03_葫芦娃.html",
+      "thumb": "cases/hulu/04_上器.png",
+      "crop": "vase",
+      "badge": "接缝 0.96",
+      "class": "案例轨"
+    },
+    {
+      "key": "yonge",
+      "title": "咏鹅梅瓶",
+      "meta": "AI 白描母本 → 矢量 → 上色 → 上器",
+      "entry": "cases/yonge/04_咏鹅梅瓶.html",
+      "thumb": "cases/yonge/03_上色.png",
+      "crop": "vase",
+      "badge": "四态",
+      "class": "案例轨"
+    },
+    {
+      "key": "xiaoqiao",
+      "title": "小桥流水人家",
+      "meta": "满铺构图，题句入画",
+      "entry": "cases/xiaoqiao/03_小桥流水人家.html",
+      "thumb": "cases/xiaoqiao/04_上器.png",
+      "crop": "vase",
+      "badge": "青花",
+      "class": "案例轨"
+    },
+    {
+      "key": "qinyuanchun",
+      "title": "沁园春 · 雪",
+      "meta": "红料 1.79%，第一版定稿",
+      "entry": "cases/qinyuanchun/03_沁园春雪.html",
+      "thumb": "cases/qinyuanchun/04_上器.png",
+      "crop": "vase",
+      "badge": "青花釉里红",
+      "class": "案例轨"
+    },
+    {
+      "key": "bodhi",
+      "title": "菩提無礙壺",
+      "meta": "按 TEA-01 三视逐行实测重建器形，默认单纯壶、V 键请回托碟",
+      "entry": "cases/bodhi/01_单纯壶版.html",
+      "thumb": "cases/bodhi/03_正视.png",
+      "crop": "none",
+      "box": [
+        520,
+        760
+      ],
+      "badge": "自检 65/65",
+      "class": "数字转译",
+      "single_file": true,
+      "obj": "cases/bodhi/02_模型.obj",
+      "audit": {
+        "report": "cases/bodhi/09_审计.json",
+        "selfcheck": "65/65",
+        "vertices": 3588,
+        "faces": 3544,
+        "edges": 7128,
+        "parts": 6,
+        "unit_mm": 68.1818,
+        "quad_only": true,
+        "points": [
+          "H0",
+          "H1",
+          "HL",
+          "HT",
+          "HC",
+          "S0",
+          "S0a",
+          "S0b",
+          "S0c",
+          "L0",
+          "K0",
+          "B0",
+          "B1"
+        ],
+        "selfcheck_j": "13/13",
+        "points_n": 13,
+        "buttons": 29
+      },
+      "rebuild": {
+        "builder": "cases/bodhi/源/生成_单纯壶隐藏托盘版.py",
+        "out": "菩提無礙壺_单纯壶版.html",
+        "md5": "4579f31556d9ce4acaec237354798818",
+        "ref": "cases/bodhi/01_单纯壶版.html",
+        "needs": [
+          "cases/bodhi/源/菩提無礙壺_网格.json",
+          "cases/bodhi/源/菩提無礙壺_题名子集.ttf",
+          "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf"
+        ],
+        "note": "洁净沙箱只带四个依赖重跑，成品 md5 逐字节相同；2026-12-12 实测通过"
+      },
+      "sources": {
+        "builder_lines": 2061,
+        "reports": "cases/bodhi/报告/",
+        "playbook": "playbook/菩提壶/",
+        "prompts": "prompts/菩提壶/",
+        "shots": "cases/bodhi/验收图/"
+      }
+    }
+  ]
+}

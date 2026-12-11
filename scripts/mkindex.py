@@ -18,6 +18,8 @@ DIRS = ['demos', 'playbook', 'prompts', 'docs', 'assets', 'src',
         'cases/qinghua/缩略', 'cases/qinghua/svg', 'cases/qinghua/svg/线描', 'cases/qinghua/svg/上色',
         'cases/qinghua/提示词', 'cases/qinghua/报告', 'cases/qinghua/工具代码',
         'docs/声律', 'docs/梅瓶', 'docs/玉壶春', 'docs/鸮尊',
+        'cases/bodhi', 'cases/bodhi/报告', 'cases/bodhi/验收图', 'cases/bodhi/源',
+        'playbook/菩提壶', 'prompts/菩提壶',
         'assets/母本', 'assets/成品', 'assets/矢量', 'assets/长卷母本',
         'assets/设计稿', 'assets/内容', 'assets/数据', 'assets/模型',
         'assets/字体', 'assets/references']

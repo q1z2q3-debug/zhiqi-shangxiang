@@ -1,0 +1,33 @@
+{
+  "case": "cases/bodhi",
+  "page": "01_单纯壶版.html",
+  "page_md5": "4579f31556d9ce4acaec237354798818",
+  "page_bytes": 2525821,
+  "selfcheck": "65/65",
+  "selfcheck_j": "13/13",
+  "checks": 65,
+  "fails": 0,
+  "fail_lines": [],
+  "export": {
+    "ok": true,
+    "bytes": 331918,
+    "parts": 5,
+    "verts": 3588,
+    "faces": 3544
+  },
+  "shots": [
+    "03_正视.png",
+    "04_侧视.png",
+    "05_俯视.png",
+    "06_连接点.png",
+    "07_比例表.png"
+  ],
+  "buttons": 29,
+  "viewport": [
+    1400,
+    1000
+  ],
+  "external_refs": 0,
+  "pageerrors": [],
+  "clean": true
+}
