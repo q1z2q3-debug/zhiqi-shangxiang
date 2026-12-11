@@ -243,7 +243,10 @@ def main():
     H.append('<div class="grid">')
     # 器型谱一律由 cases/registry.json 生成：加一件器物 = 加一条记录，不改本文件
     reg = json.load(open(os.path.join(ROOT, 'cases', 'registry.json'), encoding='utf-8'))
+    # section 字段把谱分成两带：vessel（器形本体，默认）与 materials（同型异相）
     for c in reg['cases']:
+        if c.get('section', 'vessel') != 'vessel':
+            continue
         img = os.path.join(ROOT, c['thumb'])
         if not os.path.exists(img):
             continue
@@ -252,6 +255,29 @@ def main():
                       thumb(img, box=box, crop=c.get('crop', 'vase')),
                       c.get('badge')))
     H.append('</div>')
+
+    # 材质谱：同一器形换材质层，形不动、象全变
+    mats = [c for c in reg['cases'] if c.get('section') == 'materials']
+    if mats:
+        H.append('<p class="sn" style="margin-top:42px">附 · 材质谱</p>'
+                 '<h3 style="font-size:19px;letter-spacing:.1em;margin:0 0 10px;'
+                 'color:var(--deep)">一型六相 · 同一件壶的六种出处</h3>'
+                 '<p class="note" style="margin-bottom:20px">器形只解一次，材质另立一层：'
+                 '单变量原则（只换材质与装饰，视角光线写死同一后缀）、锁定项逐条点名'
+                 '（不说「壶型不变」）、唯一结构基准（六款线框共用同一张校正版三视图，'
+                 '铭文只许叠加）。渲染图证「象」，线框图证「形没漂」，两层分开存。</p>')
+        for c in mats:
+            img = os.path.join(ROOT, c['thumb'])
+            if not os.path.exists(img):
+                continue
+            box = tuple(c.get('box') or (1200, 460))
+            H.append('<a class="strip" href="%s" style="margin-top:8px">'
+                     '<img alt="%s" src="%s">'
+                     '<span class="t" style="align-items:flex-start">'
+                     '<b>%s</b><i>%s</i><i style="flex:1 1 100%%;line-height:1.9">%s</i>'
+                     '</span></a>'
+                     % (quote(c['entry']), c['title'],
+                        wide(img, box=box), c['title'], c.get('badge'), c['meta']))
     # 并排仓：专题仓独立开发布，本站只挂入口，不搬它的历史证据
     twin = [c for c in reg['cases'] if c.get('site')]
     for c in twin:

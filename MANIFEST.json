@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1137,
- "total_bytes": 850691115,
+ "files": 1180,
+ "total_bytes": 853580411,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 10544
+   "size": 12266
   },
   {
    "path": "CONTRIBUTING.md",
@@ -355,8 +355,16 @@
    "size": 9305
   },
   {
+   "path": "cases/bodhi/11_六相材质解读.html",
+   "size": 1055651
+  },
+  {
+   "path": "cases/bodhi/12_六相六格.png",
+   "size": 1177919
+  },
+  {
    "path": "cases/bodhi/README.md",
-   "size": 5973
+   "size": 7460
   },
   {
    "path": "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
@@ -376,7 +384,7 @@
   },
   {
    "path": "cases/bodhi/index.html",
-   "size": 3788
+   "size": 4212
   },
   {
    "path": "cases/bodhi/报告/00_项目总览.md",
@@ -440,7 +448,11 @@
   },
   {
    "path": "cases/bodhi/源/index.html",
-   "size": 2243
+   "size": 2472
+  },
+  {
+   "path": "cases/bodhi/源/六相_本地化记录.md",
+   "size": 2109
   },
   {
    "path": "cases/bodhi/源/复现说明.md",
@@ -2512,7 +2524,7 @@
   },
   {
    "path": "cases/registry.json",
-   "size": 4386
+   "size": 4793
   },
   {
    "path": "cases/xiaoqiao/01_展开贴图.png",
@@ -3375,12 +3387,16 @@
    "size": 6836
   },
   {
+   "path": "docs/10-六相与材质维度.md",
+   "size": 4213
+  },
+  {
    "path": "docs/README.md",
    "size": 984
   },
   {
    "path": "docs/index.html",
-   "size": 4046
+   "size": 4256
   },
   {
    "path": "docs/声律/index.html",
@@ -3868,7 +3884,7 @@
   },
   {
    "path": "index.html",
-   "size": 850227
+   "size": 893117
   },
   {
    "path": "md.html",
@@ -3932,7 +3948,163 @@
   },
   {
    "path": "playbook/index.html",
-   "size": 4494
+   "size": 4639
+  },
+  {
+   "path": "playbook/六相工作流/CHANGELOG.md",
+   "size": 1132
+  },
+  {
+   "path": "playbook/六相工作流/LICENSE",
+   "size": 696
+  },
+  {
+   "path": "playbook/六相工作流/README.md",
+   "size": 2028
+  },
+  {
+   "path": "playbook/六相工作流/SKILL.md",
+   "size": 892
+  },
+  {
+   "path": "playbook/六相工作流/agent/MANIFESTO.md",
+   "size": 3443
+  },
+  {
+   "path": "playbook/六相工作流/agent/guidance/ledger.md",
+   "size": 2119
+  },
+  {
+   "path": "playbook/六相工作流/agent/guidance/retro.md",
+   "size": 1652
+  },
+  {
+   "path": "playbook/六相工作流/agent/metacognition/audit.md",
+   "size": 1074
+  },
+  {
+   "path": "playbook/六相工作流/agent/metacognition/loop.md",
+   "size": 1870
+  },
+  {
+   "path": "playbook/六相工作流/agent/plugins/registry.md",
+   "size": 1077
+  },
+  {
+   "path": "playbook/六相工作流/agent/self-improvement/backlog.md",
+   "size": 1368
+  },
+  {
+   "path": "playbook/六相工作流/agent/self-improvement/engine.md",
+   "size": 2347
+  },
+  {
+   "path": "playbook/六相工作流/agent/soul/charter.md",
+   "size": 1739
+  },
+  {
+   "path": "playbook/六相工作流/docs/design-system.md",
+   "size": 1093
+  },
+  {
+   "path": "playbook/六相工作流/docs/workflow.md",
+   "size": 1812
+  },
+  {
+   "path": "playbook/六相工作流/projects/bodhi-water-washer/README.md",
+   "size": 1213
+  },
+  {
+   "path": "playbook/六相工作流/projects/bodhi-water-washer/element-sheet.md",
+   "size": 593
+  },
+  {
+   "path": "playbook/六相工作流/projects/bodhi-water-washer/soul-card.md",
+   "size": 409
+  },
+  {
+   "path": "playbook/六相工作流/projects/bodhi-water-washer/wire6/dh.webp",
+   "size": 81836
+  },
+  {
+   "path": "playbook/六相工作流/projects/bodhi-water-washer/wire6/gc.webp",
+   "size": 97990
+  },
+  {
+   "path": "playbook/六相工作流/projects/bodhi-water-washer/wire6/mg.webp",
+   "size": 93350
+  },
+  {
+   "path": "playbook/六相工作流/projects/bodhi-water-washer/wire6/qh.webp",
+   "size": 92832
+  },
+  {
+   "path": "playbook/六相工作流/projects/bodhi-water-washer/wire6/ru.webp",
+   "size": 96944
+  },
+  {
+   "path": "playbook/六相工作流/projects/bodhi-water-washer/wire6/zs.webp",
+   "size": 93144
+  },
+  {
+   "path": "playbook/六相工作流/skills/dimension-discipline/SKILL.md",
+   "size": 1150
+  },
+  {
+   "path": "playbook/六相工作流/skills/drafting-board/SKILL.md",
+   "size": 671
+  },
+  {
+   "path": "playbook/六相工作流/skills/form-lock/SKILL.md",
+   "size": 759
+  },
+  {
+   "path": "playbook/六相工作流/skills/inscription-system/SKILL.md",
+   "size": 752
+  },
+  {
+   "path": "playbook/六相工作流/skills/isometric-render/SKILL.md",
+   "size": 780
+  },
+  {
+   "path": "playbook/六相工作流/skills/material-region/SKILL.md",
+   "size": 545
+  },
+  {
+   "path": "playbook/六相工作流/skills/orthographic-views/SKILL.md",
+   "size": 1017
+  },
+  {
+   "path": "playbook/六相工作流/skills/review-gate/SKILL.md",
+   "size": 737
+  },
+  {
+   "path": "playbook/六相工作流/skills/style-anchor/SKILL.md",
+   "size": 961
+  },
+  {
+   "path": "playbook/六相工作流/skills/wireframe-coord/SKILL.md",
+   "size": 1384
+  },
+  {
+   "path": "playbook/六相工作流/templates/constraint-ledger.md",
+   "size": 923
+  },
+  {
+   "path": "playbook/六相工作流/templates/element-sheet.md",
+   "size": 597
+  },
+  {
+   "path": "playbook/六相工作流/templates/prompt-templates.md",
+   "size": 1858
+  },
+  {
+   "path": "playbook/六相工作流/templates/soul-card.md",
+   "size": 600
+  },
+  {
+   "path": "playbook/六相工作流/入仓说明.md",
+   "size": 4812
   },
   {
    "path": "playbook/菩提壶/01_身份代入.md",
@@ -4148,7 +4320,7 @@
   },
   {
    "path": "scripts/mkhome.py",
-   "size": 20065
+   "size": 21756
   },
   {
    "path": "scripts/mkhulu_cover.py",
