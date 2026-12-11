@@ -80,9 +80,13 @@ def rebuild(case, keep=False):
                            capture_output=True, text=True, timeout=600)
         built = os.path.join(sandbox, os.path.dirname(r['builder']), out_name)
         if not os.path.exists(built):
+            err = (p.stderr or p.stdout).strip()
+            print('  ---- 构建失败 stderr 全文 ----')
+            print(err[-3000:])
+            print('  ------------------------------')
             return {'case': case['key'], 'ok': False,
-                    'note': '未产出 %s；stderr 尾：%s'
-                            % (out_name, (p.stderr or p.stdout).strip()[-400:])}
+                    'note': '未产出 %s；stderr 末行：%s'
+                            % (out_name, err.split('\n')[-1][:160])}
         got = md5(built)
         rec = {'case': case['key'], 'ok': got == want, 'want': want, 'got': got,
                'bytes': os.path.getsize(built), 'secs': round(time.time() - t0, 1)}

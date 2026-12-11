@@ -237,9 +237,10 @@ def gate_case_repro(skip):
     if ok:
         detail = '%d 件，%s' % (len(todo), lines[0][:52] if lines else '无输出')
     else:
-        detail = '%d 件，%s' % (len(todo),
-                               ' '.join(l.strip() for l in p.stdout.split('\n')
-                                        if l.strip())[:96])
+        # 失败时把 rebuild 的整段输出打出来，别让 CI 只看到半句
+        print(p.stdout)
+        detail = '%d 件，%s' % (len(todo), ' '.join(
+            l.strip() for l in p.stdout.split('\n') if l.strip())[:96])
     add('案例可复现', ok, detail)
 
 
