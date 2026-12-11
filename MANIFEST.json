@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1080,
- "total_bytes": 842488801,
+ "files": 1074,
+ "total_bytes": 842011664,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -48,7 +48,7 @@
   },
   {
    "path": "Makefile",
-   "size": 2500
+   "size": 2498
   },
   {
    "path": "README.md",
@@ -315,64 +315,40 @@
    "size": 2403
   },
   {
-   "path": "cases/bodhi/01_连接处定位版.html",
-   "size": 2560694
+   "path": "cases/bodhi/01_单纯壶版.html",
+   "size": 2525821
   },
   {
    "path": "cases/bodhi/02_模型.obj",
-   "size": 364192
+   "size": 331918
   },
   {
    "path": "cases/bodhi/03_正视.png",
-   "size": 163258
+   "size": 209592
   },
   {
    "path": "cases/bodhi/04_侧视.png",
-   "size": 127703
+   "size": 137293
   },
   {
    "path": "cases/bodhi/05_俯视.png",
-   "size": 168702
+   "size": 225535
   },
   {
-   "path": "cases/bodhi/06_连接处H定位.png",
-   "size": 191270
+   "path": "cases/bodhi/06_连接点.png",
+   "size": 239235
   },
   {
-   "path": "cases/bodhi/07_Q定位表.png",
-   "size": 229290
+   "path": "cases/bodhi/07_比例表.png",
+   "size": 295775
   },
   {
-   "path": "cases/bodhi/08_原稿与两版对照板.jpg",
-   "size": 217337
-  },
-  {
-   "path": "cases/bodhi/09_连接点定位表.jpg",
-   "size": 119291
-  },
-  {
-   "path": "cases/bodhi/10_手机正视.png",
-   "size": 186321
+   "path": "cases/bodhi/08_自检.txt",
+   "size": 4731
   },
   {
    "path": "cases/bodhi/README.md",
-   "size": 4157
-  },
-  {
-   "path": "cases/bodhi/源/生成_连接处定位版.py",
-   "size": 95270
-  },
-  {
-   "path": "cases/bodhi/源/菩提無礙壺_网格.json",
-   "size": 779
-  },
-  {
-   "path": "cases/bodhi/源/菩提無礙壺_题名子集.ttf",
-   "size": 3004
-  },
-  {
-   "path": "cases/bodhi/源/连接处定位_读图报告.md",
-   "size": 8972
+   "size": 3583
   },
   {
    "path": "cases/craft/CRAFT.md",
@@ -3732,7 +3708,7 @@
   },
   {
    "path": "index.html",
-   "size": 849730
+   "size": 839349
   },
   {
    "path": "md.html",
@@ -3920,7 +3896,7 @@
   },
   {
    "path": "scripts/mkhome.py",
-   "size": 20425
+   "size": 20428
   },
   {
    "path": "scripts/mkhulu_cover.py",

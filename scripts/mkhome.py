@@ -260,9 +260,9 @@ def main():
                                                box=(520, 760), crop='vase'), key))
     bodhi = os.path.join(ROOT, 'cases/bodhi/03_正视.png')
     if os.path.exists(bodhi):
-        H.append(card(quote('cases/bodhi/01_连接处定位版.html'), '菩提無礙壺',
-                      '按原件三视逐格读 11 个连接点，三格互证后重做轮廓',
-                      thumb(bodhi, box=(520, 760), crop='none'), '自检 45/45'))
+        H.append(card(quote('cases/bodhi/01_单纯壶版.html'), '菩提無礙壺',
+                      '按 TEA-01 三视逐行实测重建器形，默认单纯壶、V 键请回托碟',
+                      thumb(bodhi, box=(520, 760), crop='none'), '自检 65/65'))
     H.append('</div>')
     cover = os.path.join(ROOT, 'cases/hulu/07_七子记封面_小.webp')
     if os.path.exists(cover):
