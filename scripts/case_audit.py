@@ -81,7 +81,7 @@ def parse_obj(path):
     return parts, v, f
 
 
-def audit(casedir, page, chromium, do_shots):
+def audit(casedir, page, chromium, do_shots, zoom=0):
     from playwright.sync_api import sync_playwright
     out = {}
     with sync_playwright() as p:
@@ -97,16 +97,29 @@ def audit(casedir, page, chromium, do_shots):
         pg.wait_for_timeout(2800)
 
         # 一 · 自检：页面自己跑一遍，全文抄下来
+        # 两代页面的输出方式不同：旧页把清单铺进面板；新页（v7.x 水洗）只弹一条 toast，
+        # 逐条结果挂在 window.__AUDIT__ 上。两条都取，取到什么算什么。
         pg.keyboard.press('a')
         pg.wait_for_timeout(1400)
-        text = pg.evaluate('()=>document.body.innerText')
-        i = text.find('自检')
-        panel = text[i:] if i >= 0 else text
+        ja = pg.evaluate('()=>window.__AUDIT__||null')
+        if ja and ja.get('lines'):
+            import html as _html
+            lines = [_html.unescape(re.sub(r'<[^>]+>', '', x)).strip()
+                     for x in ja['lines']]
+            checks = [l for l in lines if l.startswith('✓')]
+            fails = [l for l in lines if l.startswith('✗')]
+            ok, total = len(checks), len(lines)
+            panel = ('自检 %d/%d 通过（window.__AUDIT__）\n' % (ok, total)
+                     + '\n'.join(lines) + '\n')
+        else:
+            text = pg.evaluate('()=>document.body.innerText')
+            i = text.find('自检')
+            panel = text[i:] if i >= 0 else text
+            m = re.search(r'自检[^\n]*?(\d+)\s*/\s*(\d+)', panel)
+            ok, total = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+            checks = [l for l in panel.split('\n') if l.strip().startswith('✓')]
+            fails = [l for l in panel.split('\n') if l.strip().startswith('✗')]
         open(os.path.join(casedir, '08_自检.txt'), 'w', encoding='utf-8').write(panel)
-        m = re.search(r'自检[^\n]*?(\d+)\s*/\s*(\d+)', panel)
-        ok, total = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
-        checks = [l for l in panel.split('\n') if l.strip().startswith('✓')]
-        fails = [l for l in panel.split('\n') if l.strip().startswith('✗')]
 
         # 一·b 自审：J 是逐项重渲回读，慢，轮询到条数稳定
         j_ok = j_total = 0
@@ -118,8 +131,13 @@ def audit(casedir, page, chromium, do_shots):
             for _ in range(16):
                 pg.wait_for_timeout(800)
                 jt = pg.evaluate('()=>document.body.innerText')
-                lines = [l for l in jt.split('\n') if l.strip().startswith(('✓', '✗'))]
+                panel_j = pg.evaluate(
+                    "()=>{var e=document.getElementById('metalog');"
+                    "return e&&e.style.display!=='none'?e.innerText:null;}")
+                src = panel_j or jt
+                lines = [l for l in src.split('\n') if l.strip().startswith(('✓', '✗'))]
                 if 8 <= len(lines) <= 40:
+                    jt = src
                     break
             k = jt.find('元認知日誌')
             if k < 0:
@@ -155,13 +173,30 @@ def audit(casedir, page, chromium, do_shots):
         # 三 · 出图
         shots = {}
         if do_shots:
-            for keys, name in SHOTS:
+            # 有的页面没有 H（连接点）或 Q（比例表），硬按键只会拍到同一张图；按页能力裁表
+            _html = open(page, encoding='utf-8', errors='ignore').read()
+            _seq = [x for x in SHOTS
+                    if not (x[1].startswith('06') and "k==='h'" not in _html)
+                    and not (x[1].startswith('07') and "k==='q'" not in _html)]
+            # 先把叠层收干净：自检/自审/比例表/说明都可能压屏，自转会让每张图的角度都不一样
+            pg.evaluate("()=>['metalog','qtab','info'].forEach(function(i){"
+                        "var e=document.getElementById(i);if(e)e.style.display='none';})")
+            pg.keyboard.press('r')          # 复位：清自转、回自由视角、退到 D0
+            pg.wait_for_timeout(500)
+            for keys, name in _seq:
                 for k in keys:
                     pg.keyboard.press(k)
                     pg.wait_for_timeout(350)
+                if zoom:                     # 默认 D0 是按上一个案例调的，器大就得退
+                    pg.mouse.move(700, 500)
+                    pg.mouse.wheel(0, zoom)
+                    pg.wait_for_timeout(500)
                 pg.wait_for_timeout(700)
                 pg.screenshot(path=os.path.join(casedir, name))
                 shots[name] = True
+                if zoom:                     # 退距会累积，下一张前滚回去
+                    pg.mouse.wheel(0, -zoom)
+                    pg.wait_for_timeout(300)
 
         size = pg.evaluate('()=>[window.innerWidth,window.innerHeight]')
         btns = pg.evaluate("()=>document.querySelectorAll('button').length")
@@ -199,12 +234,14 @@ def main():
     ap.add_argument('--page', default=None, help='页面文件名，默认取 01_*.html')
     ap.add_argument('--chromium', default='/usr/local/bin/chromium')
     ap.add_argument('--shots', default='on', choices=['on', 'off'])
+    ap.add_argument('--zoom', type=int, default=0,
+                    help='出图前用滚轮退距的像素量（器大 D0 偏近时给 400~900）')
     a = ap.parse_args()
     casedir = a.casedir if os.path.isabs(a.casedir) else os.path.join(ROOT, a.casedir)
     page = pick_page(casedir, a.page)
     if not os.path.exists(a.chromium):
         sys.exit('找不到 chromium：%s（用 --chromium 指定）' % a.chromium)
-    r = audit(casedir, page, a.chromium, a.shots == 'on')
+    r = audit(casedir, page, a.chromium, a.shots == 'on', a.zoom)
     print('审计 %s' % r['page'])
     print('  自检 %s（%d 条 ✓ / %d 条 ✗）· 自审 %s'
           % (r['selfcheck'], r['checks'], r['fails'], r['selfcheck_j']))

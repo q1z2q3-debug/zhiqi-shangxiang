@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1180,
- "total_bytes": 853580411,
+ "files": 1214,
+ "total_bytes": 857358835,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 12266
+   "size": 13999
   },
   {
    "path": "CONTRIBUTING.md",
@@ -985,6 +985,102 @@
   {
    "path": "cases/hulu/spec.json",
    "size": 1057
+  },
+  {
+   "path": "cases/kongxiang/01_形制对齐版.html",
+   "size": 1523460
+  },
+  {
+   "path": "cases/kongxiang/02_模型.obj",
+   "size": 142093
+  },
+  {
+   "path": "cases/kongxiang/03_正视.png",
+   "size": 111486
+  },
+  {
+   "path": "cases/kongxiang/04_侧视.png",
+   "size": 119654
+  },
+  {
+   "path": "cases/kongxiang/05_俯视.png",
+   "size": 176902
+  },
+  {
+   "path": "cases/kongxiang/07_比例表.png",
+   "size": 273764
+  },
+  {
+   "path": "cases/kongxiang/08_自检.txt",
+   "size": 1305
+  },
+  {
+   "path": "cases/kongxiang/09_审计.json",
+   "size": 573
+  },
+  {
+   "path": "cases/kongxiang/10_自审.txt",
+   "size": 5116
+  },
+  {
+   "path": "cases/kongxiang/README.md",
+   "size": 4222
+  },
+  {
+   "path": "cases/kongxiang/报告/水洗3D形制对齐翻案报告.md",
+   "size": 11158
+  },
+  {
+   "path": "cases/kongxiang/报告/水洗3D读图与复刻报告.md",
+   "size": 7438
+  },
+  {
+   "path": "cases/kongxiang/源/badge.png",
+   "size": 7999
+  },
+  {
+   "path": "cases/kongxiang/源/badge_b64.txt",
+   "size": 10668
+  },
+  {
+   "path": "cases/kongxiang/源/复现说明.md",
+   "size": 1566
+  },
+  {
+   "path": "cases/kongxiang/源/生成_空相水洗_形制对齐版.py",
+   "size": 52931
+  },
+  {
+   "path": "cases/kongxiang/源/读数表.txt",
+   "size": 0
+  },
+  {
+   "path": "cases/kongxiang/源/读数表_图52.txt",
+   "size": 2189
+  },
+  {
+   "path": "cases/kongxiang/验收图/v73_12_形制对照板.jpg",
+   "size": 152776
+  },
+  {
+   "path": "cases/kongxiang/验收图/v73_14_总对照板.jpg",
+   "size": 323599
+  },
+  {
+   "path": "cases/kongxiang/验收图/v74_12_形制对齐板A.jpg",
+   "size": 140468
+  },
+  {
+   "path": "cases/kongxiang/验收图/v74_13_形制对齐板B.jpg",
+   "size": 170383
+  },
+  {
+   "path": "cases/kongxiang/验收图/v74_14_总对照板.jpg",
+   "size": 297360
+  },
+  {
+   "path": "cases/kongxiang/验收图/v74_15_牌只在上半对照板.jpg",
+   "size": 140059
   },
   {
    "path": "cases/patterns/README.md",
@@ -2524,7 +2620,7 @@
   },
   {
    "path": "cases/registry.json",
-   "size": 4793
+   "size": 6389
   },
   {
    "path": "cases/xiaoqiao/01_展开贴图.png",
@@ -3391,12 +3487,16 @@
    "size": 4213
   },
   {
+   "path": "docs/11-水洗形制对齐与全绿陷阱.md",
+   "size": 4385
+  },
+  {
    "path": "docs/README.md",
    "size": 984
   },
   {
    "path": "docs/index.html",
-   "size": 4256
+   "size": 4514
   },
   {
    "path": "docs/声律/index.html",
@@ -3884,7 +3984,7 @@
   },
   {
    "path": "index.html",
-   "size": 893117
+   "size": 930200
   },
   {
    "path": "md.html",
@@ -3948,7 +4048,43 @@
   },
   {
    "path": "playbook/index.html",
-   "size": 4639
+   "size": 4784
+  },
+  {
+   "path": "playbook/元认知内核/00_用户指导逐句谱系.md",
+   "size": 10244
+  },
+  {
+   "path": "playbook/元认知内核/01_元认知内核_OCVAR.md",
+   "size": 3917
+  },
+  {
+   "path": "playbook/元认知内核/02_自指导推进协议.md",
+   "size": 5179
+  },
+  {
+   "path": "playbook/元认知内核/03_Agent思维与灵魂_法则集.md",
+   "size": 3795
+  },
+  {
+   "path": "playbook/元认知内核/04_能力图谱与技能插件突破立项.md",
+   "size": 6846
+  },
+  {
+   "path": "playbook/元认知内核/05_迭代编年_翻案与证伪全账.md",
+   "size": 7184
+  },
+  {
+   "path": "playbook/元认知内核/06_未修改项台账.md",
+   "size": 7608
+  },
+  {
+   "path": "playbook/元认知内核/README.md",
+   "size": 3950
+  },
+  {
+   "path": "playbook/元认知内核/SOUL.md",
+   "size": 4883
   },
   {
    "path": "playbook/六相工作流/CHANGELOG.md",
@@ -4308,7 +4444,7 @@
   },
   {
    "path": "scripts/case_audit.py",
-   "size": 9225
+   "size": 11674
   },
   {
    "path": "scripts/case_rebuild.py",

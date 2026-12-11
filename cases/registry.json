@@ -63,6 +63,53 @@
    "class": "案例轨"
   },
   {
+   "key": "kongxiang",
+   "title": "舍利子空相水洗",
+   "meta": "图52 逐行 50 点实测、只作线性插值；中腰圆滑鼓棱、圈足竖直至底、黑牌只在上半锥台",
+   "entry": "cases/kongxiang/01_形制对齐版.html",
+   "thumb": "cases/kongxiang/03_正视.png",
+   "crop": "none",
+   "box": [
+    760,
+    560
+   ],
+   "badge": "自检 14/14",
+   "class": "数字转译",
+   "single_file": true,
+   "obj": "cases/kongxiang/02_模型.obj",
+   "audit": {
+    "report": "cases/kongxiang/09_审计.json",
+    "selfcheck": "14/14",
+    "selfcheck_j": "8/8",
+    "vertices": 3072,
+    "faces": 2880,
+    "edges": 2448,
+    "parts": 1,
+    "unit_px": 100.0,
+    "quad_only": true,
+    "buttons": 20
+   },
+   "rebuild": {
+    "builder": "cases/kongxiang/源/生成_空相水洗_形制对齐版.py",
+    "out": "舍利子空相水洗_形制对齐版.html",
+    "md5": "427a031a97a9d9b27ef9e3536ba18b78",
+    "ref": "cases/kongxiang/01_形制对齐版.html",
+    "needs": [
+     "cases/kongxiang/源/badge_b64.txt",
+     "cases/kongxiang/源/badge.png",
+     "cases/kongxiang/源/读数表.txt"
+    ],
+    "note": "四依赖洁净重跑 0.3s，页面 md5 逐字节相同；无图像库依赖。读数表.txt 原包即 0 字节，照原样留空"
+   },
+   "sources": {
+    "reports": "cases/kongxiang/报告/",
+    "shots": "cases/kongxiang/验收图/",
+    "cognition": "playbook/元认知内核/",
+    "doc": "docs/11-水洗形制对齐与全绿陷阱.md"
+   },
+   "relation": "同一内核换器型：浅腹出腰水器；无 H（连接点）、有 Q（比例表）"
+  },
+  {
    "key": "bodhi",
    "title": "菩提無礙壺",
    "meta": "按 TEA-01 三视逐行实测重建器形，默认单纯壶、V 键请回托碟",

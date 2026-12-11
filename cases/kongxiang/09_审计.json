@@ -1,0 +1,32 @@
+{
+  "case": "cases/kongxiang",
+  "page": "01_形制对齐版.html",
+  "page_md5": "427a031a97a9d9b27ef9e3536ba18b78",
+  "page_bytes": 1523460,
+  "selfcheck": "14/14",
+  "selfcheck_j": "8/8",
+  "checks": 14,
+  "fails": 0,
+  "fail_lines": [],
+  "export": {
+    "ok": true,
+    "bytes": 142093,
+    "parts": null,
+    "verts": 3072,
+    "faces": 2880
+  },
+  "shots": [
+    "03_正视.png",
+    "04_侧视.png",
+    "05_俯视.png",
+    "07_比例表.png"
+  ],
+  "buttons": 20,
+  "viewport": [
+    1400,
+    1000
+  ],
+  "external_refs": 0,
+  "pageerrors": [],
+  "clean": true
+}
