@@ -26,6 +26,10 @@
   可复现为定稿底线、四道新闸、六条边界。
 - 澄清源包三处与实测不符，按实测写：源 README 称 `H` 有 14 个连接点，实测**13 个定位键**；
   `J` 自审编号自 ② 起① 缺号（13 条，非 14）；源 README 顶部标 v6.6 而 CHANGELOG 已到 v7.1。
+- **CI 两遍红，两种根因（均已修）**：① 容器无 fontTools → 构建脚本 ImportError → 补进 requirements；
+  ② Pillow 13 与本地 10.4 压缩出的 PNG 字节不同 → 内嵌 base64 图段首差 @2435775、几何读数不动 →
+  把 Pillow 锁到 10.4.0。教训：本地全绿不算数，闸门得在干净环境跑过；`case_rebuild` 现已能提示
+  「差异在内嵌 base64 图内，疑似版本漂移」。
 - `Makefile` 增 `audit` / `rebuild` 目标，`bodhi` 改为「复现 + 审计」一步到位；
   `scripts/mkindex.py` 目录表补 6 项（案例子目录与两处方法卡）；`docs/index.html` 由它重生成。
 

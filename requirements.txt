@@ -1,7 +1,9 @@
 # 运行 src/ 下适配器与构建器所需
 numpy>=1.26
 opencv-python-headless>=4.9
-Pillow>=10.0
+# 锁死 Pillow：壶腹字纹理是 PIL 现绘再压 PNG 内嵌，换 Pillow 版本压缩字节就变，
+# 案例可复现闸（md5 逐字节）会跟着红。换版本须同时重建基线并改 registry 的 md5。
+Pillow==10.4.0
 
 # 案例可复现闸（scripts/case_rebuild.py）要重跑菩提壶构建脚本，脚本用 fontTools 裁字体子集
 fonttools>=4.50

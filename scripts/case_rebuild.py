@@ -82,7 +82,7 @@ def rebuild(case, keep=False):
         if not os.path.exists(built):
             return {'case': case['key'], 'ok': False,
                     'note': '未产出 %s；stderr 尾：%s'
-                            % (out_name, (p.stderr or p.stdout).strip()[-160:])}
+                            % (out_name, (p.stderr or p.stdout).strip()[-400:])}
         got = md5(built)
         rec = {'case': case['key'], 'ok': got == want, 'want': want, 'got': got,
                'bytes': os.path.getsize(built), 'secs': round(time.time() - t0, 1)}
@@ -93,6 +93,13 @@ def rebuild(case, keep=False):
             if not rec['ok']:
                 off = first_diff(built, ref)
                 rec['first_diff_at'] = off
+                # 差异落在内嵌 base64 图里，八成是 Pillow 版本漂移而非几何变了
+                with open(built, 'rb') as f:
+                    f.seek(max(0, (off or 0) - 4000))
+                    back = f.read(4000)
+                if b';base64,' in back[-4000:]:
+                    rec['hint'] = ('差异在内嵌 base64 图内：疑似 Pillow/字体版本漂移，'
+                                   '先对齐 requirements.txt 的 Pillow 版本再看')
         return rec
     except subprocess.TimeoutExpired:
         return {'case': case['key'], 'ok': False, 'note': '构建超时（>600s）'}
@@ -129,6 +136,8 @@ def main():
                      if r.get('first_diff_at') is not None else ''))
             if r.get('note'):
                 print('      %s' % r['note'])
+            if r.get('hint'):
+                print('      提示：%s' % r['hint'])
     return 1 if bad else 0
 
 
