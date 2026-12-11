@@ -233,8 +233,14 @@ def gate_case_repro(skip):
         args += ['--case', todo[0]['key']]
     p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
     ok = p.returncode == 0
-    line = [l.strip() for l in p.stdout.split('\n') if l.strip().startswith(('✓', '✗'))]
-    add('案例可复现', ok, '%d 件，%s' % (len(todo), line[0][:52] if line else '无输出'))
+    lines = [l.strip() for l in p.stdout.split('\n') if l.strip().startswith(('✓', '✗'))]
+    if ok:
+        detail = '%d 件，%s' % (len(todo), lines[0][:52] if lines else '无输出')
+    else:
+        detail = '%d 件，%s' % (len(todo),
+                               ' '.join(l.strip() for l in p.stdout.split('\n')
+                                        if l.strip())[:96])
+    add('案例可复现', ok, detail)
 
 
 def gate_size(skip):
