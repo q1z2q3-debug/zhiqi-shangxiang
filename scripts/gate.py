@@ -9,7 +9,7 @@
     1  静态校验   tests/verify_repo.py 全绿
     2  清单一致   MANIFEST.json 与工作树一致（--check）
     3  首页内链   index.html 相对链接全部存在
-    4  首页外链   assert_offline 通过（只放行 w3.org 与 github.com 指向的链接）
+    4  首页外链   assert_offline 通过（只放行 core.page.HOUSE_HOSTS：w3、github.com、自家 Pages）
     5  上器齐全   每一卷都有 02_线稿 / 03_三维 / 04_上器
     6  接缝与覆盖 seam_ratio ≤ 1.35 且贴图非空（body_cover_min ≥ 10，防丢图不防留白）
     7  案例登记   cases/registry.json 的每条记录：入口/缩略图在、审计报告在、

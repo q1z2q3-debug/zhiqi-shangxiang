@@ -61,6 +61,11 @@ def external_refs(html):
     return re.findall(r'https?://[^\s"\'<>)]+', html)
 
 
+# 门户级放行名单：w3 是 SVG/XML 命名空间（不算真外链），github.com 与自家 Pages
+# 是同项目的并排仓入口。成品页仍须零外链——这三个域只对「总站首页」这类门户页放行。
+HOUSE_HOSTS = ('www.w3.org', 'github.com', 'q1z2q3-debug.github.io')
+
+
 def assert_offline(html, allow_hosts=()):
     bad = [u for u in external_refs(html)
            if not any(h in u for h in allow_hosts)]

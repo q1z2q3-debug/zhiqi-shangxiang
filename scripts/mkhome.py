@@ -326,9 +326,8 @@ def main():
 
     out = ''.join(H)
     sys.path.insert(0, ROOT)
-    from core.page import assert_offline
-    assert_offline(out, allow_hosts=('www.w3.org', 'github.com',
-                                     'q1z2q3-debug.github.io'))
+    from core.page import HOUSE_HOSTS, assert_offline
+    assert_offline(out, allow_hosts=HOUSE_HOSTS)
     p = os.path.join(ROOT, 'index.html')
     open(p, 'w', encoding='utf-8').write(out)
     print('写出 %s  %.0f KB' % (p, os.path.getsize(p) / 1024))
