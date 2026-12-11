@@ -22,6 +22,8 @@ def thumb(path, box=(560, 780), crop='vase'):
     if crop == 'vase':
         im = im.crop((int(im.width * 0.20), int(im.height * 0.06),
                       int(im.width * 0.80), int(im.height * 0.90)))
+    elif crop == 'none':
+        pass                                  # 已是纯净渲染，别裁
     im.thumbnail(box)
     b = io.BytesIO()
     im.save(b, 'JPEG', quality=80, optimize=True)
@@ -232,7 +234,7 @@ def main():
 
     # 三 · 器型谱
     H.append('<section id="vessels"><div class="w">')
-    H.append('<p class="sn">叁</p><h2>器型谱 · 梅瓶与葫芦</h2>')
+    H.append('<p class="sn">叁</p><h2>器型谱 · 梅瓶、葫芦与菩提壶</h2>')
     H.append('<p class="note">同一套内核换器型：梅瓶 35 点剖面、展开比 1.6462；'
              '葫芦 45 点、双鼓按 φ 反推、展开比 1.477，比 φ 窄 9%，故走 <code>fit</code> 而非等分。'
              '曼陀罗三转是同一链路上的纯几何母本，用来校回纹与放射。</p>')
@@ -256,6 +258,11 @@ def main():
             continue
         H.append(card(quote(unquote(href)), title, meta, thumb(os.path.join(ROOT, img),
                                                box=(520, 760), crop='vase'), key))
+    bodhi = os.path.join(ROOT, 'cases/bodhi/05_四分之三.png')
+    if os.path.exists(bodhi):
+        H.append(card(quote('cases/bodhi/03_菩提壶.html'), '菩提無礙壺',
+                      '以正视＋俯视为真源，六件参数化复刻，改数即得另一只器',
+                      thumb(bodhi, box=(520, 760), crop='none'), 'STL · 4906 面'))
     H.append('</div>')
     cover = os.path.join(ROOT, 'cases/hulu/07_七子记封面_小.webp')
     if os.path.exists(cover):

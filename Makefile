@@ -1,6 +1,6 @@
 PY := python3
 
-.PHONY: help gate verify test-core manifest home wall patterns repro8 repro6 baseline boards e2e package
+.PHONY: help gate bodhi verify test-core manifest home wall patterns repro8 repro6 baseline boards e2e package
 
 help:
 	@echo "gate      发布闸门：八道判据一次跑完（CI 同款）"
@@ -8,6 +8,7 @@ help:
 	@echo "test-core 内核契约测试（剖面/投影/接缝/展平/内嵌）"
 	@echo "home      重出葫芦封面 + 总站首页 index.html（缩略图现压内嵌）"
 	@echo "wall      重生成三十卷谱系墙"
+	@echo "bodhi     重出菩提無礙壺（STL/OBJ/三视图/3D 页，见 cases/bodhi/README.md)"
 	@echo "manifest  重生成 MANIFEST.json（--check 只比对）"
 	@echo "repro8    从参考图重跑八方梅瓶（正8棱）"
 	@echo "repro6    从参考图重跑六方瓶（正6棱）"
@@ -28,6 +29,9 @@ test-core:
 home:
 	$(PY) scripts/mkhulu_cover.py
 	$(PY) scripts/mkhome.py
+
+bodhi:
+	$(PY) cases/bodhi/build.py
 
 wall:
 	$(PY) scripts/mkwall.py

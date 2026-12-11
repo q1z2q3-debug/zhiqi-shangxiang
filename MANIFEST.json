@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1065,
- "total_bytes": 838009808,
+ "files": 1075,
+ "total_bytes": 840956649,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -48,7 +48,7 @@
   },
   {
    "path": "Makefile",
-   "size": 2197
+   "size": 2336
   },
   {
    "path": "README.md",
@@ -313,6 +313,46 @@
   {
    "path": "assets/长卷母本/index.html",
    "size": 2403
+  },
+  {
+   "path": "cases/bodhi/01_三视图.png",
+   "size": 113022
+  },
+  {
+   "path": "cases/bodhi/02_模型.obj",
+   "size": 212594
+  },
+  {
+   "path": "cases/bodhi/02_模型.stl",
+   "size": 467484
+  },
+  {
+   "path": "cases/bodhi/03_菩提壶.html",
+   "size": 800638
+  },
+  {
+   "path": "cases/bodhi/04_正视.png",
+   "size": 295782
+  },
+  {
+   "path": "cases/bodhi/05_四分之三.png",
+   "size": 289247
+  },
+  {
+   "path": "cases/bodhi/06_正投影对照.png",
+   "size": 724124
+  },
+  {
+   "path": "cases/bodhi/README.md",
+   "size": 5634
+  },
+  {
+   "path": "cases/bodhi/build.py",
+   "size": 19433
+  },
+  {
+   "path": "cases/bodhi/overlay.py",
+   "size": 2458
   },
   {
    "path": "cases/craft/CRAFT.md",
@@ -3672,7 +3712,7 @@
   },
   {
    "path": "index.html",
-   "size": 811751
+   "size": 827558
   },
   {
    "path": "md.html",
@@ -3860,7 +3900,7 @@
   },
   {
    "path": "scripts/mkhome.py",
-   "size": 19954
+   "size": 20433
   },
   {
    "path": "scripts/mkhulu_cover.py",
