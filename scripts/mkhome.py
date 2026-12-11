@@ -258,11 +258,11 @@ def main():
             continue
         H.append(card(quote(unquote(href)), title, meta, thumb(os.path.join(ROOT, img),
                                                box=(520, 760), crop='vase'), key))
-    bodhi = os.path.join(ROOT, 'cases/bodhi/05_四分之三.png')
+    bodhi = os.path.join(ROOT, 'cases/bodhi/03_正视.png')
     if os.path.exists(bodhi):
-        H.append(card(quote('cases/bodhi/03_菩提壶.html'), '菩提無礙壺',
-                      '以正视＋俯视为真源，六件参数化复刻，改数即得另一只器',
-                      thumb(bodhi, box=(520, 760), crop='none'), 'STL · 4906 面'))
+        H.append(card(quote('cases/bodhi/01_连接处定位版.html'), '菩提無礙壺',
+                      '按原件三视逐格读 11 个连接点，三格互证后重做轮廓',
+                      thumb(bodhi, box=(520, 760), crop='none'), '自检 45/45'))
     H.append('</div>')
     cover = os.path.join(ROOT, 'cases/hulu/07_七子记封面_小.webp')
     if os.path.exists(cover):

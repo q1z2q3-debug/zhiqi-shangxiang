@@ -31,7 +31,8 @@ home:
 	$(PY) scripts/mkhome.py
 
 bodhi:
-	$(PY) cases/bodhi/build.py
+	@echo "菩提無礙壺采用用户版 v6.5（cases/bodhi/01_连接处定位版.html）"
+	@echo "重跑见 cases/bodhi/源/生成_连接处定位版.py；本仓不再自带旧版建模脚本"
 
 wall:
 	$(PY) scripts/mkwall.py
