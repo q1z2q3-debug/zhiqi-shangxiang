@@ -179,7 +179,7 @@
   {
    "key": "bodhi_mat",
    "title": "菩提 · 六相材质层",
-   "meta": "同一页面 G 键切六相：汝窑开片／紫泥／德化微透／染付回纹带／描金／几何彩陶；素坯态与原始页逐像素相同；釉色按 AI 母本三檔（亮/中/暗）重量",
+   "meta": "同一页面 G 键切六相：汝窑开片／紫泥／德化微透／染付回纹带／描金／几何彩陶；素坯态与原始页逐像素相同；釉色與光按母本 C 定標（主光偏觀者向＋台面反彈）",
    "entry": "cases/bodhi/13_六相材质层.html",
    "thumb": "cases/bodhi/14_六相六格_实体.png",
    "crop": "none",
@@ -200,17 +200,20 @@
     "edges": 7128,
     "parts": 5,
     "buttons": 30,
-    "page_md5": "b3791a1eec1b1fec57b6f1100d57d27e",
+    "page_md5": "ddb0753fca99858acd6660bfa16999c3",
     "mother": {
-     "light": "178,186,181",
-     "mid": "150,158,151",
-     "dark": "108,116,109"
+     "light": "240,246,242",
+     "mid": "177,195,186",
+     "dark": "77,88,77",
+     "contrast": 139,
+     "mine": "236,248,239 / 161,175,164 / 83,89,83 / 131",
+     "ref": "cases/bodhi/母本/母本C_器与影_一束斜光.png"
     }
    },
    "rebuild": {
     "builder": "cases/bodhi/源/生成_六相材质层.py",
     "out": "菩提無礙壺_六相材质层.html",
-    "md5": "b3791a1eec1b1fec57b6f1100d57d27e",
+    "md5": "ddb0753fca99858acd6660bfa16999c3",
     "ref": "cases/bodhi/13_六相材质层.html",
     "needs": [
      "cases/bodhi/源/菩提無礙壺_网格.json",
@@ -276,22 +279,24 @@
     "parts": 5,
     "buttons": 31,
     "unit_px": 100.0,
-    "page_md5": "abe84245ea537657c135797899460377",
+    "page_md5": "c4cfb081b5340c4fb411fe08be2e8824",
     "wire": true,
     "phases": 6,
     "report": "cases/bodhi/15_审计.json",
     "mother": {
-     "light": "178,186,181",
-     "mid": "150,158,151",
-     "dark": "108,116,109",
-     "mine": "178,189,182 / 139,148,142 / 105,112,107"
+     "light": "240,246,242",
+     "mid": "177,195,186",
+     "dark": "77,88,77",
+     "contrast": 139,
+     "mine": "236,248,239 / 161,175,164 / 83,89,83 / 131",
+     "ref": "cases/bodhi/母本/母本C_器与影_一束斜光.png"
     },
     "solid_measured": "189,195,190"
    },
    "rebuild": {
     "builder": "cases/bodhi/源/生成_六相线框层.py",
     "out": "菩提無礙壺_六相线框层.html",
-    "md5": "abe84245ea537657c135797899460377",
+    "md5": "c4cfb081b5340c4fb411fe08be2e8824",
     "ref": "cases/bodhi/15_六相线框层.html",
     "needs": [
      "cases/bodhi/源/菩提無礙壺_网格.json",
