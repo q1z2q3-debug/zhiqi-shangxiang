@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1235,
- "total_bytes": 868421598,
+ "files": 1238,
+ "total_bytes": 871328746,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 19616
+   "size": 20903
   },
   {
    "path": "CONTRIBUTING.md",
@@ -364,11 +364,11 @@
   },
   {
    "path": "cases/bodhi/13_六相材质层.html",
-   "size": 2529363
+   "size": 2530706
   },
   {
    "path": "cases/bodhi/13_审计.json",
-   "size": 610
+   "size": 479
   },
   {
    "path": "cases/bodhi/13_自审.txt",
@@ -380,11 +380,11 @@
   },
   {
    "path": "cases/bodhi/14_六相六格_实体.png",
-   "size": 469789
+   "size": 503756
   },
   {
    "path": "cases/bodhi/15_六相线框层.html",
-   "size": 2538395
+   "size": 2538792
   },
   {
    "path": "cases/bodhi/15_审计.json",
@@ -396,15 +396,15 @@
   },
   {
    "path": "cases/bodhi/15_自检.txt",
-   "size": 5667
+   "size": 5668
   },
   {
    "path": "cases/bodhi/16_六相线框三视.png",
-   "size": 1011186
+   "size": 996701
   },
   {
    "path": "cases/bodhi/17_线框三视_有田.png",
-   "size": 153843
+   "size": 140469
   },
   {
    "path": "cases/bodhi/17_线框三视_汝窑.png",
@@ -412,11 +412,11 @@
   },
   {
    "path": "cases/bodhi/18_母本对读.png",
-   "size": 843103
+   "size": 860858
   },
   {
    "path": "cases/bodhi/README.md",
-   "size": 12270
+   "size": 12734
   },
   {
    "path": "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
@@ -519,20 +519,32 @@
    "size": 3163
   },
   {
+   "path": "cases/bodhi/源/生成_六格实体.py",
+   "size": 1898
+  },
+  {
    "path": "cases/bodhi/源/生成_六相材质层.py",
-   "size": 146801
+   "size": 148144
   },
   {
    "path": "cases/bodhi/源/生成_六相线框层.py",
-   "size": 156068
+   "size": 156465
   },
   {
    "path": "cases/bodhi/源/生成_单纯壶隐藏托盘版.py",
    "size": 142681
   },
   {
+   "path": "cases/bodhi/源/菩提無礙壺_六相材质层.html",
+   "size": 2530706
+  },
+  {
+   "path": "cases/bodhi/源/菩提無礙壺_六相材质层.obj",
+   "size": 352741
+  },
+  {
    "path": "cases/bodhi/源/菩提無礙壺_六相线框层.html",
-   "size": 2538395
+   "size": 2538792
   },
   {
    "path": "cases/bodhi/源/菩提無礙壺_六相线框层.obj",
@@ -2696,7 +2708,7 @@
   },
   {
    "path": "cases/registry.json",
-   "size": 10046
+   "size": 10286
   },
   {
    "path": "cases/xiaoqiao/01_展开贴图.png",
@@ -3572,7 +3584,7 @@
   },
   {
    "path": "docs/13-母本双向校正：把灵感折成常数.md",
-   "size": 4369
+   "size": 6316
   },
   {
    "path": "docs/README.md",
@@ -4068,7 +4080,7 @@
   },
   {
    "path": "index.html",
-   "size": 1010383
+   "size": 1000638
   },
   {
    "path": "md.html",

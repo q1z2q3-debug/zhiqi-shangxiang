@@ -499,9 +499,17 @@ var FS='precision highp float;varying vec3 vN;varying float vP;varying vec3 vW;'
 '   for(int i=1;i<6;i++){if(i==ix)c=uC[i];}'+
 '   vec3 col=c*(st+0.12)+vec3(0.105)*pow(1.0-abs(vN.z),2.0);'+
 '   if(uMat>0.45){'+ /*MAT 六相：只改這一層，幾何一律不動 */
+'     float _ss=smoothstep(0.05,0.95,d);'+
+'     float st2=0.623+0.437*pow(_ss,0.72)+0.060*4.0*_ss*(1.0-_ss);'+  /*CAL 母本：中間調鼓包，端點不動；硬四段→連續過渡，素坯不走此支 */
 '     vec3 m=uC[0];float _h=0.0;'+
 '     if(uMat<1.5){'+                        /* 汝窑 天青 开片 */
-'       m=vec3(0.600,0.760,0.740);'+
+'       m=vec3(0.632,0.659,0.640);'+  /*CAL 母本：底色隨明暗起點重標（起點 0.66），回歸母本上四分位 (178,186,181) */
+'       m+=vec3(-0.003,0.012,0.004)*(1.0-smoothstep(0.45,0.95,d));'+ /*CAL 母本：中間調偏青綠，亮部不加 */
+'       float a3=sin(vW.x*26.0)+sin(vW.y*29.0+1.3)+sin(vW.z*24.0+2.7);'+ /*CAL 母本：多邊形開片網前段 */
+'       float b3=sin(vW.x*21.0+2.3)+sin(vW.y*18.0)+sin(vW.z*25.0+0.9);'+ /*CAL 母本：第二組交叉 */
+'       float fa=fract(a3*0.62),fb=fract(b3*0.55);'+  /*CAL 母本：等值線間隔 0.62／0.55 */
+'       float cn=max(smoothstep(0.020,0.0,min(fa,1.0-fa)),0.85*smoothstep(0.020,0.0,min(fb,1.0-fb)));'+
+'       m=mix(m,vec3(0.545,0.580,0.545),cn*0.80);'+  /*CAL 母本線色 (120,128,120) */
 '       float a=sin(vW.x*42.0)+sin(vW.y*47.0+1.3)+sin(vW.z*39.0+2.7);'+
 '       float cr=smoothstep(0.035,0.0,abs(abs(a)-0.62));'+
 '       m=mix(m,vec3(0.360,0.500,0.490),cr*0.42);'+
@@ -534,7 +542,9 @@ var FS='precision highp float;varying vec3 vN;varying float vP;varying vec3 vW;'
 '       float s3=smoothstep(0.060,0.0,abs(fract(uu*48.0)-0.5));'+
 '       m=mix(m,vec3(0.720,0.360,0.140),s3*0.55);'+
 '     }'+
-'     col=m*(st+0.12)+vec3(0.105)*pow(1.0-abs(vN.z),2.0)+vec3(_h);'+
+'     col=m*(st2+0.12)+vec3(0.105)*pow(1.0-abs(vN.z),2.0)+vec3(_h);'+ /*CAL 母本連續明暗*/
+'     vec3 _V=vec3(0.0,0.0,1.0);vec3 _H=normalize(L+_V);'+ /*CAL 母本：釉面高光（啞光→有釉光）*/
+'     col+=vec3(0.62)*pow(max(dot(normalize(vN),_H),0.0),46.0)*0.55;'+
 '   }'+
 '   if(uDay<0.5)col=mix(col,vec3(dot(col,vec3(.3,.59,.11))),0.35);'+
 '   if(uInk>0.5 && vP<0.5){'+
@@ -542,7 +552,9 @@ var FS='precision highp float;varying vec3 vN;varying float vP;varying vec3 vW;'
 '     if(uFlip>0.5)uu=1.0-uu;'+
 '     float vv=(vW.y+0.97)/1.91+uVShift;'+
 '     float mk=texture2D(uTex,vec2(uu,1.0-vv)).r;'+
-'     col=mix(col,vec3(0.965,0.955,0.915),clamp(mk,0.0,1.0)*0.93);'+
+'     float _lum=dot(col,vec3(0.299,0.587,0.114));'+ /*CAL 銘：填墨隨坯體明度取捨，白瓷上不再隱形*/
+'     vec3 _inkc=_lum>0.55?vec3(0.145,0.140,0.130):vec3(0.965,0.955,0.915);'+
+'     col=mix(col,_inkc,clamp(mk,0.0,1.0)*0.93);'+
 '   }'+
 '   if(uGhost>0.5 && !(vP>2.5&&vP<4.5))col=mix(col,vec3(0.085,0.105,0.125),0.82);'+
 '   if(uOnly>0.5)col=mix(col,vec3(0.30,0.44,0.48),0.42);'+

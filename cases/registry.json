@@ -179,7 +179,7 @@
   {
    "key": "bodhi_mat",
    "title": "菩提 · 六相材质层",
-   "meta": "同一页面 G 键切六相：汝窑开片／紫泥／德化微透／染付回纹带／描金／几何彩陶；素坯态与原始页逐像素相同",
+   "meta": "同一页面 G 键切六相：汝窑开片／紫泥／德化微透／染付回纹带／描金／几何彩陶；素坯态与原始页逐像素相同；釉色按 AI 母本三檔（亮/中/暗）重量",
    "entry": "cases/bodhi/13_六相材质层.html",
    "thumb": "cases/bodhi/14_六相六格_实体.png",
    "crop": "none",
@@ -199,12 +199,18 @@
     "faces": 3544,
     "edges": 7128,
     "parts": 5,
-    "buttons": 30
+    "buttons": 30,
+    "page_md5": "b3791a1eec1b1fec57b6f1100d57d27e",
+    "mother": {
+     "light": "178,186,181",
+     "mid": "150,158,151",
+     "dark": "108,116,109"
+    }
    },
    "rebuild": {
     "builder": "cases/bodhi/源/生成_六相材质层.py",
     "out": "菩提無礙壺_六相材质层.html",
-    "md5": "eedf2fbaa8eaa49bc90a42868933ea8d",
+    "md5": "b3791a1eec1b1fec57b6f1100d57d27e",
     "ref": "cases/bodhi/13_六相材质层.html",
     "needs": [
      "cases/bodhi/源/菩提無礙壺_网格.json",
@@ -270,22 +276,22 @@
     "parts": 5,
     "buttons": 31,
     "unit_px": 100.0,
-    "page_md5": "559c71744368b3cef62b647c9726828d",
+    "page_md5": "abe84245ea537657c135797899460377",
     "wire": true,
     "phases": 6,
     "report": "cases/bodhi/15_审计.json",
     "mother": {
-     "base": "184,190,187",
-     "crackle": "120,128,120",
-     "cover": "11.9%",
-     "raw": "163,165,166"
+     "light": "178,186,181",
+     "mid": "150,158,151",
+     "dark": "108,116,109",
+     "mine": "178,189,182 / 139,148,142 / 105,112,107"
     },
     "solid_measured": "189,195,190"
    },
    "rebuild": {
     "builder": "cases/bodhi/源/生成_六相线框层.py",
     "out": "菩提無礙壺_六相线框层.html",
-    "md5": "559c71744368b3cef62b647c9726828d",
+    "md5": "abe84245ea537657c135797899460377",
     "ref": "cases/bodhi/15_六相线框层.html",
     "needs": [
      "cases/bodhi/源/菩提無礙壺_网格.json",
