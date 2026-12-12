@@ -368,6 +368,48 @@
    },
    "relation": "同器第九種呈現：01 素坯 → 13 材質 → 15 線框，三頁幾何同一份網格，差異只在片元",
    "obj": "cases/bodhi/02_模型.obj"
+  },
+  {
+   "key": "bore",
+   "title": "般若自在燒壺 · 提梁方圓",
+   "meta": "TEA-02 上傳件（3 部件粗模、無蓋、四項自承待校）作形制意圖與模數來源；本版按判據重建為 6 部件：超橢圓截面（足 3.45／腰 2.72／口 3.15）、提梁立柱入肩、纏繩節距 1.1×繩徑 91 圈、流根喇叭 2.07×、子口 4.5mm；器高 11.996U、身徑 10.000U 同源可重算",
+   "entry": "cases/bore/01_提梁方圓版.html",
+   "thumb": "cases/bore/06_三视对照.png",
+   "crop": "none",
+   "box": [
+    980,
+    560
+   ],
+   "badge": "自检 20/20",
+   "class": "數字轉譯",
+   "single_file": true,
+   "obj": "cases/bore/02_模型.obj",
+   "audit": {
+    "report": "cases/bore/09_审计.json",
+    "selfcheck": "20/20",
+    "selfcheck_j": "8/8",
+    "vertices": 10422,
+    "faces": 10040,
+    "edges": 3662,
+    "parts": 6,
+    "unit_px": 100.0,
+    "quad_only": true,
+    "buttons": 19,
+    "page_md5": "3bda8d98799d5138ff53b2d488e1b9b6"
+   },
+   "rebuild": {
+    "builder": "cases/bore/源/生成_提梁方圓版.py",
+    "out": "../01_提梁方圓版.html",
+    "md5": "3bda8d98799d5138ff53b2d488e1b9b6",
+    "ref": "cases/bore/01_提梁方圓版.html",
+    "needs": []
+   },
+   "sources": {
+    "shots": "cases/bore/",
+    "uploaded": "cases/bore/源/般若自在燒壺_提梁方圓版_包.zip",
+    "doc": "docs/16-提梁方圆：粗模的四个待校落成可量参数.md"
+   },
+   "relation": "與菩提壺／水洗並非同一器：換了器型（提梁壺），並把上傳粗模的四項「待校」一一落成可量參數；判據沿用本倉「器高與身徑同源」的老規矩"
   }
  ]
 }
