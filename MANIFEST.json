@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1232,
- "total_bytes": 867695300,
+ "files": 1235,
+ "total_bytes": 868421598,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 17482
+   "size": 19616
   },
   {
    "path": "CONTRIBUTING.md",
@@ -384,7 +384,7 @@
   },
   {
    "path": "cases/bodhi/15_六相线框层.html",
-   "size": 2537553
+   "size": 2538395
   },
   {
    "path": "cases/bodhi/15_审计.json",
@@ -396,23 +396,27 @@
   },
   {
    "path": "cases/bodhi/15_自检.txt",
-   "size": 5666
+   "size": 5667
   },
   {
    "path": "cases/bodhi/16_六相线框三视.png",
-   "size": 1175850
+   "size": 1011186
   },
   {
    "path": "cases/bodhi/17_线框三视_有田.png",
-   "size": 126716
+   "size": 153843
   },
   {
    "path": "cases/bodhi/17_线框三视_汝窑.png",
    "size": 175950
   },
   {
+   "path": "cases/bodhi/18_母本对读.png",
+   "size": 843103
+  },
+  {
    "path": "cases/bodhi/README.md",
-   "size": 10993
+   "size": 12270
   },
   {
    "path": "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
@@ -432,7 +436,7 @@
   },
   {
    "path": "cases/bodhi/index.html",
-   "size": 6380
+   "size": 6601
   },
   {
    "path": "cases/bodhi/报告/00_项目总览.md",
@@ -500,7 +504,7 @@
   },
   {
    "path": "cases/bodhi/源/index.html",
-   "size": 3792
+   "size": 3962
   },
   {
    "path": "cases/bodhi/源/六相_本地化记录.md",
@@ -511,12 +515,16 @@
    "size": 2624
   },
   {
+   "path": "cases/bodhi/源/生成_三视对照.py",
+   "size": 3163
+  },
+  {
    "path": "cases/bodhi/源/生成_六相材质层.py",
    "size": 146801
   },
   {
    "path": "cases/bodhi/源/生成_六相线框层.py",
-   "size": 155226
+   "size": 156068
   },
   {
    "path": "cases/bodhi/源/生成_单纯壶隐藏托盘版.py",
@@ -524,7 +532,7 @@
   },
   {
    "path": "cases/bodhi/源/菩提無礙壺_六相线框层.html",
-   "size": 2537553
+   "size": 2538395
   },
   {
    "path": "cases/bodhi/源/菩提無礙壺_六相线框层.obj",
@@ -2688,7 +2696,7 @@
   },
   {
    "path": "cases/registry.json",
-   "size": 9701
+   "size": 10046
   },
   {
    "path": "cases/xiaoqiao/01_展开贴图.png",
@@ -3563,12 +3571,16 @@
    "size": 3115
   },
   {
+   "path": "docs/13-母本双向校正：把灵感折成常数.md",
+   "size": 4369
+  },
+  {
    "path": "docs/README.md",
    "size": 984
   },
   {
    "path": "docs/index.html",
-   "size": 4772
+   "size": 5066
   },
   {
    "path": "docs/声律/index.html",
@@ -4056,7 +4068,7 @@
   },
   {
    "path": "index.html",
-   "size": 1004151
+   "size": 1010383
   },
   {
    "path": "md.html",

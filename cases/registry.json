@@ -247,7 +247,7 @@
   {
    "key": "bodhi_wire",
    "title": "菩提 · 六相裝飾線",
-   "meta": "T 三視按相名自動換線：汝窯開片／紫砂菊瓣／德化小輪花／有田回紋帶／骨瓷卷草／摩洛哥菱格；線在片元裡畫，幾何不動",
+   "meta": "T 三視按相名自動換線：汝窯開片／紫砂菊瓣／德化小輪花／有田回紋帶／骨瓷卷草／摩洛哥菱格；線在片元裡畫，幾何不動；釉面按 AI 母本三值反寫（底色/開片線/露胎），實體態比色在無邊態做",
    "entry": "cases/bodhi/15_六相线框层.html",
    "thumb": "cases/bodhi/16_六相线框三视.png",
    "crop": "none",
@@ -270,15 +270,22 @@
     "parts": 5,
     "buttons": 31,
     "unit_px": 100.0,
-    "page_md5": "7832be39a3e737caf0be774beb38046b",
+    "page_md5": "559c71744368b3cef62b647c9726828d",
     "wire": true,
     "phases": 6,
-    "report": "cases/bodhi/15_审计.json"
+    "report": "cases/bodhi/15_审计.json",
+    "mother": {
+     "base": "184,190,187",
+     "crackle": "120,128,120",
+     "cover": "11.9%",
+     "raw": "163,165,166"
+    },
+    "solid_measured": "189,195,190"
    },
    "rebuild": {
     "builder": "cases/bodhi/源/生成_六相线框层.py",
     "out": "菩提無礙壺_六相线框层.html",
-    "md5": "7832be39a3e737caf0be774beb38046b",
+    "md5": "559c71744368b3cef62b647c9726828d",
     "ref": "cases/bodhi/15_六相线框层.html",
     "needs": [
      "cases/bodhi/源/菩提無礙壺_网格.json",
@@ -286,7 +293,7 @@
      "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
      "cases/bodhi/assets/fonts/NotoSerif_壺_subset.ttf"
     ],
-    "note": "与 13 同一网格与字体，多一层 FS 装饰线；素坯态（G 回到 0）逐像素等于 01"
+    "note": "与 13 同一网格与字体，多一层 FS 装饰线；素坯态（G 回到 0）逐像素等于 01；v15.7 起含母本校正段（/*CAL*/ 四處 + 銘文填墨隨坯體明度）"
    },
    "relation": "同器第九種呈現：01 素坯 → 13 材質 → 15 線框，三頁幾何同一份網格，差異只在片元",
    "obj": "cases/bodhi/02_模型.obj"
