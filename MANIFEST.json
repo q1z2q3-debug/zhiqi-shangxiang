@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1253,
- "total_bytes": 876754385,
+ "files": 1272,
+ "total_bytes": 885120572,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -613,6 +613,78 @@
   {
    "path": "cases/bodhi/验收图/v71_10_托盘隐藏对照板.jpg",
    "size": 114700
+  },
+  {
+   "path": "cases/bore/01_提梁方圓版.html",
+   "size": 5083589
+  },
+  {
+   "path": "cases/bore/02_模型.obj",
+   "size": 508507
+  },
+  {
+   "path": "cases/bore/03_正视.png",
+   "size": 253840
+  },
+  {
+   "path": "cases/bore/04_侧视.png",
+   "size": 195994
+  },
+  {
+   "path": "cases/bore/05_俯视.png",
+   "size": 328588
+  },
+  {
+   "path": "cases/bore/06_三视对照.png",
+   "size": 677015
+  },
+  {
+   "path": "cases/bore/07_比例表.png",
+   "size": 404908
+  },
+  {
+   "path": "cases/bore/08_自检.txt",
+   "size": 1662
+  },
+  {
+   "path": "cases/bore/09_审计.json",
+   "size": 567
+  },
+  {
+   "path": "cases/bore/10_自审.txt",
+   "size": 4923
+  },
+  {
+   "path": "cases/bore/11_对读_TEA02.png",
+   "size": 209907
+  },
+  {
+   "path": "cases/bore/README.md",
+   "size": 4442
+  },
+  {
+   "path": "cases/bore/源/三视_侧.png",
+   "size": 149668
+  },
+  {
+   "path": "cases/bore/源/三视_俯.png",
+   "size": 278162
+  },
+  {
+   "path": "cases/bore/源/三视_正.png",
+   "size": 197921
+  },
+  {
+   "path": "cases/bore/源/拼三视.py",
+   "size": 3606
+  },
+  {
+   "path": "cases/bore/源/拼对读.py",
+   "size": 6142
+  },
+  {
+   "path": "cases/bore/源/生成_提梁方圓版.py",
+   "size": 53963
   },
   {
    "path": "cases/craft/CRAFT.md",
@@ -2760,7 +2832,7 @@
   },
   {
    "path": "cases/registry.json",
-   "size": 14003
+   "size": 13998
   },
   {
    "path": "cases/xiaoqiao/01_展开贴图.png",
@@ -3647,6 +3719,10 @@
    "size": 5391
   },
   {
+   "path": "docs/16-提梁方圆：粗模的四个待校落成可量参数.md",
+   "size": 6752
+  },
+  {
    "path": "docs/README.md",
    "size": 984
   },
@@ -4140,7 +4216,7 @@
   },
   {
    "path": "index.html",
-   "size": 1066507
+   "size": 1062543
   },
   {
    "path": "md.html",

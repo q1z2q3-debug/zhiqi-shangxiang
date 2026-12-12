@@ -142,11 +142,15 @@ LID = [body_ring(Y_RIM, A_LID_IN, N_RIM, SEG),               # 子口外壁（�
 LID.append(body_ring(Y_RIM - LID_DEPTH, 0.0012, 2.0, SEG))   # 子口底
 add_group('蓋·子口', LID, SEG, True, 1, every=2)
 DOME = []
-for k in range(7):
-    t = k / 6.0
-    rr = A_RIM_IN - 0.05 - (A_RIM_IN - 0.05 - A_KNOB) * t
+# 蓋沿略蓋過口沿外唇（4.30−0.020），不露出 0.35 寬的唇頂平台——
+# 先前齊內壁 3.95 時，唇頂那圈平台在斜視裡被看成器身一道缺口；
+# 截面指數由口沿 3.15 漸變到鈕部 2.0，與口沿的方圓走勢接得上。
+for k in range(9):
+    t = k / 8.0
+    rr = (A_RIM_OUT - 0.020) - (A_RIM_OUT - 0.020 - A_KNOB) * t
     yy = Y_RIM + LID_DOME_H * math.sin(t * PI / 2) ** 0.85
-    DOME.append(body_ring(yy, rr, 2.35 if rr > A_KNOB + 0.4 else 2.0, SEG))
+    nn = GEO_NRIM_BLEND = (3.15 * (1 - t) ** 1.4 + 2.0 * (1 - (1 - t) ** 1.4))
+    DOME.append(body_ring(yy, rr, nn, SEG))
 DOME.append(body_ring(Y_RIM + LID_DOME_H, A_KNOB, 2.0, SEG))
 add_group('蓋面·拱', DOME, SEG, False, 1, every=2)
 KNOB = [body_ring(Y_RIM + LID_DOME_H, A_KNOB, 2.0, SEG),

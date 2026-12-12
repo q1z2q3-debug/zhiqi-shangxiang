@@ -22,6 +22,7 @@ SERIF = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
 SW = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox']
 
 W, H = 1400, 1000
+HERO = (0, '12_主图.png', '三刻面 · 流在右前、提梁与缠绳同现')
 VIEWS = [(1, '三视_正.png', '正視 · 流在右 · 提梁跨 7.10U'),
          (2, '三视_侧.png', '側視 · 提梁側刃 · 方中寓圓見於腹'),
          (3, '三视_俯.png', '俯視 · 口方足方 · 腰最寬 10.00U（方中寓圓）')]
@@ -38,15 +39,23 @@ def shoot():
         pg = b.new_page(viewport={'width': W, 'height': H})
         pg.goto('file://' + str(PAGE.resolve()))
         pg.wait_for_timeout(2200)
-        for view, out, _ in VIEWS:
-            pg.evaluate("()=>{%s S.view=%d;}" % (CLEAN_BODY, view))
+        hero = None
+        for view, out, _ in [HERO] + VIEWS:
+            if out == HERO[1]:
+                pg.evaluate("()=>{%s S.view=0;S.yaw=-0.62;S.pitch=0.15;}" % CLEAN_BODY)
+            else:
+                pg.evaluate("()=>{%s S.view=%d;}" % (CLEAN_BODY, view))
             pg.wait_for_timeout(620)
             data = pg.evaluate("()=>document.getElementById('cv').toDataURL('image/png')")
             im = Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).convert('RGB')
+            if out == HERO[1]:
+                im.save(os.path.join(CASE, out))
+                hero = im
+                continue
             im.save(os.path.join(HERE, out))
             shots.append(im)
         b.close()
-    return shots
+    return shots, hero
 
 
 HEAD, FOOT = 132, 104
@@ -71,4 +80,6 @@ def compose(shots):
 
 
 if __name__ == '__main__':
-    compose(shoot())
+    shots, hero = shoot()
+    compose(shots)
+    print('✓ 主图 12_主图.png', hero.size)
