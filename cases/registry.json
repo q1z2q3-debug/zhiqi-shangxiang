@@ -110,6 +110,66 @@
    "relation": "同一内核换器型：浅腹出腰水器；无 H（连接点）、有 Q（比例表）"
   },
   {
+   "key": "kongxiang_cct",
+   "title": "水洗 · 双色温釉",
+   "meta": "同一页面按色温取四档：窑火 2700K 釉偏灰黄、天光 7500K 釉偏青；换色按 luma 归一，只换色不换亮；三条判据见 02_读数.txt",
+   "entry": "cases/kongxiang/02_双色温釉.html",
+   "thumb": "cases/kongxiang/06_双色温四档.png",
+   "crop": "none",
+   "box": [
+    1200,
+    420
+   ],
+   "badge": "自检 14/14",
+   "class": "材质维度",
+   "section": "materials",
+   "single_file": true,
+   "audit": {
+    "report": "cases/kongxiang/02_审计.json",
+    "selfcheck": "14/14",
+    "selfcheck_j": "8/8",
+    "vertices": 3072,
+    "faces": 2880,
+    "parts": 1,
+    "buttons": 20,
+    "page_md5": "b4b27c179967b3d6cac6a45c526f4d49",
+    "cct": {
+     "stops": [
+      2700,
+      4000,
+      5600,
+      7500
+     ],
+     "gr": [
+      6.49,
+      20.7,
+      33.6,
+      46.3
+     ],
+     "lum_range": 5.8,
+     "diff_edge": 2.0,
+     "ref": "cases/kongxiang/02_读数.txt"
+    }
+   },
+   "rebuild": {
+    "builder": "cases/kongxiang/源/生成_双色温釉.py",
+    "out": "../02_双色温釉.html",
+    "md5": "b4b27c179967b3d6cac6a45c526f4d49",
+    "ref": "cases/kongxiang/02_双色温釉.html",
+    "needs": [
+     "cases/kongxiang/01_形制对齐版.html"
+    ],
+    "note": "从 01 原样派生：只整段替换片元着色器并注入 U.cct，生成前后各取一次 01 的 md5 并断言相等，故 01 一字不动"
+   },
+   "sources": {
+    "base": "cases/kongxiang/01_形制对齐版.html",
+    "reading": "cases/kongxiang/02_读数.txt",
+    "shot": "cases/kongxiang/06_双色温四档.png",
+    "doc": "docs/15-双色温釉：把窑变折成色温.md"
+   },
+   "relation": "01 的釉色扩层：几何、读数、铭牌全不动，差异只在片元里多一个色温维"
+  },
+  {
    "key": "bodhi",
    "title": "菩提無礙壺",
    "meta": "按 TEA-01 三视逐行实测重建器形，默认单纯壶、V 键请回托碟",

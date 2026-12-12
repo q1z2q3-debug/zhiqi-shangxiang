@@ -1,0 +1,27 @@
+{
+  "case": "cases/kongxiang",
+  "page": "02_双色温釉.html",
+  "page_md5": "b4b27c179967b3d6cac6a45c526f4d49",
+  "page_bytes": 1525563,
+  "selfcheck": "14/14",
+  "selfcheck_j": "8/8",
+  "checks": 14,
+  "fails": 0,
+  "fail_lines": [],
+  "export": {
+    "ok": true,
+    "bytes": 142093,
+    "parts": null,
+    "verts": 3072,
+    "faces": 2880
+  },
+  "shots": [],
+  "buttons": 20,
+  "viewport": [
+    1400,
+    1000
+  ],
+  "external_refs": 0,
+  "pageerrors": [],
+  "clean": true
+}
