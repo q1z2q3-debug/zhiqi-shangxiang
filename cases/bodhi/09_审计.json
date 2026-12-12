@@ -15,13 +15,7 @@
     "verts": 3588,
     "faces": 3544
   },
-  "shots": [
-    "03_正视.png",
-    "04_侧视.png",
-    "05_俯视.png",
-    "06_连接点.png",
-    "07_比例表.png"
-  ],
+  "shots": [],
   "buttons": 29,
   "viewport": [
     1400,

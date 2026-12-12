@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1220,
- "total_bytes": 860578264,
+ "files": 1232,
+ "total_bytes": 867695300,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 15492
+   "size": 17482
   },
   {
    "path": "CONTRIBUTING.md",
@@ -344,11 +344,11 @@
   },
   {
    "path": "cases/bodhi/08_自检.txt",
-   "size": 4937
+   "size": 4746
   },
   {
    "path": "cases/bodhi/09_审计.json",
-   "size": 589
+   "size": 476
   },
   {
    "path": "cases/bodhi/10_自审.txt",
@@ -383,8 +383,36 @@
    "size": 469789
   },
   {
+   "path": "cases/bodhi/15_六相线框层.html",
+   "size": 2537553
+  },
+  {
+   "path": "cases/bodhi/15_审计.json",
+   "size": 479
+  },
+  {
+   "path": "cases/bodhi/15_自审.txt",
+   "size": 9305
+  },
+  {
+   "path": "cases/bodhi/15_自检.txt",
+   "size": 5666
+  },
+  {
+   "path": "cases/bodhi/16_六相线框三视.png",
+   "size": 1175850
+  },
+  {
+   "path": "cases/bodhi/17_线框三视_有田.png",
+   "size": 126716
+  },
+  {
+   "path": "cases/bodhi/17_线框三视_汝窑.png",
+   "size": 175950
+  },
+  {
    "path": "cases/bodhi/README.md",
-   "size": 8879
+   "size": 10993
   },
   {
    "path": "cases/bodhi/assets/fonts/MaShanZheng-Regular.ttf",
@@ -404,7 +432,7 @@
   },
   {
    "path": "cases/bodhi/index.html",
-   "size": 5043
+   "size": 6380
   },
   {
    "path": "cases/bodhi/报告/00_项目总览.md",
@@ -467,8 +495,12 @@
    "size": 5094
   },
   {
+   "path": "cases/bodhi/源/_壶腹字纹理预览.png",
+   "size": 7815
+  },
+  {
    "path": "cases/bodhi/源/index.html",
-   "size": 2656
+   "size": 3792
   },
   {
    "path": "cases/bodhi/源/六相_本地化记录.md",
@@ -483,8 +515,20 @@
    "size": 146801
   },
   {
+   "path": "cases/bodhi/源/生成_六相线框层.py",
+   "size": 155226
+  },
+  {
    "path": "cases/bodhi/源/生成_单纯壶隐藏托盘版.py",
    "size": 142681
+  },
+  {
+   "path": "cases/bodhi/源/菩提無礙壺_六相线框层.html",
+   "size": 2537553
+  },
+  {
+   "path": "cases/bodhi/源/菩提無礙壺_六相线框层.obj",
+   "size": 352741
   },
   {
    "path": "cases/bodhi/源/菩提無礙壺_网格.json",
@@ -2644,7 +2688,7 @@
   },
   {
    "path": "cases/registry.json",
-   "size": 7999
+   "size": 9701
   },
   {
    "path": "cases/xiaoqiao/01_展开贴图.png",
@@ -3515,12 +3559,16 @@
    "size": 4385
   },
   {
+   "path": "docs/12-自排帧陷阱与装饰层归位.md",
+   "size": 3115
+  },
+  {
    "path": "docs/README.md",
    "size": 984
   },
   {
    "path": "docs/index.html",
-   "size": 4514
+   "size": 4772
   },
   {
    "path": "docs/声律/index.html",
@@ -4008,7 +4056,7 @@
   },
   {
    "path": "index.html",
-   "size": 983317
+   "size": 1004151
   },
   {
    "path": "md.html",
