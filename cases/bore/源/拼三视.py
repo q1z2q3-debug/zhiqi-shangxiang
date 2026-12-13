@@ -23,9 +23,9 @@ SW = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 W, H = 1400, 1000
 HERO = (0, '12_主图.png', '三刻面 · 流在右前、提梁与缠绳同现')
-VIEWS = [(1, '三视_正.png', '正視 · 流在右 · 提梁跨 7.10U'),
-         (2, '三视_侧.png', '側視 · 提梁側刃 · 方中寓圓見於腹'),
-         (3, '三视_俯.png', '俯視 · 口方足方 · 腰最寬 10.00U（方中寓圓）')]
+VIEWS = [(1, '三视_正.png', '正視 · 流在右 · 提梁跨 8.60U'),
+         (2, '三视_侧.png', '背視 · 對面一方 · 提梁跨 8.60U'),
+         (3, '三视_俯.png', '俯視 · 口方足方 · 身最寬 10.68U（方中寓圓）')]
 
 CLEAN_BODY = """S.grid=false; S.tri=false; S.plate=false; S.clean=true; S.day=true;
   ['hd','badgeTag','bar','toast','info','qtab','metalog','plate'].forEach(function(id){
@@ -44,7 +44,10 @@ def shoot():
             if out == HERO[1]:
                 pg.evaluate("()=>{%s S.view=0;S.yaw=-0.62;S.pitch=0.15;}" % CLEAN_BODY)
             else:
-                pg.evaluate("()=>{%s S.view=%d;}" % (CLEAN_BODY, view))
+                if view == 2:
+                    pg.evaluate("()=>{%s S.view=0;S.yaw=Math.PI;S.pitch=0.10;}" % CLEAN_BODY)
+                else:
+                    pg.evaluate("()=>{%s S.view=%d;}" % (CLEAN_BODY, view))
             pg.wait_for_timeout(620)
             data = pg.evaluate("()=>document.getElementById('cv').toDataURL('image/png')")
             im = Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).convert('RGB')
@@ -67,7 +70,7 @@ def compose(shots):
     d = ImageDraw.Draw(canvas)
     d.text((44, 34), '般若自在燒壺 · 提梁方圓版（TEA-02）三視',
            font=ImageFont.truetype(SERIF, 46), fill=FG)
-    d.text((46, 96), '模數 U=10mm · 器高 12U=120mm（足底→纏繩頂）· 身最大徑 10U · 腰截面指數 2.72 · 六部件 · 10422 頂點',
+    d.text((46, 96), '模數 U=10mm · 器高 7.88U=78.8mm（足底→纏繩頂）· 身最寬 10.68U · 含流總寬 12.50U · 腰截面 n=6.8 · 17472 頂點',
            font=ImageFont.truetype(SANS_R, 22), fill=DIM)
     for i, (im, (_, _, cap)) in enumerate(zip(shots, VIEWS)):
         canvas.paste(im.resize((W, H), Image.LANCZOS), (i * W, HEAD))

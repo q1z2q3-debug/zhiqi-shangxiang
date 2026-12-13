@@ -1,19 +1,19 @@
 {
   "case": "cases/bore",
   "page": "01_提梁方圓版.html",
-  "page_md5": "a0fcbe7e2f513ecbeea2cad913910ca7",
-  "page_bytes": 5083589,
-  "selfcheck": "20/20",
-  "selfcheck_j": "8/8",
-  "checks": 20,
+  "page_md5": "273b77aa7f78252b5b8d5050939a77fd",
+  "page_bytes": 8481395,
+  "selfcheck": "21/21",
+  "selfcheck_j": "9/9",
+  "checks": 21,
   "fails": 0,
   "fail_lines": [],
   "export": {
     "ok": true,
-    "bytes": 508507,
+    "bytes": 880463,
     "parts": 6,
-    "verts": 10518,
-    "faces": 10136
+    "verts": 17688,
+    "faces": 17128
   },
   "shots": [
     "03_正视.png",

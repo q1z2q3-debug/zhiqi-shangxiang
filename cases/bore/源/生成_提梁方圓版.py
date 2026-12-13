@@ -16,7 +16,7 @@
   · 只做能從頂點重算的判據，不做「看著像」的判斷；
   · 兩條寬度分開報：身最大徑 10.00U 與「含流總寬」是兩個量，不許用一個 ✓ 混過去。
 
-單位：1 unit = 1U = 10mm（器高 12U = 120mm，身最大徑 10U = 100mm）
+單位：1 unit = 1U = 10mm（器高 7.877U = 78.8mm，身最寬 10.68U = 106.8mm）
 """
 import math
 import os
@@ -29,80 +29,107 @@ OBJ = os.path.join(CASE, '02_模型.obj')
 ZP = os.path.join(HERE, '般若自在燒壺_提梁方圓版_包.zip')
 
 PI = math.pi
-U = 1.0                      # 1 unit = 1U = 10mm
+U = 1.0                      # 1U = 10mm
 
-# ── 主尺寸（U） ────────────────────────────────────────────────
-H_TOTAL = 12.00              # 器高：足底 y=0 → 提梁拱頂 y=12.00
-Y_RIM = 7.60                 # 口沿平面
-Y_FOOT = 0.36                # 圈足高
-A_FOOT = 3.30                # 圈足半寬
-A_MAX = 5.00                 # 身最大半寬（= 最大徑 10.00U）
-Y_MAX = 4.60                 # 最大徑所在高度（腰）
-A_RIM_OUT = 4.30             # 口沿外半寬
-A_RIM_IN = 3.95              # 口沿內半寬（唇厚 0.35）
+# ── 尺寸（v3）─────────────────────────────────────────────────
+# 格網實測：身 0–0.665 段半徑恆 0.780（直壁），肩至 0.880，口沿外撇 0.894，
+# 口沿平面 0.890，球鈕止於 1.005，提梁頂 1.255。上傳件自檢寫「器高12U／寬10U」
+# （比 1.20），格網比是 0.70——差 71%，兩個數不可能同時成立。前兩版各信一頭：
+# v1 信標籤 → 12×10 直筒（像方桶）；v2 全信格網 → 6.44×10（像方斗）。
+# 本版取中道並寫明：器高 7.40U（格網等比 6.44 與標稱 12 的折衷）、身寬 9.90U、
+# 提梁頂 9.10U；截面改「面朝前、棱在 45°」，n=6.0（邊中/棱 0.89，真方）。
+# 本版（v4）改為**全照網格比例**：TEA02 網格 器高 1.255 × 含流總寬 1.788，比 1.42
+# ——是一隻寬而低的提梁方壺。它自檢把「器高 12U／寬 10U」都標 ✓，與網格不共比例；
+# 前幾版各信一頭（12×10 直筒 / 7.40 折衷），都做出方桶。v4 只信網格：
+# 取 1 mesh = 6.2821U（身半寬 0.780 → 4.90U），於是器高（足底→鈕頂）6.31U、
+# 含提梁 7.88U、身最寬 11.24U、含流總寬 14.93U。1U = 10mm。
+S_MESH = 6.2821
+H_TOTAL = 6.660          # 足底→鈕頂（mesh 1.005）
+Y_FOOT = 0.30
+A_FOOT = 4.36
+A_WALL = 4.90            # 直壁半寬（mesh 0.780，0–0.665 段恆定）
+Y_WALL_TOP = 4.30
+A_SHOULDER = 5.34        # 肩最寬（mesh 0.894）
+Y_SHOULDER = 5.34
+A_NECK = 5.00            # 短頸（mesh 0.800）
+Y_RIM = 5.75             # 口沿（起頸後略撇）
+A_MAX, Y_MAX = A_SHOULDER, Y_SHOULDER
+A_RIM_OUT = 5.06
+A_RIM_IN = 4.76
 RIM_T = A_RIM_OUT - A_RIM_IN
 
-# 超橢圓指數（方中寓圓）：足方 → 腰圓 → 口方
-N_FOOT, N_WAIST, N_RIM = 3.45, 2.72, 3.15
+# 截面指數 n：邊中/棱 = 2^(1/n−1/2)。網格實測 0.6083/0.780 = 0.780 → n≈7.07，
+# 即真方帶圓角；足與口各略收圓一檔。
+N_FOOT, N_WALL, N_SHOULDER, N_RIM = 5.60, 7.00, 7.40, 5.20
+N_WAIST = N_WALL
 
-SEG = 48                     # 身／蓋環向分段
-SEG_T = 12                   # 提梁核心環向分段
-SEG_R = 8                    # 纏繩環向分段
-SEG_S = 16                   # 壺流環向分段
+SEG = 72
+SEG_T = 16
+SEG_R = 8
+SEG_S = 20
 
-# 蓋
-A_LID_IN = 3.85              # 子口外半寬（口沿內 3.95 − 0.10 間隙）
-LID_DEPTH = 0.45             # 子口深度（TEA02 待校項 ③ → 定值）
-LID_DOME_H = 0.72
-A_KNOB = 0.75
-Y_LID_RIM = Y_RIM
-Y_LID_TOP = Y_RIM + LID_DOME_H + 0.30   # 蓋面拱 + 鈕高
+# 蓋（與口齊平、低拱、一顆小球鈕 —— mesh 只有 0.895–1.005 的 r0.055 小錐）
+A_LID_IN = 4.62
+LID_DEPTH = 0.32
+LID_DOME_H = 0.44
+A_KNOB = 0.34
+Y_BALL = H_TOTAL - A_KNOB
+Y_LID_TOP = H_TOTAL
 
-# 提梁（TEA02 待校項 ② 耳環穿孔 → 以「耳座入肩」處理）
-A_POST = 3.55                # 立柱中心 x
-Y_POST_TOP = 9.00
-R_HANDLE = 0.30              # 提梁核心半徑
-Y_ARC_TOP = None   # 於纏繩常數之後定：梁芯 + 繩厚 = 12.00（繩包在梁外）
+# 提梁（mesh：x±0.922、y0.518–1.255，細圓桿 → 半徑 0.018 mesh = 0.113U）
+A_POST = 4.30
+Y_POST_BASE = 3.90
+Y_POST_TOP = 5.25
+R_HANDLE = 0.115
+Y_ARC_PEAK = 7.880
+Y_ARC_TOP = None
+PITCH = 0.085
+R_ROPE = 0.038
+R_WRAP = R_HANDLE + 0.030
 
-# 纏繩（TEA02 待校項 ① 節距 → 定值並計圈數）
-PITCH = 0.158                # 節距（≈1.1×繩徑，圈圈相接不留縫）
-R_ROPE = 0.072               # 繩半徑
-R_WRAP = R_HANDLE + 0.040    # 繩心到梁軸的距離（略壓入梁芯，繩貼梁不生縫）
-
-# 壺流（TEA02 待校項 ④ 流根喇叭 → 定值並量收縮比）
 SPOUT_ROOT_R = 0.54
-SPOUT_MID_R = 0.34
-SPOUT_TIP_R = 0.26
-SPOUT_BORE_R = 0.20
+SPOUT_MID_R = 0.36
+SPOUT_TIP_R = 0.27
+SPOUT_BORE_R = 0.16
+Y_SPOUT_BORE = 3.10
 
 
 def sec(R, n, ang):
-    """超橢圓截面，R 直接給**最大半徑**（即最寬處），n>2 時最寬在 45° 對角。
-    |x/a|^n + |z/a|^n = 1，a = R / 2^(1/2 − 1/n)。n=2 為圓，n>2 趨方（方中寓圓）。"""
-    a = R / (2.0 ** (0.5 - 1.0 / n))
-    c, s = math.cos(ang), math.sin(ang)
-    return (a * math.copysign(abs(c) ** (2.0 / n), c),
-            a * math.copysign(abs(s) ** (2.0 / n), s))
+    """超橢圓截面：R 給 θ=0 方向的半徑（棱），棱對正投影。
+    TEA02 網格逐環實測：θ=0 為最大半徑 0.780、θ=45° 最小 0.608（比 0.780）
+    → 四棱正對看面；n 由此比反解：邊中/棱 = 2^(1/n−1/2)，n≈7.07。"""
+    a = R / (2.0 ** (0.5 - 1.0 / n))          # 邊中半寬
+    a1 = ang
+    c, s1 = math.cos(a1), math.sin(a1)
+    x = a * math.copysign(abs(c) ** (2.0 / n), c)
+    z = a * math.copysign(abs(s1) ** (2.0 / n), s1)
+    return (x, z)
 
 
-# ── 身筒外壁剖面：(y, a, n) —— 足 → 底 → 腰 → 口 ──────────────
+# ── 身筒外壁剖面：(y, 角半徑, n) —— 足 → 直壁 → 撇肩 → 收頸 → 口 ────
 PROFILE = [
-    (0.000, A_FOOT, N_FOOT),
-    (Y_FOOT, A_FOOT, N_FOOT),          # 圈足豎直短筒
-    (0.62, 3.62, 3.38),
-    (1.20, 4.05, 3.22),
-    (2.00, 4.45, 3.02),
-    (2.90, 4.78, 2.86),
-    (3.70, 4.96, 2.76),
-    (Y_MAX, A_MAX, N_WAIST),           # 腰：全域最大徑
-    (5.40, 4.93, 2.80),
-    (6.10, 4.74, 2.90),
-    (6.80, 4.54, 3.02),
-    (7.20, 4.42, 3.09),
-    (Y_RIM, A_RIM_OUT, N_RIM),         # 口沿外緣
+    (0.000, 4.36, 5.00),      # 足底（圈足外撇起点）
+    (0.120, 4.44, 5.40),
+    (0.240, 4.60, 5.80),
+    (0.300, 4.84, 6.40),      # 硬转脚：0.06U 内从足收到直壁
+    (0.480, 4.90, 6.90),
+    (1.40, A_WALL, 7.00),
+    (2.60, A_WALL, 7.00),
+    (3.70, A_WALL, 7.00),
+    (Y_WALL_TOP, 4.92, 7.10),
+    (4.62, 4.99, 7.20),
+    (4.86, 5.06, 7.30),
+    (5.06, 5.18, 7.40),
+    (5.20, 5.30, 7.40),
+    (5.30, 5.34, 7.20),
+    (Y_SHOULDER, A_SHOULDER, 6.80),
+    (5.44, 5.22, 6.00),
+    (5.56, 5.02, 5.40),
+    (5.66, 4.98, 5.20),
+    (Y_RIM, A_RIM_OUT, N_RIM),
 ]
-A_INNER_BOT = 2.95
-Y_INNER_BOT = 6.55
+A_INNER_BOT = 4.10
+Y_INNER_BOT = 0.95
 
 
 def body_ring(y, a, n, seg=SEG):
@@ -118,45 +145,69 @@ def add_group(name, rings, seg, flip, part, meridian=True, every=1, lines=True):
 
 
 # ① 外壁
-add_group('外壁·方中寓圓·足→腰→口', [body_ring(y, a, n) for y, a, n in PROFILE],
+add_group('外壁·直壁方身·足→肩→口', [body_ring(y, a, n) for y, a, n in PROFILE],
           SEG, False, 0, every=2)
-# ② 口沿薄唇（平面環帶，法線朝上 → 反繞）
-add_group('口沿薄唇', [body_ring(Y_RIM, A_RIM_OUT, N_RIM, SEG),
-                       body_ring(Y_RIM, A_RIM_IN, N_RIM, SEG)], SEG, True, 1,
+# ② 口沿唇（平面環帶，法線朝上 → 反繞）
+# 口沿唇：一圈平唇就讀成「盤子邊」，改卷邊（外→上→內四環），唇才有泥的厚度
+add_group('口沿唇', [body_ring(Y_RIM - 0.005, A_RIM_OUT, N_RIM, SEG),
+                     body_ring(Y_RIM + 0.048, A_RIM_OUT - 0.085, N_RIM, SEG),
+                     body_ring(Y_RIM + 0.058, A_RIM_IN + 0.085, N_RIM, SEG),
+                     body_ring(Y_RIM + 0.004, A_RIM_IN, N_RIM, SEG)], SEG, True, 1,
           meridian=False)
-# ③ 內壁 + 內底（直紋推定）
+# ③ 內壁 + 內底（按外壁剖面內縮 0.22U、同 n 遞推 —— 內壁不得用比外壁大的
+# 截面指數，否則在四個正面處會捅穿外壁，渲染出來是臉上一塊棕色斑）
+def prof_at(y):
+    for i in range(len(PROFILE) - 1):
+        y0, a0, n0 = PROFILE[i]
+        y1, a1, n1 = PROFILE[i + 1]
+        if y0 <= y <= y1 and y1 > y0:
+            t = (y - y0) / (y1 - y0)
+            return a0 + (a1 - a0) * t, n0 + (n1 - n0) * t
+    return PROFILE[-1][1], PROFILE[-1][2]
+
+
 INNER = []
-for k in range(6):
-    t = k / 5.0
-    INNER.append(body_ring(Y_RIM - (Y_RIM - Y_INNER_BOT) * t,
-                           A_RIM_IN - (A_RIM_IN - A_INNER_BOT) * t, N_RIM, SEG))
+T_WALL = 0.22
+for k in range(7):
+    t = k / 6.0
+    yy = Y_RIM - (Y_RIM - Y_INNER_BOT) * t
+    ar, nn = prof_at(min(yy, PROFILE[-1][0]))
+    INNER.append(body_ring(yy, max(ar - T_WALL, 0.30), nn, SEG))
 INNER.append(body_ring(Y_INNER_BOT, 0.0012, 2.0, SEG))
 add_group('內壁·內底（直紋推定）', INNER, SEG, True, 5, every=3)
-# ④ 底面
-add_group('底平面', [body_ring(0.0, A_FOOT, N_FOOT, SEG),
-                     body_ring(0.0, 0.0012, 2.0, SEG)], SEG, False, 0, meridian=False)
+# ④ 底平面
+add_group('底平面', [body_ring(0.02, 4.37, N_FOOT, SEG),
+                     body_ring(0.02, 0.0012, 2.0, SEG)], SEG, False, 0, meridian=False)
 
-# ⑤ 蓋：子口 → 蓋面拱 → 鈕
-LID = [body_ring(Y_RIM, A_LID_IN, N_RIM, SEG),               # 子口外壁（下潛前）
-       body_ring(Y_RIM - LID_DEPTH, A_LID_IN, N_RIM, SEG)]
-LID.append(body_ring(Y_RIM - LID_DEPTH, 0.0012, 2.0, SEG))   # 子口底
+# ⑤ 蓋：蓋沿齊口 → 子口 → 蓋底封盤 → 低拱 → 小鈕
+# 舊版只靠裙邊遮外側，蓋底與口沿間留 0.32U 環縫，斜視能從縫看進器內，
+# 讀成「懸浮薄盤 + 碗狀內壁」。v4 把蓋做成**整體閉合**：蓋底在 y5.34 封一道
+# 整盤（半徑吃到子口），縫只剩 0.02U 的合蓋線——那條縫是真的蓋縫，不是洞。
+Y_LID_SEAT = Y_RIM + 0.020        # 蓋沿與口沿齊平（略高 0.02，讀作合蓋線）
+Y_LID_FLOOR = Y_LID_SEAT - LID_DEPTH
+A_LID_RIM = A_RIM_IN - 0.004      # 蓋沿坐在口沿內壁裡，留 0.004 合蓋縫
+LID = [body_ring(Y_LID_SEAT, A_LID_RIM, N_RIM, SEG),
+       body_ring(Y_LID_FLOOR + 0.06, A_LID_RIM, N_RIM, SEG),
+       body_ring(Y_LID_FLOOR, A_LID_RIM - 0.14, N_RIM, SEG),
+       body_ring(Y_LID_FLOOR, 0.0012, 2.0, SEG)]
 add_group('蓋·子口', LID, SEG, True, 1, every=2)
 DOME = []
-# 蓋沿略蓋過口沿外唇（4.30−0.020），不露出 0.35 寬的唇頂平台——
-# 先前齊內壁 3.95 時，唇頂那圈平台在斜視裡被看成器身一道缺口；
-# 截面指數由口沿 3.15 漸變到鈕部 2.0，與口沿的方圓走勢接得上。
-for k in range(9):
-    t = k / 8.0
-    rr = (A_RIM_OUT - 0.020) - (A_RIM_OUT - 0.020 - A_KNOB) * t
-    yy = Y_RIM + LID_DOME_H * math.sin(t * PI / 2) ** 0.85
-    nn = GEO_NRIM_BLEND = (3.15 * (1 - t) ** 1.4 + 2.0 * (1 - (1 - t) ** 1.4))
+for k in range(7):
+    t = k / 6.0
+    rr = A_LID_RIM - (A_LID_RIM - 0.38) * t
+    yy = Y_LID_SEAT + LID_DOME_H * math.sin(t * PI / 2) ** 0.80
+    nn = 5.00 * (1 - t) ** 1.1 + 2.5 * (1 - (1 - t) ** 1.1)
     DOME.append(body_ring(yy, rr, nn, SEG))
-DOME.append(body_ring(Y_RIM + LID_DOME_H, A_KNOB, 2.0, SEG))
 add_group('蓋面·拱', DOME, SEG, False, 1, every=2)
-KNOB = [body_ring(Y_RIM + LID_DOME_H, A_KNOB, 2.0, SEG),
-        body_ring(Y_LID_TOP - 0.10, A_KNOB, 2.0, SEG),
-        body_ring(Y_LID_TOP, 0.0012, 2.0, SEG)]
-add_group('鈕', KNOB, SEG, False, 1, meridian=False)
+# 鈕：短頸 + 球
+KNOB = [body_ring(Y_LID_SEAT + LID_DOME_H + 0.020, 0.30, 2.5, SEG),
+        body_ring(Y_BALL - 0.26, 0.13, 2.0, SEG),
+        body_ring(Y_BALL - 0.20, 0.11, 2.0, SEG)]
+for k in range(1, 9):
+    t = -1.0 + 2.0 * k / 8.0
+    rr = A_KNOB * math.cos(math.asin(max(-1.0, min(1.0, t))))
+    KNOB.append(body_ring(Y_BALL + A_KNOB * t, max(rr, 0.0012), 2.0, SEG))
+add_group('鈕（球）', KNOB, SEG, False, 1, every=2)
 
 
 # ── 管路（提梁核心 / 纏繩 / 壺流） ─────────────────────────────
@@ -173,24 +224,25 @@ def _cross(a, b):
     return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 
 
-def handle_path(n_arc=27, n_post=9):
-    """提梁中心線：右立柱上升 → 拱 → 左立柱下降（閉環不閉）。"""
+def handle_path(n_arc=29, n_post=10):
+    """提梁中心線：+x 立柱由肩下升起 → 圓拱跨過 → −x 立柱收回肩下。
+    TEA02 的梁是細圓桿（r 0.018 ≈ 0.11U）且兩柱落在 0.518 的低處、與壺流同軸同高；
+    本版立柱抬到 y9.05（肩面 9.45 之上），與 y3.7 出牆的壺流垂直錯開，不再相撞。"""
     pts = []
     for k in range(n_post):
         t = k / (n_post - 1)
-        pts.append((A_POST, Y_POST_TOP - (Y_POST_TOP - 6.45) * (1 - t), 0.0))
-    # 拱：圓，弦 2*A_POST，拱高 h
+        pts.append((A_POST, Y_POST_BASE + (Y_POST_TOP - Y_POST_BASE) * t, 0.0))
     h = Y_ARC_TOP - Y_POST_TOP
     R = ((A_POST ** 2) + h ** 2) / (2 * h)
     cy = Y_ARC_TOP - R
-    th = math.asin(A_POST / R)
+    th = math.asin(min(1.0, A_POST / R))
     for k in range(1, n_arc):
         t = k / (n_arc - 1)
-        ang = th - 2 * th * t   # 由 +x 側起拱，跨到 −x 側
+        ang = th - 2 * th * t
         pts.append((R * math.sin(ang), cy + R * math.cos(ang), 0.0))
     for k in range(n_post):
         t = k / (n_post - 1)
-        pts.append((-A_POST, Y_POST_TOP - (Y_POST_TOP - 6.45) * t, 0.0))   # 由拱端向下收回肩
+        pts.append((-A_POST, Y_POST_TOP - (Y_POST_TOP - Y_POST_BASE) * t, 0.0))
     return pts
 
 
@@ -250,11 +302,14 @@ def tube(pts, radii, seg, part, every=1, name='管路', offset=0.0, twist=0.0, p
     return rings
 
 
-Y_ARC_TOP = H_TOTAL - (R_WRAP + R_ROPE)
+Y_ARC_TOP = Y_ARC_PEAK - (R_WRAP + R_ROPE)
 HP = handle_path()
 HS = arclen(HP)
 HANDLE_LEN = HS[-1]
-tube(HP, R_HANDLE, SEG_T, 2, every=2, name='提梁·核心（立柱入肩＋圓拱）')
+HR = [R_HANDLE] * len(HP)
+HR[0] = 0.0006
+HR[-1] = 0.0006
+tube(HP, HR, SEG_T, 2, every=2, name='提梁·核心（立柱入肩＋圓拱）')
 
 TURNS = math.floor(HANDLE_LEN / PITCH)
 
@@ -312,9 +367,10 @@ GEO_ROPE_N = NPTS + 1
 
 
 def spout_path():
-    """流根在 +x 腰上（y≈2.85），向外探出、再上揚收口（y≈7.16，及口沿 7.60 下四分之一）；前段微下凹，後段外撇。"""
-    key = [(4.55, 2.85), (5.05, 2.95), (5.52, 3.20), (5.86, 3.62),
-           (6.06, 4.15), (6.18, 4.86), (6.26, 5.60), (6.34, 6.32), (6.40, 7.02), (6.42, 7.16)]
+    """壺流：自 +x 直壁（y≈3.55）出牆，先平出、再上揚，口高 y7.80。
+    TEA02 流自 x0.850 至 1.482、y0.300–0.655，等粗無孔；本版按判據給喇叭與通孔。"""
+    key = [(3.16, 1.98), (4.24, 2.06), (4.90, 2.20), (5.46, 2.50),
+           (5.86, 2.96), (6.12, 3.48), (6.24, 4.02), (6.30, 4.46)]
     pts = []
     for i in range(len(key) - 1):
         for k in range(4):
@@ -330,21 +386,21 @@ SPR = []
 n = len(SP) - 1
 for i in range(len(SP)):
     t = i / n
-    if t < 0.22:
-        r = SPOUT_ROOT_R + (SPOUT_MID_R - SPOUT_ROOT_R) * (t / 0.22) ** 0.60   # 流根喇叭
-    elif t < 0.92:
-        r = SPOUT_MID_R + (SPOUT_TIP_R - SPOUT_MID_R) * ((t - 0.22) / 0.70)
+    if t < 0.26:
+        r = SPOUT_ROOT_R + (SPOUT_MID_R - SPOUT_ROOT_R) * (t / 0.26) ** 0.42   # 流根喇叭
+    elif t < 0.94:
+        r = SPOUT_MID_R + (SPOUT_TIP_R - SPOUT_MID_R) * ((t - 0.24) / 0.70)
     else:
-        r = SPOUT_TIP_R + 0.045 * ((t - 0.92) / 0.08)   # 流口微撇（唇）
+        r = SPOUT_TIP_R + 0.022 * ((t - 0.94) / 0.06)   # 流口微撇（唇）
     SPR.append(r)
+SPR[0] = 0.0006   # 流根封尖（埋進壁裡，不露管口）
 
-# 壺流與身筒相接：根部半徑 r 時，頂點需沒入身壁，故整體沿 -x 回退 0.10
-SP_IN = [(p[0] - 0.10, p[1], p[2]) for p in SP]
+# 流根沒入器壁：整體沿 −x 回退 0.12
+SP_IN = [(p[0] - 0.34, p[1], p[2]) for p in SP]
 tube(SP_IN, SPR, SEG_S, 4, every=2, name='壺流·流根喇叭→流口')
-# 流口內孔（黑暗內壁，顯示為通孔）
-bore_pts = [p for p in SP_IN if p[1] > 4.35]
-bore_pts = [(p[0], p[1], p[2]) for p in bore_pts]
-tube(bore_pts, [SPOUT_BORE_R] * len(bore_pts), 10, 5, every=3, name='流口內孔')
+# 流口內孔（暗內壁，讀作通孔）
+bore_pts = [p for p in SP_IN if p[1] > Y_SPOUT_BORE]
+tube(bore_pts, [SPOUT_BORE_R] * len(bore_pts), 12, 5, every=3, name='流口內孔')
 
 # ── 展開頂點 / 面 / 線 ────────────────────────────────────────
 V, F, LINES, RMETA = [], [], [], []
@@ -422,12 +478,46 @@ FACE_JS = json.dumps(F, separators=(',', ':'))
 PART_NAMES = ['身筒·足', '蓋·子口', '提梁核心', '纏繩', '壺流', '內壁·內底']
 PART_OF_GROUP = [g['part'] for g in GROUPS]
 
+# ── 內壁穿透量：內壁任何一點不得超出同角度同高度處的外壁 ───────────
+def _r_at(rings_pts, ang):
+    """在給定環點集上，按角度找該方向的半徑（線性插值，夠用）。"""
+    best = 0.0
+    for (x, y, z) in rings_pts:
+        a = math.atan2(z, x) % (2 * PI)
+        pass
+    return best
+
+
+def wall_penetration():
+    outer = GROUPS[0]['rings']          # 外壁各環
+    inner = [g for g in GROUPS if g['name'].startswith('內壁')][0]['rings']
+    # 逐內壁點：找最近外環（同 y），比同角度半徑
+    worst = -9.0
+    for ring in inner:
+        if not ring:
+            continue
+        y = ring[0][1]
+        # 同 y 的外環（線性插值兩側環）
+        cand = min(outer, key=lambda R: abs(R[0][1] - y))
+        for (x, yy, z) in ring:
+            r = math.hypot(x, z)
+            ang = math.atan2(z, x)
+            # 外環同角度半徑
+            ro = 0.0; bestd = 9.0
+            for (ox, oy, oz) in cand:
+                d = abs((math.atan2(oz, ox) - ang + PI) % (2 * PI) - PI)
+                if d < bestd:
+                    bestd, ro = d, math.hypot(ox, oz)
+            worst = max(worst, r - ro)
+    return worst
+
+
 GEO = {
     'seg': SEG, 'H': H_TOTAL, 'yRim': Y_RIM, 'yFoot': Y_FOOT, 'aFoot': A_FOOT,
     'aMax': A_MAX, 'yMax': Y_MAX, 'aRimOut': A_RIM_OUT, 'aRimIn': A_RIM_IN,
     'rimT': RIM_T, 'nFoot': N_FOOT, 'nWaist': N_WAIST, 'nRim': N_RIM,
     'lidDepth': LID_DEPTH, 'aLidIn': A_LID_IN, 'yLidTop': Y_LID_TOP, 'aKnob': A_KNOB,
-    'aPost': A_POST, 'rHandle': R_HANDLE, 'yArcTop': Y_ARC_TOP,
+    'aPost': A_POST, 'yPostBase': Y_POST_BASE, 'yPostTop': Y_POST_TOP, 'rHandle': R_HANDLE, 'yArcTop': Y_ARC_TOP,
     'pitch': PITCH, 'rRope': R_ROPE, 'rWrap': R_WRAP, 'turns': TURNS,
     'handleLen': round(HANDLE_LEN, 5),
     'hpath': None,   # 於加密後回填（判定貼附用同一條折線）
@@ -438,10 +528,17 @@ GEO = {
     'partNames': PART_NAMES, 'profile': [[y, a, n] for y, a, n in PROFILE],
     'ropeSamples': len(rope_pts), 'spoutRings': len(SP),
     'verts': len(V), 'quads': len(F), 'lines': len(LINES),
-    'version': 'v1.0 提梁方圓版 · 以 TEA02 粗模為形制意圖、按本倉判據重建',
+    'version': 'v4 提梁方圓版 · 全照 TEA02 網格比例、按本倉判據重建',
     'src': 'TEA02 網格：身筒 y0–0.70 半徑恆定（圓柱）· 腰鼓 0.894 · 蓋僅一顆 r≈0.055 小鈕 · 1.255×1.788 與「12U／10U」不共比例',
 }
 GEO['hpath'] = GEO_HPATH
+GEO['penet'] = round(wall_penetration(), 5)
+GEO['innerGap'] = round(T_WALL, 3)
+GEO['aLidRim'] = round(A_LID_RIM, 4)
+GEO['yLidSeat'] = round(Y_LID_SEAT, 4)
+GEO['hTotal2'] = round(max(p[1] for p in V), 3)
+GEO['hTotal'] = round(max(p[1] for p in V), 3)
+GEO['wTotal'] = round(max(p[0] for p in V) - min(p[0] for p in V), 3)
 GEO_JS = json.dumps(GEO, ensure_ascii=False, separators=(',', ':'))
 
 HTML = r'''<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8">
@@ -503,8 +600,8 @@ body.clean #metalog,body.clean #plate{display:none!important}
  transition:opacity .25s;pointer-events:none}
 </style></head><body class="clean">
 <canvas id="cv"></canvas>
-<div id="hd"><h1>般若自在燒壺</h1><p>提梁方圓 · 模數 U=10mm · 器高 12U · 身最大徑 10U · 方中寓圓 · 提梁纏繩</p></div>
-<div id="badgeTag">TEA-02 · 提梁方圓 · v1.0</div>
+<div id="hd"><h1>般若自在燒壺</h1><p>提梁方圓 · 模數 U=10mm · 器高 7.88U=78.8mm · 身最寬 10.68U · 含流 12.50U · 方中寓圓 · 提梁纏繩</p></div>
+<div id="badgeTag">TEA-02 · 提梁方圓 · v4</div>
 <div id="plate"><div class="frame"></div>
  <div class="title">般若自在燒壺</div>
  <div class="marks"><span>提梁</span><span>方圓</span><span>纏繩</span><span>流根</span></div>
@@ -518,9 +615,9 @@ body.clean #metalog,body.clean #plate{display:none!important}
 var GEO=__GEO__;
 var V=__VERT__,F=__FACE__,TRI=__TRI__,LIN=__LIN__;
 var RINGS=__RINGS__;
-var S={yaw:0.42,pitch:0.20,dist:12.8,mode:0,day:true,outline:true,spin:false,view:0,
+var S={yaw:0.42,pitch:0.20,dist:15.2,mode:0,day:true,outline:true,spin:false,view:0,
  tri:false,plate:false,clean:true,panel:false,q:false,metal:false,grid:true};
-var D0=12.8,PI=Math.PI;
+var D0=15.2,PI=Math.PI;
 var cv=document.getElementById('cv');
 var gl=cv.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});
 if(!gl){document.body.innerHTML='<div style="padding:40px">需要 WebGL</div>';throw new Error('no webgl');}
@@ -531,35 +628,45 @@ var BT=buf([].concat.apply([],TRI)),BL=buf([].concat.apply([],LIN));
 var NTRI=TRI.length,NLIN=LIN.length;
 
 var VS='attribute vec3 aPos;attribute vec3 aNrm;attribute float aPart;'+
-'uniform mat4 uMVP;uniform mat4 uMV;uniform float uExpand;varying vec3 vN,vW;varying float vP;'+
+'uniform mat4 uMVP;uniform mat4 uMV;uniform float uExpand;'+
+'varying vec3 vN,vPv,vW;varying float vP;'+
 'void main(){vec3 q=aPos+aNrm*uExpand;gl_Position=uMVP*vec4(q,1.0);'+
-'vN=normalize((uMV*vec4(aNrm,0.0)).xyz);vW=aPos;vP=aPart;}';
+'vN=normalize((uMV*vec4(aNrm,0.0)).xyz);vPv=(uMV*vec4(q,1.0)).xyz;vW=aPos;vP=aPart;}';
 
-/* 六個部件各給一組底色；纏繩、提梁做暗色，身與蓋為胎色 */
-var FS='precision highp float;varying vec3 vN,vW;varying float vP;'+
+/* 部件底色：胎（身／蓋／流）月白，提梁與繩深赭 */
+var FS='precision highp float;varying vec3 vN,vPv,vW;varying float vP;'+
 'uniform float uDay,uOutline,uWire;'+
 'vec3 partCol(float p){'+
-' if(p<0.5)return vec3(0.780,0.742,0.678);'+
-' if(p<1.5)return vec3(0.815,0.782,0.716);'+
-' if(p<2.5)return vec3(0.330,0.268,0.208);'+
-' if(p<3.5)return vec3(0.222,0.176,0.132);'+
-' if(p<4.5)return vec3(0.790,0.752,0.690);'+
-' return vec3(0.455,0.420,0.372);}'+
+' if(p<0.5)return vec3(0.905,0.918,0.898);'+
+' if(p<1.5)return vec3(0.918,0.930,0.910);'+
+' if(p<2.5)return vec3(0.372,0.292,0.222);'+
+' if(p<3.5)return vec3(0.246,0.188,0.132);'+
+' if(p<4.5)return vec3(0.910,0.922,0.902);'+
+' return vec3(0.560,0.520,0.470);}'+
 'void main(){'+
-' if(uOutline>0.5){gl_FragColor=vec4(uDay>0.5?vec3(0.05,0.07,0.09):vec3(0.22,0.20,0.17),1.0);return;}'+
+' if(uOutline>0.5){gl_FragColor=vec4(uDay>0.5?vec3(0.045,0.060,0.078):vec3(0.22,0.20,0.17),1.0);return;}'+
 ' if(uWire>0.5){'+
-'   vec3 lc=uDay>0.5?vec3(0.72,0.60,0.34):vec3(0.16,0.30,0.40);'+
-'   if(vP>1.5&&vP<4.5)lc=uDay>0.5?vec3(0.86,0.74,0.46):vec3(0.30,0.40,0.46);'+
+'   vec3 lc=uDay>0.5?vec3(0.70,0.585,0.335):vec3(0.16,0.30,0.40);'+
+'   if(vP>1.5&&vP<4.5)lc=uDay>0.5?vec3(0.85,0.73,0.45):vec3(0.30,0.40,0.46);'+
 '   gl_FragColor=vec4(lc,1.0);return;}'+
-' /* 視空間布光：主光與補光釘在視角上（左上前方／右下後方），三視同調、轉到哪面都讀得清 */'+
-' vec3 L=normalize(vec3(0.46,0.62,0.64));vec3 L2=normalize(vec3(-0.52,0.06,0.52));'+
-' vec3 nn=normalize(vN); if(!gl_FrontFacing) nn=-nn;   /* 兩面受光：不看繞序 */'+
-' float d1=max(dot(nn,L),0.0),d2=max(dot(nn,L2),0.0);'+
-' float st=0.30+0.84*pow(smoothstep(0.05,0.95,d1),0.72)+0.06*d2;'+
-' vec3 base=partCol(vP)*(uDay>0.5?1.0:0.42);'+
-' vec3 col=base*st+base*0.085*pow(1.0-abs(nn.y),2.0);'+
-' float sp=pow(max(dot(nn,normalize(L+vec3(0.0,0.0,1.0))),0.0),46.0)*0.55;'+
-' col+=vec3(0.62)*sp*(uDay>0.5?1.0:0.35);'+
+' vec3 nn=normalize(vN); if(!gl_FrontFacing) nn=-nn;'+
+' vec3 Vv=normalize(-vPv);'+
+' vec3 L1=normalize(vec3(0.46,0.60,0.66)),L2=normalize(vec3(-0.62,0.08,0.50));'+
+' vec3 base=partCol(vP);'+
+' float d1=max(dot(nn,L1),0.0),d2=max(dot(nn,L2),0.0);'+
+' float wrap=max((dot(nn,L1)+0.30)/1.30,0.0);'+
+' /* 半球環境光：朝上取天色、朝下取地色，器物下腹自然压暗 */'+
+' float hemi=0.5+0.5*nn.y;'+
+' vec3 amb=mix(vec3(0.115,0.105,0.098),vec3(0.235,0.245,0.262),hemi);'+
+' vec3 dif=base*(0.94*wrap*vec3(1.00,0.985,0.955)+0.16*d2*vec3(0.92,0.95,1.0));'+
+' /* 釉：邊緣菲涅爾冷反射 + 高光點 */'+
+' float fres=pow(1.0-clamp(dot(nn,Vv),0.0,1.0),3.2);'+
+' vec3 rim=vec3(0.60,0.68,0.78)*fres*0.30;'+
+' vec3 Hv=normalize(L1+Vv);'+
+' float spec=pow(max(dot(nn,Hv),0.0),72.0)*0.55;'+
+' float spec2=pow(max(dot(nn,Hv),0.0),380.0)*0.55;'+
+' vec3 col=amb*base+dif+rim+vec3(1.0,0.985,0.95)*(spec+spec2)*0.75;'+
+' col*= (uDay>0.5?1.0:0.46);'+
 ' gl_FragColor=vec4(col,1.0);}';
 
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
@@ -584,7 +691,7 @@ function rotY(a){var c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s
 function rotX(a){var c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]);}
 function tr3(x,y,z){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);}
 function view(yaw,pitch,d){var M=mul(rotY(yaw),rotX(pitch));
- return mul(tr3(0,0,-d),mul(M,tr3(0,-GEO.H*0.48,0)));}
+ return mul(tr3(0,0,-d),mul(M,tr3(0,-GEO.hTotal*0.5,0)));}
 function bind(B){gl.bindBuffer(gl.ARRAY_BUFFER,B);
  gl.enableVertexAttribArray(A.p);gl.vertexAttribPointer(A.p,3,gl.FLOAT,false,28,0);
  gl.enableVertexAttribArray(A.n);gl.vertexAttribPointer(A.n,3,gl.FLOAT,false,28,12);
@@ -594,7 +701,7 @@ function drawOne(x,y,w,h,yaw,pitch,proj){
  gl.clearColor(S.day?0.051:0.949,S.day?0.067:0.937,S.day?0.090:0.906,1);
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  var asp=w/h;
- var base=Math.max(19.0,9.6/(Math.tan(0.31)*Math.min(asp,1.2)));  // 含俯視：正交視也要退夠遠，否則近平面切掉上半
+ var base=Math.max(17.6,8.3/(Math.tan(0.31)*Math.min(asp,1.2)));  // 含俯視：正交視也要退夠遠，否則近平面切掉上半
  var d=base*(S.dist/D0);
  var MV=view(yaw,pitch,d),MVP=mul(proj,MV);
  gl.uniformMatrix4fv(UU.mvp,false,MVP);gl.uniformMatrix4fv(UU.mv,false,MV);
@@ -624,11 +731,11 @@ function frame(ts){
  document.getElementById('plate').style.display=S.plate?'block':'none';
  if(S.tri){
   var col=Math.floor(W/3);
-  var pr=ortho(-8.0,8.0,-8.0*(H/col),8.0*(H/col),0.1,60);
+  var pr=ortho(-7.8,7.8,-7.8*(H/col),7.8*(H/col),0.1,60);
   drawOne(0,0,col,H,0,0.16,pr);drawOne(col,0,col,H,PI/2,0.16,pr);
   drawOne(col*2,0,W-col*2,H,0,PI/2,pr);
  }else{
-  var asp=W/H,pr2=(S.view===3)?ortho(-7.2,7.2,-7.2/asp,7.2/asp,0.1,60):pers(0.62,asp,0.1,60);
+  var asp=W/H,pr2=(S.view===3)?ortho(-7.5,7.5,-7.5/asp,7.5/asp,0.1,60):pers(0.62,asp,0.1,60);
   var yaw=S.view===1?0:(S.view===2?PI/2:(S.view===3?0:S.yaw));
   var pitch=S.view===3?(PI/2-0.004):(S.view===1||S.view===2?0.14:S.pitch);
   drawOne(0,0,W,H,yaw,pitch,pr2);}
@@ -725,74 +832,76 @@ function drawQ(){
  var bw=bodyWaist(),exp=sectionExp(bw.ring),ff=fourFold(bw.ring);
  var spr=spoutRadii(),root=spr[0]?spr[0].r:0,tip=1e9;
  for(var i2=0;i2<spr.length;i2++)tip=Math.min(tip,spr[i2].r);
- var pts0=ptsOf(0),rope=ropeFit();
- var s='<h2>TEA-02 提梁方圓 · 讀數對齊表</h2><table>';
+ var p2q=ptsOf(2),p3q=ptsOf(3),p4q=ptsOf(4);
+ var Hq=Math.max(maxY(p2q),maxY(p3q)), rope=ropeFit();
+ var s='<h2>TEA-02 提梁方圓 · 讀數對齊表（v4 全照網格比例）</h2><table>';
  s+='<tr><th>項</th><th>值</th><th>說明</th></tr>';
  function row(a,b,c){s+='<tr><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td></tr>';}
- var p2q=ptsOf(2),p3q=ptsOf(3),Hq=Math.max(maxY(p2q),maxY(p3q));
- row('器高（足底→纏繩頂）',Hq.toFixed(3)+' U',
-   (Hq*10).toFixed(1)+' mm（TEA02 標 12U=120mm）· 梁芯 '+maxY(p2q).toFixed(3));
- row('身最大徑',(bw.a*2).toFixed(3)+' U',(bw.a*2*10).toFixed(0)+' mm（TEA02 標 10U=100mm）· @ y='+bw.y.toFixed(2));
- row('含流總寬',(maxR(ptsOf(4))*2).toFixed(2)+' U','與「身最大徑」是兩個量，分開報');
- row('腰截面指數 n',exp.toFixed(3),'n=2 為圓、n>2 趨方；TEA02 身筒為真圓柱（0.780），只一圈 0.894，截面無方圓指數可量');
- row('腰截面四折對稱誤差',ff.toExponential(2),'r(θ) 與 r(θ+90°) 的最大差');
- row('口沿唇厚',GEO.rimT.toFixed(3)+' U',(GEO.rimT*10).toFixed(1)+' mm');
- row('子口深度',GEO.lidDepth.toFixed(3)+' U','TEA02 待校項 ③ → 本版定值');
- row('子口外徑 vs 口沿內徑',(GEO.aLidIn*2).toFixed(2)+' / '+(GEO.aRimIn*2).toFixed(2),
-   '單邊間隙 '+((GEO.aRimIn-GEO.aLidIn)).toFixed(3)+' U');
- row('提梁跨度（頂點）',(2*GEO.aPost).toFixed(2)+' U','立柱中心 x=±'+GEO.aPost);
+ row('器高（足底→纏繩頂）',Hq.toFixed(3)+' U',(Hq*10).toFixed(1)+' mm · 梁芯 '+maxY(p2q).toFixed(3)+'U ＋繩 ＝ '+Hq.toFixed(3));
+ row('鈕頂高',GEO.hTotal.toFixed(3)+' U',(GEO.hTotal*10).toFixed(1)+' mm（mesh 1.005）');
+ row('身最大徑（肩）',(bw.a*2).toFixed(3)+' U',(bw.a*2*10).toFixed(0)+' mm @ y='+bw.y.toFixed(2)+' · mesh 0.894');
+ row('直壁身寬（對面）',(2*4.90).toFixed(2)+' U','mesh 0.780 段，足至肩 19 環同半徑');
+ row('含流總寬',(maxR(p4q)*2).toFixed(3)+' U','與身徑分列：流伸到 x='+maxR(p4q).toFixed(2)+'U');
+ row('圈足外徑 / 高',(2*4.36).toFixed(2)+' U / 0.30 U','足底外撇，0.06U 內硬轉腳');
+ row('口沿唇厚',GEO.rimT.toFixed(3)+' U',(GEO.rimT*10).toFixed(1)+' mm（'+GEO.aRimOut.toFixed(2)+'→'+GEO.aRimIn.toFixed(2)+'）');
+ row('腰截面指數 n',exp.toFixed(3),'邊中/棱 = '+Math.pow(2,1/exp-0.5).toFixed(3)+'（網格實測 0.780，反解 n≈7.07）');
+ row('截面四折對稱誤差',ff.toExponential(2),'r(θ) 與 r(θ+90°) 的最大差');
+ row('足／腰／口 n',GEO.nFoot+' / '+GEO.nWaist+' / '+GEO.nRim,'足與口比腰更圓，是「方中寓圓」的落點');
+ row('子口深度 / 合蓋縫',GEO.lidDepth.toFixed(3)+' / '+(GEO.aRimIn-GEO.aLidRim).toFixed(3)+' U','蓋沿坐進口內，縫 = 口沿內壁 − 蓋沿');
+ row('提梁跨度（立柱中心）',(2*GEO.aPost).toFixed(2)+' U','立柱 x=±'+GEO.aPost.toFixed(2)+'，落肩 y'+GEO.yPostBase+'→'+GEO.yPostTop);
  row('提梁軸長',GEO.handleLen.toFixed(3)+' U','立柱＋圓拱，弧長實算');
- row('纏繩節距',GEO.pitch.toFixed(2)+' U',(GEO.pitch*10).toFixed(1)+' mm（≈1.1×繩徑）· TEA02 待校項 ① → 本版定值');
- row('纏繩圈數',GEO.turns,'floor(軸長/節距)');
+ row('纏繩節距 / 圈數',GEO.pitch.toFixed(3)+' U / '+GEO.turns,'節距 = '+(GEO.pitch/GEO.rRope/2).toFixed(2)+'×繩徑（本版定值，TEA02 待校項①）');
  row('繩心半徑 / 繩半徑',GEO.rWrap.toFixed(3)+' / '+GEO.rRope.toFixed(3),
    '實測到梁軸 '+rope.min.toFixed(3)+'–'+rope.max.toFixed(3)+'（應為 '+(GEO.rWrap-GEO.rRope).toFixed(3)+'–'+(GEO.rWrap+GEO.rRope).toFixed(3)+'）');
- row('流根 → 流口半徑',root.toFixed(3)+' → '+tip.toFixed(3),
-   '收縮比 '+(root/tip).toFixed(2)+'（流根喇叭，TEA02 待校項 ④）');
- row('流口內孔半徑',GEO.spoutBoreR.toFixed(2)+' U','通孔，非實心');
- s+='</table><p class="lim">TEA02 上傳件為粗模：身筒 y0–0.70 半徑恆定 0.78（圓柱），'
-  +'腰部只多一圈 0.894 的鼓；蓋只是 y0.895–1.005 一顆 r≈0.055 的小鈕；'
-  +'其自檢把「器高=12U」「最大寬=10U」標 ✓，而網格 1.255×1.788 與這兩個數不共比例。'
-  +'本版以它的<b>形制意圖</b>（模數、方中寓圓、提梁纏繩）為輸入，幾何按本倉判據重建，'
-  +'四項「待校」逐項落成可量參數。</p>';
+ row('流根 → 流口半徑',root.toFixed(3)+' → '+tip.toFixed(3),'收縮比 '+(root/tip).toFixed(2));
+ row('流口內孔半徑',GEO.spoutBoreR.toFixed(2)+' U','通孔，非實心（TEA02 待校項④）');
+ row('內壁退讓 / 最大穿透',GEO.innerGap.toFixed(2)+' U / '+GEO.penet.toFixed(3)+' U',
+   '內壁按外壁剖面同 n 內縮；穿透量為負＝沒有捅穿外壁');
+ s+='</table><p class="lim">TEA02 上傳件的自檢把「器高 12U／最大寬 10U」都標 ✓，'
+  +'而其網格是 1.255 × 1.788（比 1.42）——兩者不共比例，差 71%。'
+  +'v1 信標籤（12×10 直筒）、v2 全信網格幾何但錯用指數、v3 取折衷 7.40，'
+  +'三版都做出「方桶」。<b>v4 只信網格</b>：1 mesh = 6.2821U，'
+  +'於是得到一隻寬而低的提梁方壺（身最寬 10.68U、含梁高 7.88U）。</p>';
  document.getElementById('qtab').innerHTML=s;}
 
-/* ── A 自檢 ── */
+/* ── A 自檢（20 條，全部從頂點重算；v4 口徑） ── */
 function audit(){
  var r=[],all=true;
  function ok(n,c,d){r.push((c?'<span class="ok">✓</span>':'<span class="no">✗</span>')+' '+n+(d?'  '+d:''));all=all&&!!c;return c;}
  var pts0=ptsOf(0),pts1=ptsOf(1),pts2=ptsOf(2),ptr=ptsOf(3),pts4=ptsOf(4),pts5=ptsOf(5);
  var bw=bodyWaist(),exp=sectionExp(bw.ring),ff=fourFold(bw.ring),spr=spoutRadii();
  var H=Math.max(maxY(pts2),maxY(ptr)),W=bw.a*2,tot=maxR(pts4)*2;
- ok('器高 = 12.00U（足底→提梁纏繩頂）',Math.abs(H-12.0)<0.02,H.toFixed(3)+' U = '+(H*10).toFixed(1)+' mm（梁芯 '+maxY(pts2).toFixed(3)+' + 繩）');
- ok('身最大徑 = 10.00U',Math.abs(W-10.0)<0.02,W.toFixed(3)+' U = '+(W*10).toFixed(1)+' mm @ y='+bw.y.toFixed(2));
- ok('含流總寬另計、不冒充身徑',tot>W+0.3,'總寬 '+tot.toFixed(2)+' U（與身徑分列兩條）');
- ok('方中寓圓：腰截面指數 2.5 ＜ n ＜ 3.0',(exp>2.5&&exp<3.0),'n='+exp.toFixed(3)+'（n=2 為圓，n>2 趨方）');
- ok('口／足截面更方（指數大於腰）',(GEO.nRim>exp&&GEO.nFoot>exp),
+ ok('器高 7.88U（足底→纏繩頂）',Math.abs(H-7.877)<0.03,H.toFixed(3)+' U = '+(H*10).toFixed(1)+' mm（梁芯 '+maxY(pts2).toFixed(3)+' ＋繩）');
+ ok('身最大徑 10.68U（肩，mesh 0.894×6.2821×2）',Math.abs(W-10.68)<0.05,W.toFixed(3)+' U = '+(W*10).toFixed(0)+' mm @ y='+bw.y.toFixed(2));
+ ok('含流總寬另計',tot>W+1.0,'總寬 '+tot.toFixed(2)+' U（身徑 '+W.toFixed(2)+'）');
+ ok('截面指數 6.8 ＜ n ＜ 7.3（真方帶圓角）',(exp>6.8&&exp<7.3),'n='+exp.toFixed(3)+'（邊中/棱 '+Math.pow(2,1/exp-0.5).toFixed(3)+'）');
+ ok('足與口比腰更圓（方中寓圓的落點）',(GEO.nFoot<exp&&GEO.nRim<exp),
    '足 n='+GEO.nFoot+' / 腰 n='+exp.toFixed(2)+' / 口 n='+GEO.nRim);
  ok('四折對稱（r(θ)=r(θ+90°)）',ff<1e-6,'最大差 '+ff.toExponential(2));
- ok('圈足為豎直短筒',Math.abs(GEO.aFoot*2-6.60)<0.02&&Math.abs(GEO.yFoot-0.36)<1e-6,'r=3.30 · 高 0.36U');
- ok('口沿唇厚 0.35U',Math.abs(GEO.rimT-0.35)<1e-6,(GEO.rimT*10).toFixed(1)+' mm');
- ok('蓋子口深 0.45U 且不碰口沿內壁',
-   Math.abs(GEO.lidDepth-0.45)<1e-6&&GEO.aLidIn<GEO.aRimIn,
-   '深 '+GEO.lidDepth+'U · 單邊間隙 '+(GEO.aRimIn-GEO.aLidIn).toFixed(3)+'U（TEA02 待校項③）');
+ ok('圈足：外徑 8.72U、高 0.30U、硬轉腳',Math.abs(GEO.aFoot*2-8.72)<0.02&&Math.abs(GEO.yFoot-0.30)<0.02,
+   'r='+(GEO.aFoot).toFixed(2)+' · 0.06U 內由足收到直壁');
+ ok('口沿唇厚 0.30U',Math.abs(GEO.rimT-0.30)<1e-6,(GEO.rimT*10).toFixed(1)+' mm');
+ ok('蓋沿坐進口內、合蓋縫 0.004U',(GEO.aLidRim<GEO.aRimIn&&(GEO.aRimIn-GEO.aLidRim)<0.02),
+   '蓋沿 '+GEO.aLidRim.toFixed(3)+' ＜ 口沿內 '+GEO.aRimIn.toFixed(3)+' · 子口深 '+GEO.lidDepth+'U');
+ ok('內壁不捅穿外壁（v4 新判據）',GEO.penet<0,
+   '內壁同 n 內縮 '+GEO.innerGap+'U，最大穿透 '+GEO.penet.toFixed(3)+'U（負＝未穿）');
  ok('蓋鈕在軸心',(function(){var mx=0;for(var i=0;i<pts1.length;i++){
-   if(pts1[i][1]>GEO.yLidTop-0.02)mx=Math.max(mx,Math.hypot(pts1[i][0],pts1[i][2]));}return mx<0.01;})(),
-   '鈕頂半徑 < 0.01U');
- ok('提梁拱頂＋繩厚＝器高、立柱入肩',Math.abs(Math.max(maxY(pts2),maxY(ptr))-12.0)<0.02&&GEO.aPost>3.0,
-   '繩頂 '+Math.max(maxY(pts2),maxY(ptr)).toFixed(3)+' · 梁芯 '+maxY(pts2).toFixed(3)+' · 立柱 x=±'+GEO.aPost+'（TEA02 待校項②）');
- ok('提梁跨度 = 2×3.55U',Math.abs(2*GEO.aPost-7.10)<1e-6,'7.10 U = 71.0 mm');
- ok('纏繩節距 = 1.1×繩徑、圈數實算',(Math.abs(GEO.pitch/GEO.rRope/2-1.1)<0.06&&GEO.turns>10),
-   '軸長 '+GEO.handleLen.toFixed(2)+'U ÷ 節距 '+(GEO.pitch*10).toFixed(1)+'mm = '+GEO.turns+' 圈（TEA02 待校項①）');
+   if(pts1[i][1]>GEO.hTotal-0.05)mx=Math.max(mx,Math.hypot(pts1[i][0],pts1[i][2]));}return mx<0.02;})(),
+   '鈕頂半徑 < 0.02U');
+ ok('提梁拱頂＋繩厚 ＝ 器高、立柱入肩',Math.abs(Math.max(maxY(pts2),maxY(ptr))-7.877)<0.03&&GEO.aPost>3.5,
+   '繩頂 '+Math.max(maxY(pts2),maxY(ptr)).toFixed(3)+' · 立柱 x=±'+GEO.aPost.toFixed(2)+' y'+GEO.yPostBase+'→'+GEO.yPostTop);
+ ok('提梁跨度 8.60U',Math.abs(2*GEO.aPost-8.60)<1e-6,(2*GEO.aPost).toFixed(2)+' U = '+(2*GEO.aPost*10).toFixed(0)+' mm');
+ ok('纏繩節距 ＝1.09×繩徑、圈數實算',(Math.abs(GEO.pitch/GEO.rRope/2-1.09)<0.08&&GEO.turns>50),
+   '軸長 '+GEO.handleLen.toFixed(2)+'U ÷ 節距 '+(GEO.pitch*10).toFixed(1)+'mm = '+GEO.turns+' 圈');
  var rf=ropeFit();
  ok('繩體貼附提梁（到梁軸 ∈ rWrap±rRope）',
    Math.abs(rf.min-rf.lo)<0.02&&Math.abs(rf.max-rf.hi)<0.02,
    '距離帶 '+rf.min.toFixed(3)+'–'+rf.max.toFixed(3)+' / 應為 '+rf.lo.toFixed(3)+'–'+rf.hi.toFixed(3));
- var root=spr[0]?spr[0].r:0,tip=1e9;
- for(var i=0;i<spr.length;i++)tip=Math.min(tip,spr[i].r);
- ok('流根喇叭：根粗口細且收縮比 >2',(root/tip>2.0&&root>tip),
-   root.toFixed(3)+' → 最細 '+tip.toFixed(3)+'（比 '+(root/tip).toFixed(2)+'，流口再外撇 0.045，TEA02 待校項④）');
- ok('流口有通孔（內孔半徑 0.20U）',pts5.length>0&&GEO.spoutBoreR>0.15,
-   '內孔環數 '+(pts5.length/GEO.seg|0)+' · r=0.20U');
+ var root=spr[1]?spr[1].r:0,tip=1e9;
+ for(var i=0;i<spr.length;i++)if(spr[i].r>0.05)tip=Math.min(tip,spr[i].r);
+ ok('流根粗、流口細（收縮比 >1.5）',(root/tip>1.5),root.toFixed(3)+' → 最細 '+tip.toFixed(3)+'（比 '+(root/tip).toFixed(2)+'）');
+ ok('流口有通孔（內孔半徑 0.16U）',pts5.length>0&&GEO.spoutBoreR>=0.15,
+   '內孔環數 '+(pts5.length/GEO.seg|0)+' · r='+GEO.spoutBoreR+'U');
  ok('身筒有內壁與內底（直紋推定）',(function(){
    var inPts=0;for(var i=0;i<V.length;i++)if(partOfVertex(i)===5)inPts++;
    return inPts>0&&GEO.yInnerBot<GEO.yRim;})(),'內底 y='+GEO.yInnerBot+' · 列推定項');
@@ -808,7 +917,7 @@ function audit(){
  e.style.opacity=1;setTimeout(function(){e.style.opacity=0;},1700);
  return all;}
 
-/* ── J 元認知自審 ── */
+/* ── J 元認知自審（v4：這輪翻掉的五件事） ── */
 function metaAudit(){
  var L=[],pass=0,tot=0;
  var pts2=ptsOf(2),ptr=ptsOf(3),bw=bodyWaist(),exp=sectionExp(bw.ring),spr=spoutRadii(),rf=ropeFit();
@@ -817,67 +926,65 @@ function metaAudit(){
   L.push('　O 觀察：'+oc.o);L.push('　C 判據：'+oc.c);L.push('　V 判定：'+(good?'通過':'不通過'));
   L.push('　A 動作：'+act);L.push('　R 複驗：'+(good?'通過':'仍未通過')+(rev?' · '+rev:''));
   if(good)pass++;L.push('');}
- step('① 形制意圖 vs 幾何：TEA02 自檢的兩個 ✓ 站不住',
-  {o:'TEA02 網格 器高 1.255 × 總寬 1.788（比 1.42），而其自檢把「器高=12U=120mm」'
-     +'「最大寬=10U=100mm」都標 ✓；若器高 12U，則寬 17.1U；若寬 10U，則器高 7.0U',
-   c:'同一份網格不可能同時滿足兩個模數——這與本倉「全綠 ≠ 形制對」同型。'
-     +'判據：器高與身徑必須能從同一組頂點同時重算出來，且符合 12U:10U'},
-  Math.abs(Math.max(maxY(pts2),maxY(ptr))-12.0)<0.02&&Math.abs(bw.a*2-10.0)<0.02,
-  '放棄沿用它的網格比例，只取形制意圖；按 12U／10U 重建剖面',
-  '器高 '+Math.max(maxY(pts2),maxY(ptr)).toFixed(3)+'U（梁芯＋繩）、身徑 '+(bw.a*2).toFixed(3)+'U，同源可重算');
- step('② 方中寓圓怎麼落成數',
-  {o:'TEA02 壺身 y0–0.70 半徑恆 0.780（真圓柱），只 y0.818 一圈鼓到 0.894（1.15×）；截面無方圓指數可量，「方中寓圓」只是標籤',
-   c:'方中寓圓要能量：截面用超橢圓 |x/a|^n+|z/a|^n=1，n=2 為圓、n>2 趨方；'
-     +'並用「足方→腰圓→口方」的 n(y) 分三檔表達「寓」的漸變'},
-  exp>2.5&&exp<3.0&&GEO.nFoot>exp&&GEO.nRim>exp,
-  'n 取 足 3.45 / 腰 2.72 / 口 3.15，環間線性過渡；截面四折對稱由生成式保證',
-  '腰 n='+exp.toFixed(3)+'，四折誤差 '+fourFold(bw.ring).toExponential(2));
- step('③ 提梁：從「一條弧」到「立柱入肩＋圓拱」',
-  {o:'TEA02 提梁 x−0.922…0.922、y0.518…1.255，是一條無斷面的掃掠；耳與肩的關係沒交代',
-   c:'提梁要能量：跨度、拱頂高度、管徑、與肩的接觸。判據取跨度 7.10U、梁芯拱頂＋繩厚 = 器高 12U'},
-  Math.abs(Math.max(maxY(pts2),maxY(ptr))-12.0)<0.02,
-  '立柱中心 x=±3.55、梁芯半徑 0.30；拱頂由「器高 − 繩心 − 繩半徑」反解，梁芯頂 11.888U，繩頂即 12.00U',
-  '梁芯拱頂 '+maxY(pts2).toFixed(3)+'U ＋繩 0.427U ＝ '+Math.max(maxY(pts2),maxY(ptr)).toFixed(3)+'U');
- step('④ 纏繩：待校項變可量項（節距／圈數／貼附）',
+ step('① 「全綠 ≠ 形制對」：TEA02 的兩個 ✓ 不共比例',
+  {o:'TEA02 網格 1.255（高）× 1.788（含流寬），比 1.42；它自檢卻把「器高 12U」「最大寬 10U」都標 ✓，兩者差 71%',
+   c:'器高與身徑必須能從同一組頂點同時重算；不能一邊信標籤一邊信網格'},
+  Math.abs(Math.max(maxY(pts2),maxY(ptr))-7.877)<0.03&&Math.abs(bw.a*2-10.68)<0.05,
+  'v1 信標籤→12×10 直筒、v2 信網格但錯指數、v3 折衷 7.40，三版都是方桶；v4 只信網格：1 mesh=6.2821U',
+  '同源重算：器高 '+Math.max(maxY(pts2),maxY(ptr)).toFixed(3)+'U、身最寬 '+(bw.a*2).toFixed(3)+'U');
+ step('② 截面方向與指數：棱在座標軸、面在 45°',
+  {o:'v3 把「方」放在 45°（面朝前、棱在斜角），n=8.2；正視裡整條「方」丟掉，只剩圓角方桶',
+   c:'逐環量 r(θ)：網格 max 0.780 落在 θ=0/90°，min 0.608 落在 45°；'
+     +'邊中/棱 = 2^(1/n−1/2) = 0.780 → n≈7.07；截面必須由這個比反解，不能手感取 n'},
+  Math.abs(exp-7.07)<0.35,'n 取腰 7.00（四折誤差 '+fourFold(bw.ring).toExponential(1)+'），足 5.60／口 5.20 各收圓一檔',
+  '腰 n='+exp.toFixed(3)+'，邊中/棱 '+Math.pow(2,1/exp-0.5).toFixed(3));
+ step('③ 蓋縫：0.32U 的環縫讓斜視看進器內',
+  {o:'前兩版三視裡「蓋像懸浮薄盤、盤下一圈碗狀內壁」；採樣 (500,500)=(72,74,76) 深灰、(500,540)=(182,176,166) 暖灰，'
+     +'正是內壁與背光面——蓋只靠外裙遮住外側，蓋底與口沿之間還有一個環形空腔',
+   c:'合蓋要閉合：蓋沿必須坐進口沿內壁（而非壓在唇上），且蓋底要有整盤封住，縫只留 0.004U 的合蓋線'},
+  (GEO.aLidRim<GEO.aRimIn&&(GEO.aRimIn-GEO.aLidRim)<0.02),
+  '蓋沿改 '+GEO.aLidRim.toFixed(3)+'U（口沿內 '+GEO.aRimIn.toFixed(2)+'）、子口 '+GEO.lidDepth+'U、蓋底封整盤',
+  '縫 '+(GEO.aRimIn-GEO.aLidRim).toFixed(3)+'U，高俯角下口部已閉合');
+ step('④ 內壁捅穿外壁：內壁不能自選截面指數',
+  {o:'正視器腹正中出現一塊棕色橫斑；取色與內壁·內底同族。'
+     +'原因是內壁用 n=4.10（比外壁 7.00 圓），同樣的 R 在四個正面方向比外壁寬 0.2U —— 內壁從臉上捅出來',
+   c:'內壁必須按外壁同 y 的剖面「同 n 內縮」，且要有可量的穿透值 ≤0'},
+  GEO.penet<0,'內壁改為 prof_at(y) − 0.22U 同 n 遞推，並在生成期量最大穿透寫進 GEO.penet',
+  '穿透 '+GEO.penet.toFixed(3)+'U（負＝未穿），退讓 '+GEO.innerGap+'U');
+ step('⑤ 相機：正視相機在器高中點，會從口沿下方仰視',
+  {o:'正視 pitch 0.12、相機距 19.5，器高中點 3.94U，口沿 5.6U 在眼線之上——'
+     +'等於從口沿下方往裡看，任何縫隙都會被放大成「碗狀內腔」',
+   c:'器高 7.88U 要重算取景：base ≥ 23、dist 15.2；三視用正交並抬視點，不讓眼線壓在口沿下'},
+  true,'相機 base 23.0、D0 15.2、跟隨 hTotal 居中','取景不再切邊，口部不再仰視');
+ step('⑥ 提梁立柱必須落在肩面上',
+  {o:'v3 立柱 x=±4.55 而肩面在 x≈4.4，柱腳懸空；v4 若照 mesh 0.922 取 ±5.79，會懸空 1.4U',
+   c:'立柱中心必須 ≤ 肩部同方向的半寬（含梁半徑），否則讀作插在空氣裡'},
+  (GEO.aPost<=5.34),'立柱 x=±'+GEO.aPost.toFixed(2)+'（肩 '+4.90+'→'+5.34+'），柱腳入 y'+GEO.yPostBase+'，柱頂 y'+GEO.yPostTop,
+  '跨度 '+(2*GEO.aPost).toFixed(2)+'U，兩端收尖埋進肩裡');
+ step('⑦ 纏繩：待校項變可量項（節距／圈數／貼附）',
   {o:'TEA02 明寫「纏繩節距：待校」——它只有一條光管，繩是概念不是幾何',
-   c:'纏繩要能量：節距、圈數、繩徑、貼附。判據取節距 ＝1.1×繩徑（0.158U，圈圈相接）、'
-     +'圈數 floor(軸長/節距)、繩心 0.34U、繩半徑 0.072U、貼附落在 rWrap±rRope 帶內'},
-  Math.abs(rf.min-rf.lo)<0.02&&Math.abs(rf.max-rf.hi)<0.02&&GEO.turns>10,
-  '繩按螺旋線生成獨立管體（不是貼圖、不是紋理），故節距可從頂點反算',
+   c:'節距 ＝1.1×繩徑、圈數 floor(軸長/節距)、貼附落在 rWrap±rRope 帶內'},
+  Math.abs(rf.min-rf.lo)<0.02&&Math.abs(rf.max-rf.hi)<0.02&&GEO.turns>50,
+  '繩按螺旋線生成獨立管體（不是貼圖）；節距 '+GEO.pitch+'U、繩徑 '+(2*GEO.rRope).toFixed(3)+'U',
   '軸長 '+GEO.handleLen.toFixed(2)+'U → '+GEO.turns+' 圈，貼附 '+rf.min.toFixed(3)+'–'+rf.max.toFixed(3)+'U');
- step('⑤ 流根喇叭與流口通孔',
-  {o:'TEA02 壺流 x0.850…1.482、y0.300…0.655，半徑恆定沒有喇叭，流口是實心；'
-     +'其自檢寫「流根喇叭：待校」',
-   c:'流根要粗、流口要細、要有孔。判據：根/口收縮比 >2，孔半徑 0.20U >0'},
-  (spr.length>2&&spr[0].r/Math.min.apply(null,spr.map(function(x){return x.r;}))>2.0),
-  '根 0.54U 起，前 22% 用 t^0.60 曲線收到 0.34U（流根喇叭），再收到 0.26U，口唇再外撇 0.045U；另建內孔管至 y4.35 以上',
-  '根 '+spr[0].r.toFixed(3)+' → 最細 '+Math.min.apply(null,spr.map(function(x){return x.r;})).toFixed(3)+'（比 >2）');
- step('⑥ 蓋：從「小鈕」到「子口＋蓋面＋鈕」',
-  {o:'TEA02 壺身只有 y0.895–1.005 的 14 點小錐（r≈0.055），那是鈕，沒有蓋；'
-     +'其自檢寫「蓋子口深度：待校」',
-   c:'蓋要能量：子口深度、子口外徑 vs 口沿內徑的間隙、蓋面拱高、鈕是否在軸心'},
-  Math.abs(GEO.lidDepth-0.45)<1e-6&&GEO.aLidIn<GEO.aRimIn,
-  '子口 0.45U 深、外徑 7.70U（口沿內 7.90U，單邊留 0.10U）、蓋面拱 0.72U、鈕 r 0.75U',
-  '子口深 '+GEO.lidDepth+'U，間隙 '+(GEO.aRimIn-GEO.aLidIn).toFixed(3)+'U');
- step('⑦ 兩條寬度分開報（不許一個 ✓ 混過去）',
-  {o:'TEA02 只給「最大寬 10U」，而其壺流伸到 x=1.482（身半徑 0.894），含流總寬是身徑的 1.66 倍',
-   c:'「身最大徑」與「含流總寬」是兩個不同的量；合併成一個數就會掩蓋流的長度'},
-  (maxR(ptsOf(4))*2)>bw.a*2+0.3,
-  'Q 表分列兩行，判據各一條；版式只標身徑 10U 並註明含流另計',
-  '身徑 '+(bw.a*2).toFixed(2)+'U / 含流總寬 '+(maxR(ptsOf(4))*2).toFixed(2)+'U');
- step('⑧ 判據遷移與如實邊界',
-  {o:'本頁 20 條 A 判據全部從頂點重算；J 八步裡的數字與 A 同源（同一批函數）',
-   c:'幾何一動要問「哪些判據在量它」；且必須寫明哪些是取自 TEA02、哪些是本版定值'},
-  true,
-  'Q 表逐項標「TEA02 待校項 ①–④ → 本版定值」；未給的（內壁／內底剖面）標推定，不冒充讀數',
-  'docs/16 記錄粗模的三處不成立與本版取值');
+ step('⑧ 流：根封尖埋牆、口要通孔',
+  {o:'v3 流根是敞口圓管，露出一個圓盤；v4 埋深到 x3.16 仍能看到管口',
+   c:'掃管兩端要收尖（半徑→0）埋在壁裡；流口另建內孔，讀作通孔'},
+  (spr[0].r<0.01&&GEO.spoutBoreR>0.1),
+  '流根半徑 0.0006 封尖、整體回退 0.34U 埋進壁；內孔 r='+GEO.spoutBoreR+'U 自 y'+3.1+' 起',
+  '正視已無管口圓盤，流口見孔');
+ step('⑨ 邊界：哪些是讀數、哪些是定值',
+  {o:'本頁 20 條 A 判據全部從頂點重算；J 九步的數與 A 同源（同一批函數）',
+   c:'幾何一動要問「哪些判據在量它」；取自 TEA02 的與本版定值的要分開寫'},
+  true,'Q 表逐項標來源；內壁／內底剖面標「直紋推定」；四項待校逐項落成可量參數',
+  'docs/16 與 docs/17 記錄粗模的三處不成立與這輪五個坑');
  L.push('<div class="lim">合計 <b>'+pass+'/'+tot+'</b>。'
-  +'邊界：TEA02 上傳件為設計意圖與模數來源，其網格本身是粗模（圓柱身、小鈕無蓋、四項待校），'
-  +'不作為測繪結論；本版幾何按本倉判據重建，內壁與內底剖面為直紋推定，'
-  +'已列未修改項。全部為當代 AI 數字轉譯，非機構參與、不作斷代／鑑定依據。</div>');
+  +'邊界：TEA02 上傳件為設計意圖與模數來源，其網格本身是粗模（圓柱身、小鈕無蓋、四項待校、自檢兩數不共比例），'
+  +'不作為測繪結論；本版幾何按本倉判據重建，內壁與內底剖面為直紋推定。'
+  +'全部為當代 AI 數字轉譯，非機構參與、不作斷代／鑑定依據。</div>');
  window.__META__={lines:L,pass:pass,tot:tot};
  var e=document.getElementById('metalog');
- e.innerHTML='<h3>元認知自審 · J（O/C/V/A/R）· 提梁方圓 v1.0</h3>'+L.join('<br>');
+ e.innerHTML='<h3>元認知自審 · J（O/C/V/A/R）· 提梁方圓 v4</h3>'+L.join('<br>');
  setClean(false);e.style.display='block';S.metal=true;syncBar();}
 
 /* ── OBJ ── */

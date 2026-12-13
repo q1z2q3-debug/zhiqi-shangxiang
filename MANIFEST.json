@@ -3,8 +3,8 @@
  "version": "v14.0+core-1.0",
  "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1 案例）· 工（彩陶与色系工序 v3）",
  "layout": "core 为共用内核，examples/cases/engine 三轨只调用它，不再各写一份剖面、展平、贴图、内嵌",
- "files": 1272,
- "total_bytes": 885120572,
+ "files": 1273,
+ "total_bytes": 888426460,
  "items": [
   {
    "path": ".github/workflows/check.yml",
@@ -28,7 +28,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "size": 26542
+   "size": 28657
   },
   {
    "path": "CONTRIBUTING.md",
@@ -616,35 +616,35 @@
   },
   {
    "path": "cases/bore/01_提梁方圓版.html",
-   "size": 5083589
+   "size": 8481395
   },
   {
    "path": "cases/bore/02_模型.obj",
-   "size": 508507
+   "size": 880463
   },
   {
    "path": "cases/bore/03_正视.png",
-   "size": 253840
+   "size": 168086
   },
   {
    "path": "cases/bore/04_侧视.png",
-   "size": 195994
+   "size": 149399
   },
   {
    "path": "cases/bore/05_俯视.png",
-   "size": 328588
+   "size": 248514
   },
   {
    "path": "cases/bore/06_三视对照.png",
-   "size": 677015
+   "size": 496751
   },
   {
    "path": "cases/bore/07_比例表.png",
-   "size": 404908
+   "size": 354005
   },
   {
    "path": "cases/bore/08_自检.txt",
-   "size": 1662
+   "size": 1695
   },
   {
    "path": "cases/bore/09_审计.json",
@@ -652,31 +652,35 @@
   },
   {
    "path": "cases/bore/10_自审.txt",
-   "size": 4923
+   "size": 5147
   },
   {
    "path": "cases/bore/11_对读_TEA02.png",
    "size": 209907
   },
   {
+   "path": "cases/bore/12_主图.png",
+   "size": 160743
+  },
+  {
    "path": "cases/bore/README.md",
-   "size": 4442
+   "size": 5384
   },
   {
    "path": "cases/bore/源/三视_侧.png",
-   "size": 149668
+   "size": 109101
   },
   {
    "path": "cases/bore/源/三视_俯.png",
-   "size": 278162
+   "size": 203491
   },
   {
    "path": "cases/bore/源/三视_正.png",
-   "size": 197921
+   "size": 119548
   },
   {
    "path": "cases/bore/源/拼三视.py",
-   "size": 3606
+   "size": 3758
   },
   {
    "path": "cases/bore/源/拼对读.py",
@@ -684,7 +688,7 @@
   },
   {
    "path": "cases/bore/源/生成_提梁方圓版.py",
-   "size": 53963
+   "size": 59101
   },
   {
    "path": "cases/craft/CRAFT.md",
@@ -2832,7 +2836,7 @@
   },
   {
    "path": "cases/registry.json",
-   "size": 13998
+   "size": 15571
   },
   {
    "path": "cases/xiaoqiao/01_展开贴图.png",
@@ -4216,7 +4220,7 @@
   },
   {
    "path": "index.html",
-   "size": 1062543
+   "size": 1064950
   },
   {
    "path": "md.html",
