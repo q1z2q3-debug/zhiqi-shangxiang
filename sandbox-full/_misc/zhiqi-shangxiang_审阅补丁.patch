@@ -1,0 +1,159 @@
+diff --git a/.github/workflows/verify.yml b/.github/workflows/verify.yml
+index 7c27655..5cd51e5 100644
+--- a/.github/workflows/verify.yml
++++ b/.github/workflows/verify.yml
+@@ -14,6 +14,6 @@ jobs:
+         with:
+           python-version: '3.12'
+       - name: Install dependencies
+-        run: pip install -r requirements.txt
++        run: pip install -r requirements-ci.txt
+       - name: Static repository checks
+         run: python tests/verify_repo.py
+diff --git a/MANIFEST.json b/MANIFEST.json
+index 950dafc..30ff9ec 100644
+--- a/MANIFEST.json
++++ b/MANIFEST.json
+@@ -2,12 +2,12 @@
+  "name": "zhiqi-shangxiang",
+  "version": "v13.0",
+  "summary": "制器尚象 · 三渲二青花器形适配器 · 两轮讨论归档 · V13 多棱角突破",
+- "files": 107,
+- "total_bytes": 73056791,
++ "files": 109,
++ "total_bytes": 73058970,
+  "items": [
+   {
+    "path": ".github/workflows/verify.yml",
+-   "size": 397
++   "size": 400
+   },
+   {
+    "path": ".gitignore",
+@@ -27,15 +27,19 @@
+   },
+   {
+    "path": "MANIFEST.json",
+-   "size": 8145
++   "size": 8325
+   },
+   {
+    "path": "Makefile",
+-   "size": 1595
++   "size": 1590
+   },
+   {
+    "path": "README.md",
+-   "size": 9137
++   "size": 9415
++  },
++  {
++   "path": "assets/references/CREDITS.md",
++   "size": 1532
+   },
+   {
+    "path": "assets/references/P1_八方梅瓶.jpg",
+@@ -389,9 +393,13 @@
+    "path": "index.html",
+    "size": 5932
+   },
++  {
++   "path": "requirements-ci.txt",
++   "size": 125
++  },
+   {
+    "path": "requirements.txt",
+-   "size": 359
++   "size": 425
+   },
+   {
+    "path": "src/adapt.py",
+@@ -434,4 +442,4 @@
+    "size": 6981
+   }
+  ]
+-}
+\ No newline at end of file
++}
+diff --git a/Makefile b/Makefile
+index 6fd16fc..c7fb5ed 100644
+--- a/Makefile
++++ b/Makefile
+@@ -34,4 +34,4 @@ e2e:
+ 	$(PY) tests/e2e_browser.py --html examples/八方梅瓶_突破版3D.html
+ 
+ package:
+-	$(PY) -c "import os,zipfile;r=os.getcwd();o=os.path.join(os.path.dirname(r),'aether-vessel-adapter.zip');z=zipfile.ZipFile(o,'w',zipfile.ZIP_DEFLATED);[z.write(os.path.join(dp,f),os.path.relpath(os.path.join(dp,f),r)) for dp,dns,fns in os.walk(r) if not any(x in dp for x in ('__pycache__','.git','/build')) for f in fns if not f.endswith(('.pyc','.zip'))];z.close();print(o)"
++	$(PY) -c "import os,zipfile;r=os.getcwd();o=os.path.join(os.path.dirname(r),'zhiqi-shangxiang.zip');z=zipfile.ZipFile(o,'w',zipfile.ZIP_DEFLATED);[z.write(os.path.join(dp,f),os.path.relpath(os.path.join(dp,f),r)) for dp,dns,fns in os.walk(r) if not any(x in dp for x in ('__pycache__','.git','/build')) for f in fns if not f.endswith(('.pyc','.zip'))];z.close();print(o)"
+diff --git a/README.md b/README.md
+index 2718fa2..678c10b 100644
+--- a/README.md
++++ b/README.md
+@@ -99,7 +99,7 @@ python3 tests/e2e_browser.py --html examples/八方梅瓶_突破版3D.html   # 
+ 
+ ```
+ zhiqi-shangxiang/
+-├── index.html                Pages 落地页（零外链，链到两个成品与图版）
++├── index.html                Pages 落地页（零外部资源依赖，链到两个成品与图版）
+ ├── README.md                 本文件
+ ├── LICENSE                   MIT
+ ├── DISCUSSION.md             两轮讨论纪要与综合结论矩阵
+@@ -174,6 +174,7 @@ zhiqi-shangxiang/
+ - **单张正面照只含可见半圈**，另半圈为镜像补全，不是文物背面真实纹样。
+ - **附件类器形未支持**：耳、系、流、把、铺首、盖钮、带盖器需多视图广义曲面重建。
+ - 全部为当代数字转译，**非馆藏复原、非机构参与、不作断代依据**。
++- **第三方素材**：`assets/references/` 内的瓷器正面照来自公开网络检索，权利归原收藏机构／摄影者所有，仅作算法研究示例，**不在本仓库 MIT 授权范围内**；来源与待核实项见 `assets/references/CREDITS.md`。
+ - `AETHER ISLE` 等三个页面仅作渲染风格与内容语境参考，未取用其素材或接口；其文字未进入 3D 成品。
+ 
+ 详见 `docs/04-边界与后续路线.md`。
+diff --git a/assets/references/CREDITS.md b/assets/references/CREDITS.md
+new file mode 100644
+index 0000000..bf397c9
+--- /dev/null
++++ b/assets/references/CREDITS.md
+@@ -0,0 +1,18 @@
++# 参考图来源与权利说明
++
++`assets/references/` 内的瓷器正面照用于「器形适配器」算法研究示例，均来自公开网络图片检索结果，**不是本仓库原创摄影**。
++
++| 文件 | 器物（据检索结果／公开著录） | 用途 |
++|---|---|---|
++| P1_八方梅瓶.jpg / P1_八方梅瓶_v13.jpg | 青花海水白龙纹八方梅瓶 | 多棱角压力测试与 V13 八方成品 |
++| P2_六方瓶.jpg / P3_六方瓶2.jpg | 青花缠枝花卉六方瓶 | 六方棱角测试与 V13 六方成品 |
++| P4_葫芦瓶.jpg / P5_葫芦瓶2.jpg | 青花葫芦瓶 | 双鼓曲线／多峰判型测试 |
++| P6_展柜瓶.jpg | 展柜实拍 | 复杂背景分割测试 |
++| baseline_*.jpg | 正定博物馆藏明·青花缠枝莲纹梅瓶、国立故宫博物院青花花卉纹梅瓶等检索图 | v12 基线与换图验证 |
++
++**权利声明**
++
++- 图片著作权／相关权利归原收藏机构、出版方或摄影者所有；本仓库仅以「算法输入样例」方式随附，用于说明轮廓测量、纹样展开与网格重建流程。
++- 本仓库的 **MIT 许可仅覆盖代码、文档与本仓库原创生成的矢量稿／网格／渲染产物**，**不覆盖**上述第三方参考照片。
++- 部分图片的原始页面 URL、摄影者与授权条款在本会话中未留存，**待维护者核实后补全**；若权利方提出异议，请移除对应图片并用自有或明确开放许可的素材替换。
++- 器物形制与分层的核对依公开著录自查，非机构参与、不作断代依据。
+diff --git a/requirements-ci.txt b/requirements-ci.txt
+new file mode 100644
+index 0000000..408557c
+--- /dev/null
++++ b/requirements-ci.txt
+@@ -0,0 +1,4 @@
++# CI 只跑 tests/verify_repo.py（静态校验，不需要浏览器）
++numpy>=1.26
++opencv-python-headless>=4.9
++Pillow>=10.0
+diff --git a/requirements.txt b/requirements.txt
+index d89c947..70acfb2 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -3,9 +3,9 @@ numpy>=1.26
+ opencv-python-headless>=4.9
+ Pillow>=10.0
+ 
+-# 仅 tests/e2e_browser.py（Playwright 无头浏览器验收）需要
+-# 装完后另需：playwright install chromium
+-playwright>=1.44
++# 可选：仅 tests/e2e_browser.py（Playwright 无头浏览器验收）需要
++# 本地跑浏览器验收时再装：python3 -m pip install playwright && playwright install chromium
++# playwright>=1.44
+ 
+ # 生成诊断板与对照板需要中文字体 WenQuanYi Micro Hei
+ # Debian/Ubuntu: apt-get install -y fonts-wqy-microhei
