@@ -1,0 +1,17 @@
+{
+ "desktop": {
+  "audit": "自检 · 12/12 通过",
+  "errors": []
+ },
+ "mobile": {
+  "audit": "自检 · 12/12 通过",
+  "reduced": true,
+  "overflow": false,
+  "errors": []
+ },
+ "hash": {
+  "t": "C",
+  "wrap": 0,
+  "cap": "摊平 · 正视图纸"
+ }
+}

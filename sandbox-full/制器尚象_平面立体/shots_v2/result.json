@@ -1,0 +1,22 @@
+{
+ "desktop": {
+  "audit": "自检 · 7/8 通过",
+  "glError": 0,
+  "errors": [
+   "error Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "error Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "error Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "error Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "error Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "error Failed to load resource: net::ERR_FILE_NOT_FOUND",
+   "warning [.WebGL-0x3f1c00c18200] GL_INVALID_OPERATION: glGenerateMipmap: The texture is a non-power-of-two texture.",
+   "warning [.WebGL-0x3f1c00c18200] GL_INVALID_OPERATION: glGenerateMipmap: The texture is a non-power-of-two texture."
+  ]
+ },
+ "mobile": {
+  "audit": "自检 · 7/8 通过",
+  "reduced": true,
+  "overflow": false,
+  "errors": []
+ }
+}

@@ -1,0 +1,68 @@
+name: Repo Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile all Python sources
+        run: python -m compileall -q src
+      - name: Check deliverables
+        run: |
+          test -f index.html
+          test -f .nojekyll
+          test -f README.md
+          test -f src/yuhuchun/run_workflow.py
+          test -f playbook/README.md
+          test -f prompts/README.md
+          test -f examples/README.md
+          test -f examples/05_原胚形制谱/完整事例.md
+          test -f src/embryo/原胚形制库.py
+          test -f src/embryo/原胚_形制/原胚_合并.bin
+          test -f demos/制器尚象·原胚形制谱.html
+          test -f playbook/14_原胚形制谱与九器同胚.md
+          test -f playbook/15_通体绘图与适量矢量线稿.md
+          test -f src/embryo/通体青花_线稿生成器.py
+          test -f src/embryo/通体3D_页面生成.py
+          test -f src/embryo/通体青花/通体_适量线稿_中.svg
+          test -f demos/制器尚象·通体青花线稿谱.html
+          test -f examples/06_通体青花线稿/完整事例.md
+          test -f docs/通体青花线稿谱_报告.md
+          test -f playbook/16_AI创作再上器与多元纹饰.md
+          test -f prompts/11_AI多元纹饰_六卷生成.md
+          test -f src/ai_decor/母本后处理.py
+          test -f src/ai_decor/AI纹饰_页面生成.py
+          test -f src/ai_decor/展开长卷/卷01_成品.jpg
+          test -f src/ai_decor/母本/AI母本_06.png
+          test -f demos/制器尚象·AI多元纹饰谱.html
+          test -f examples/07_AI多元纹饰/完整事例.md
+          test -f docs/AI多元纹饰谱_报告.md
+          test -f playbook/17_器型全谱与单一数据源.md
+          test -f docs/器型全谱_报告.md
+          test -f examples/08_器型全谱/完整事例.md
+          test -f src/embryo/验收_v19.py
+          test -f src/ai_decor/验收_v20.py
+          test -f playbook/18_全体纹饰与逐格贴图.md
+          test -f docs/全体纹饰_报告.md
+          test -f examples/09_全体纹饰/完整事例.md
+          test -f screenshots/48_全体纹饰总图.jpg
+          test -f src/embryo/原胚_形制/原胚_yuhuchun.obj
+          test -f src/embryo/原胚_形制/原胚_yuanding.obj
+          echo "OK: repo skeleton complete"
+      - name: Verify index matches workflow output
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib
+          a = pathlib.Path('index.html').read_bytes()
+          b = pathlib.Path('src/yuhuchun/矢量诗器_玉壶春·视觉效果谱.html').read_bytes()
+          assert hashlib.md5(a).hexdigest() == hashlib.md5(b).hexdigest(), 'index.html 与工作流产物不一致'
+          print('OK: index.html == workflow output')
+          PY

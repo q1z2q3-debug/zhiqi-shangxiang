@@ -1,0 +1,13 @@
+{
+ "desktop": {
+  "audit": "自检 · 8/8 通过",
+  "errors": []
+ },
+ "mobile": {
+  "audit": "自检 · 8/8 通过",
+  "reduced": true,
+  "overflow": false,
+  "broken": 0,
+  "errors": []
+ }
+}

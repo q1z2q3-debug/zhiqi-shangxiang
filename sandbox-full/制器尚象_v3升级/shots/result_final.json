@@ -1,0 +1,19 @@
+{
+ "desktop": {
+  "audit": "自检 · 12/12 通过",
+  "errors": []
+ },
+ "mobile": {
+  "audit": "自检 · 12/12 通过",
+  "reduced": true,
+  "overflow": false,
+  "broken": 0,
+  "errors": []
+ },
+ "hash": {
+  "t": "D",
+  "wrap": 0.5,
+  "facet": 8,
+  "quant": true
+ }
+}

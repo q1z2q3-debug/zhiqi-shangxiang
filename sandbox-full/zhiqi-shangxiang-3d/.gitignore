@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+_dist/
+*.tmp
+_v*.js
+_ab*.png
+诊断_中轴_*.png

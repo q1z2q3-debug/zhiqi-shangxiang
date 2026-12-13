@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+<rect width="1200" height="640" fill="#F3F0E8"/>
+<text x="30" y="30" font-family="serif" font-size="17" fill="#2C4A6E">制器尚象 · 平面展开图纸 · A · 透视实拍</text>
+NaN" font-family="serif" font-size="12" fill="#6E6555">展开宽度 2π·r(v) 随实测轮廓变化，非等宽矩形 · 六层形制依公开著录自查 · 不作断代依据</text>
+<path d="M783.1 510.0 L804.9 500.2 L816.6 490.4 L822.8 480.6 L844.4 470.8 L869.7 461.0 L894.6 451.3 L918.0 441.5 L939.5 431.7 L958.4 421.9 L973.8 412.1 L987.3 402.3 L996.1 392.5 L1002.5 382.7 L1005.5 372.9 L1003.4 363.1 L997.0 353.3 L987.9 343.5 L976.8 333.8 L963.5 324.0 L948.1 314.2 L931.3 304.4 L913.6 294.6 L894.9 284.8 L876.4 275.0 L858.3 265.2 L839.3 255.4 L819.8 245.6 L800.0 235.8 L780.1 226.0 L760.3 216.3 L741.6 206.5 L724.4 196.7 L708.3 186.9 L694.0 177.1 L681.2 167.3 L671.0 157.5 L662.9 147.7 L656.7 137.9 L653.7 128.1 L654.2 118.3 L656.0 108.5 L658.5 98.8 L662.7 89.0 L671.5 79.2 L709.7 69.4 L709.7 59.6 L709.7 49.8 L709.7 40.0" fill="none" stroke="#B33B2E" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.75"/>
+<path d="M416.9 510.0 L395.1 500.2 L383.4 490.4 L377.2 480.6 L355.6 470.8 L330.3 461.0 L305.4 451.3 L282.0 441.5 L260.5 431.7 L241.6 421.9 L226.2 412.1 L212.7 402.3 L203.9 392.5 L197.5 382.7 L194.5 372.9 L196.6 363.1 L203.0 353.3 L212.1 343.5 L223.2 333.8 L236.5 324.0 L251.9 314.2 L268.7 304.4 L286.4 294.6 L305.1 284.8 L323.6 275.0 L341.7 265.2 L360.7 255.4 L380.2 245.6 L400.0 235.8 L419.9 226.0 L439.7 216.3 L458.4 206.5 L475.6 196.7 L491.7 186.9 L506.0 177.1 L518.8 167.3 L529.0 157.5 L537.1 147.7 L543.3 137.9 L546.3 128.1 L545.8 118.3 L544.0 108.5 L541.5 98.8 L537.3 89.0 L528.5 79.2 L490.3 69.4 L490.3 59.6 L490.3 49.8 L490.3 40.0" fill="none" stroke="#B33B2E" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.75"/>
+<line x1="600" y1="40" x2="600" y2="510" stroke="#2C4A6E" stroke-width="1" stroke-dasharray="3 6" opacity=".5"/>
+<line x1="170" y1="500.6" x2="1030" y2="500.6" stroke="#2C4A6E" stroke-width="1" opacity=".32"/>
+<text x="176" y="495.6" font-family="serif" font-size="12" fill="#2C4A6E">口沿</text>
+<line x1="170" y1="434.8" x2="1030" y2="434.8" stroke="#2C4A6E" stroke-width="1" opacity=".32"/>
+<text x="176" y="429.8" font-family="serif" font-size="12" fill="#2C4A6E">颈部蕉叶</text>
+<line x1="170" y1="359.6" x2="1030" y2="359.6" stroke="#2C4A6E" stroke-width="1" opacity=".32"/>
+<text x="176" y="354.6" font-family="serif" font-size="12" fill="#2C4A6E">肩部云肩</text>
+<line x1="170" y1="237.4" x2="1030" y2="237.4" stroke="#2C4A6E" stroke-width="1" opacity=".32"/>
+<text x="176" y="232.4" font-family="serif" font-size="12" fill="#2C4A6E">腹部主纹</text>
+<line x1="170" y1="134.0" x2="1030" y2="134.0" stroke="#2C4A6E" stroke-width="1" opacity=".32"/>
+<text x="176" y="129.0" font-family="serif" font-size="12" fill="#2C4A6E">胫部莲瓣</text>
+<line x1="170" y1="63.5" x2="1030" y2="63.5" stroke="#2C4A6E" stroke-width="1" opacity=".32"/>
+<text x="176" y="58.5" font-family="serif" font-size="12" fill="#2C4A6E">近足海水</text>
+<rect x="170.0" y="526" width="172.0" height="22" fill="#1A335C"/>
+<text x="242.0" y="562" font-family="serif" font-size="11" fill="#4A5560">头浓</text>
+<rect x="342.0" y="526" width="172.0" height="22" fill="#335C8C"/>
+<text x="414.0" y="562" font-family="serif" font-size="11" fill="#4A5560">二浓</text>
+<rect x="514.0" y="526" width="172.0" height="22" fill="#618CB3"/>
+<text x="586.0" y="562" font-family="serif" font-size="11" fill="#4A5560">正浓</text>
+<rect x="686.0" y="526" width="172.0" height="22" fill="#9EBDD2"/>
+<text x="758.0" y="562" font-family="serif" font-size="11" fill="#4A5560">影淡</text>
+<rect x="858.0" y="526" width="172.0" height="22" fill="#E6E9E2"/>
+<text x="930.0" y="562" font-family="serif" font-size="11" fill="#4A5560">釉白</text>
+</svg>

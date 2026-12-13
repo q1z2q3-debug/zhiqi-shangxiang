@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>卷一 第一章 · 三渲二浮空岛实验｜润泽说 道可道之毛诗证境</title>
+<style>
+  :root{ --paper:#f5f1e6; --ink:#2b2620; --red:#b33b2e; --fade:#7a6f5c; --line:#d9cfb8; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#cfe0e2;color:var(--ink);
+    font-family:"WenQuanYi Micro Hei","Noto Serif CJK SC","Songti SC",serif}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .ui{position:fixed;pointer-events:none;z-index:3}
+  .ui > *{pointer-events:auto}
+
+  /* 顶部题头 */
+  #head{top:0;left:0;right:0;padding:16px 22px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .brand{background:rgba(245,241,230,.86);border:1px solid var(--line);padding:10px 16px;backdrop-filter:blur(3px)}
+  .brand .k{font-size:10px;letter-spacing:.34em;color:var(--fade)}
+  .brand .n{font-size:19px;letter-spacing:.22em;margin-top:3px}
+  .brand .s{font-size:11px;color:var(--fade);margin-top:5px;letter-spacing:.06em}
+  #daybadge{background:var(--red);color:#fff8ec;font-size:11px;letter-spacing:.34em;padding:9px 14px;white-space:nowrap}
+
+  /* 控件条 */
+  #bar{top:112px;left:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .btn{background:rgba(255,253,247,.92);border:1px solid var(--line);color:var(--ink);
+    font-family:inherit;font-size:13px;letter-spacing:.14em;padding:9px 14px;cursor:pointer;transition:.18s}
+  .btn:hover{border-color:var(--red);color:var(--red)}
+  .btn.on{background:var(--ink);color:#f5f1e6;border-color:var(--ink)}
+  .btn .v{color:var(--red);font-weight:bold}
+  .btn.on .v{color:#f0b8a8}
+
+  /* 底部提示 */
+  #hint{bottom:0;left:0;right:0;padding:12px 22px 16px;font-size:12px;color:var(--fade);
+    letter-spacing:.08em;background:linear-gradient(transparent,rgba(245,241,230,.72))}
+  #hint b{color:var(--ink);font-weight:normal}
+
+  /* 第一章面板 */
+  #panel{right:18px;top:150px;width:min(340px,42vw);background:rgba(255,253,247,.94);
+    border:1px solid var(--line);backdrop-filter:blur(4px);max-height:calc(100vh - 250px);
+    display:flex;flex-direction:column;transition:opacity .18s}
+  #panel.hidden{display:none}
+  #panel .top{position:relative;padding:14px 62px 10px 16px;border-bottom:1px solid var(--line)}
+  #panel .tag{font-size:10px;letter-spacing:.32em;color:var(--red)}
+  #panel h1{font-size:17px;font-weight:normal;letter-spacing:.08em;margin:7px 0 3px;line-height:1.5}
+  #panel .yr{font-size:11px;color:var(--fade)}
+
+  /* 收起按钮 / 收起后的小胶囊入口 */
+  #fold{position:absolute;right:9px;top:10px;background:rgba(255,253,247,.9);
+    border:1px solid var(--line);font-family:inherit;font-size:11px;letter-spacing:.1em;
+    color:var(--fade);padding:5px 8px;cursor:pointer;line-height:1.3;white-space:nowrap}
+  #fold:hover{border-color:var(--red);color:var(--red)}
+  #showWrap{right:18px;top:150px;display:none}
+  #showWrap.on{display:block}
+  #showPanel{background:rgba(255,253,247,.92);border:1px solid var(--line);
+    font-family:inherit;font-size:12px;letter-spacing:.14em;color:var(--ink);
+    padding:9px 13px;cursor:pointer;white-space:nowrap}
+  #showPanel:hover{border-color:var(--red);color:var(--red)}
+  #showPanel .v{color:var(--red);margin-left:4px}
+  #tabs{display:flex;border-bottom:1px solid var(--line)}
+  #tabs button{flex:1;background:none;border:0;border-right:1px solid var(--line);font-family:inherit;
+    font-size:13px;letter-spacing:.3em;padding:10px 0;cursor:pointer;color:var(--fade)}
+  #tabs button:last-child{border-right:0}
+  #tabs button.sel{color:var(--red);background:rgba(179,59,46,.07);box-shadow:inset 0 -2px 0 var(--red)}
+  #body{padding:13px 16px 16px;overflow:auto;font-size:12.5px;line-height:1.9;color:#4a4238}
+  #body .poem{font-size:16px;line-height:2.1;letter-spacing:.06em;color:var(--ink);text-align:center;margin:4px 0 14px}
+  #body .poem span{display:block}
+  #body .lbl{color:var(--red);font-size:11px;letter-spacing:.2em;margin:12px 0 4px}
+  #body p{margin:0 0 8px}
+  #body .zy{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:13px}
+  #body .zy i{font-style:normal;color:var(--red)}
+  #body .shu{border:1px solid var(--red);padding:12px;background:#fbf6e9;text-align:center}
+  #body .vertical{writing-mode:vertical-rl;height:196px;margin:0 auto;font-size:16px;letter-spacing:.28em;
+    line-height:2.2;color:var(--ink)}
+  #body .src{font-size:11px;color:var(--fade);line-height:1.8;border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+
+  /* 实验记录 */
+  #exp{left:22px;bottom:52px;max-width:min(430px,54vw);font-size:11px;line-height:1.9;color:#4a4238;
+    background:rgba(245,241,230,.84);border-left:3px solid var(--red);padding:10px 13px}
+  #exp b{color:var(--red);font-weight:normal;letter-spacing:.16em}
+
+  #fallback{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+    background:var(--paper);font-size:15px;letter-spacing:.1em;z-index:9;text-align:center;padding:30px}
+  @media(max-width:760px){
+    #panel{width:min(300px,58vw);top:132px;right:10px;max-height:calc(100vh - 220px)}
+    #showWrap{right:10px;top:132px}
+    #head{padding:10px 12px 0}
+    .brand .n{font-size:15px}
+    #bar{left:12px;top:96px}
+    .btn{font-size:11px;padding:7px 10px}
+    #exp{display:none}
+    #hint{font-size:10px;padding:10px 12px}
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="ui" id="head">
+  <div class="brand">
+    <div class="k">CEL-SHADED STUDY / 三渲二</div>
+    <div class="n">AETHER ISLE · 出乡关</div>
+    <div class="s">EXPERIMENT 01　｜　卷一 第一章 · 三渲二浮空岛　｜　hand-written toon shaders, no post-processing</div>
+  </div>
+  <div id="daybadge">DAYLIGHT</div>
+</div>
+
+<div class="ui" id="bar">
+  <button class="btn" id="bDay">白昼 · <span class="v">DAY</span></button>
+  <button class="btn" id="bOut">描边 · <span class="v">ON</span></button>
+  <button class="btn" id="bSpin">自转 · <span class="v">ON</span></button>
+  <button class="btn" id="bReset">重置视角</button>
+</div>
+
+<div class="ui" id="panel">
+  <div class="top">
+    <button id="fold" title="隐藏诗面板（也可按 P）">收起 −</button>
+    <div class="tag">正 编 · 卷 一 · 第 一 章</div>
+    <h1>七绝 · 改诗赠父亲</h1>
+    <div class="yr">一九一〇年秋　｜　一章三入口（章／注音／书幅）</div>
+  </div>
+  <div id="tabs">
+    <button data-t="zhang" class="sel">章</button>
+    <button data-t="zhuyin">注音</button>
+    <button data-t="shufu">书幅</button>
+  </div>
+  <div id="body"></div>
+</div>
+
+<div class="ui" id="showWrap">
+  <button id="showPanel" title="展开诗面板（也可按 P）">诗 · 展开<span class="v">▸</span></button>
+</div>
+
+<div class="ui" id="exp">
+  <b>实 验 记 录</b><br>
+  浮空岛＝出乡关；远山＝「人生无处不青山」；岛上碑＝书幅；朱红日轮／月轮＝东方红首图；少年只给纯背影，不画正脸。<br>
+  复刻规格：阶梯 toon 光照（4 阶）＋ 反向壳描边 ＋ 零后处理；昼夜 D／描边 O／自转 空格／拖拽旋转／滚轮缩放。
+</div>
+
+<div class="ui" id="hint">
+  <b>拖拽旋转</b> · 滚轮缩放　/　按 <b>D</b> 切换昼夜 · <b>O</b> 开关描边 · <b>空格</b> 暂停自转　/　<b>P</b> 或点「收起 −」隐藏诗面板，点「诗 · 展开」恢复
+</div>
+
+<div id="fallback">需要 WebGL<br>当前浏览器未启用 WebGL，无法渲染这个 3D 场景。</div>
+
+<script>
+/* ============================================================
+   卷一 第一章 · 三渲二浮空岛实验页
+   纯手写 WebGL 1.0 / GLSL ES 1.0，无外部依赖、无后处理、零外链
+   ============================================================ */
+(function(){
+'use strict';
+
+var POEM = ['孩儿立志出乡关','学不成名誓不还','埋骨何须桑梓地','人生无处不青山'];
+
+/* ---------- 面板内容 ---------- */
+var BODY = {
+ zhang:
+  '<div class="poem"><span>'+POEM[0]+'，</span><span>'+POEM[1]+'。</span><span>'+POEM[2]+'，</span><span>'+POEM[3]+'。</span></div>'+
+  '<div class="lbl">解 题</div>'+
+  '<p>一九一〇年秋，十七岁考入湘乡县立东山高等小学堂。离家时抄写一首诗夹在父亲账簿里，以表一心向学、志在四方。</p>'+
+  '<p>此诗为改作：把旧题「男儿」改作「孩儿」，「死不还」改作「誓不还」。全诗重心不在离乡，而在「不还」二字——立志之决。</p>'+
+  '<div class="lbl">意 象 映 射</div>'+
+  '<p>岛悬云海＝离乡；岛缘小径＝出乡关；远处青山＝人生无处不青山；碑上四句＝书幅；少年背影＝不画正脸。</p>'+
+  '<div class="src">正文按通行本录入。全书目录页仅列「章／注音／书幅」入口名，未暴露章页路径，故站内定本原文本次未取到；出处核对：《毛泽东年谱（1893—1949）》上卷、人民网、光明日报。</div>',
+ zhuyin:
+  '<div class="lbl">少 儿 本 · 难 字 标 音</div>'+
+  '<div class="zy">'+
+  '<span>孩 <i>hái</i></span><span>乡 <i>xiāng</i></span>'+
+  '<span>誓 <i>shì</i></span><span>埋骨 <i>mái gǔ</i></span>'+
+  '<span>桑梓 <i>sāng zǐ</i></span><span>青山 <i>qīng shān</i></span>'+
+  '<span>学 <i>xué</i></span><span>还 <i>huán</i></span></div>'+
+  '<div class="lbl">读 法</div>'+
+  '<p>七言二二二一或二二三顿：「孩儿／立志／出／乡关」。四句皆押「山」韵，念起来一路往前，不回头——与「誓不还」同一口气。</p>'+
+  '<p>「桑梓」是故乡的代称，不必讲成树；少儿本只标音，不铺典故。</p>'+
+  '<div class="src">体例照全书目录「少儿注音本总目四十八页，难字标音」；此处为第一章实验标注，非站内原页复刻。</div>',
+ shufu:
+  '<div class="shu"><div class="vertical">'+POEM[0]+'，'+POEM[1]+'。'+POEM[2]+'，'+POEM[3]+'。</div></div>'+
+  '<div class="lbl">书 幅</div>'+
+  '<p>竖幅一行，从右往左；纸米黄、墨黑、朱红双框，右上角一方朱印。岛上碑面即此幅的三渲二贴版。</p>'+
+  '<p>体例照「书法幅总目四十八幅，五种章法五款字」；此处只做实验位，未指定章法与字体编号。</p>'+
+  '<div class="src">碑面文字由 canvas 生成贴图，字字清楚，不是模型生成的假字——这是前面三十韵配图审核后定下的规矩。</div>'
+};
+var bodyEl=document.getElementById('body');
+function setTab(t){
+  bodyEl.innerHTML=BODY[t];
+  var bs=document.querySelectorAll('#tabs button');
+  for(var i=0;i<bs.length;i++) bs[i].className=(bs[i].getAttribute('data-t')===t?'sel':'');
+}
+setTab('zhang');
+var tabs=document.querySelectorAll('#tabs button');
+for(var i=0;i<tabs.length;i++) tabs[i].addEventListener('click',function(){setTab(this.getAttribute('data-t'));});
+
+/* ---------- 诗面板收起 / 展开 ---------- */
+var PANEL={hidden:false};
+window.__AETHER_PANEL__=PANEL;
+var panelEl=document.getElementById('panel'), showWrap=document.getElementById('showWrap');
+function setPanel(h){
+  PANEL.hidden=h;
+  panelEl.classList.toggle('hidden',h);
+  showWrap.classList.toggle('on',h);
+}
+document.getElementById('fold').addEventListener('click',function(){setPanel(true);});
+document.getElementById('showPanel').addEventListener('click',function(){setPanel(false);});
+
+/* ---------- WebGL 初始化 ---------- */
+var canvas=document.getElementById('gl');
+var gl=canvas.getContext('webgl',{antialias:true,alpha:false})||canvas.getContext('experimental-webgl');
+if(!gl){ document.getElementById('fallback').style.display='flex'; return; }
+
+function sh(type,src){
+  var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+function prog(vs,fs){
+  var p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p;
+}
+
+/* 背景：全屏渐变 + 朱红日轮／月轮，不做后处理 */
+var bgP=prog(
+ 'attribute vec2 aP; varying vec2 vU; void main(){ vU=aP*0.5+0.5; gl_Position=vec4(aP,0.0,1.0); }',
+ 'precision mediump float; varying vec2 vU; uniform float uDay,uAspect;\n'+
+ 'void main(){\n'+
+ ' vec3 dBot=vec3(0.98,0.95,0.86), dTop=vec3(0.72,0.84,0.87);\n'+
+ ' vec3 nBot=vec3(0.24,0.29,0.43), nTop=vec3(0.07,0.11,0.24);\n'+
+ ' vec3 day=mix(dBot,dTop,smoothstep(0.0,1.0,vU.y));\n'+
+ ' vec3 night=mix(nBot,nTop,smoothstep(0.0,1.0,vU.y));\n'+
+ ' vec3 col=mix(night,day,uDay);\n'+
+ ' vec2 sp=vec2(0.52,0.86); vec2 q=(vU-sp)*vec2(uAspect,1.0);\n'+
+ ' float d=length(q);\n'+
+ ' vec3 orbDay=vec3(0.86,0.25,0.17), orbNight=vec3(0.90,0.93,0.99);\n'+
+ ' vec3 orb=mix(orbNight,orbDay,uDay);\n'+
+ ' col += orb*smoothstep(0.30,0.0,d)*0.22;\n'+
+ ' col = mix(col,orb,smoothstep(0.082,0.070,d));\n'+
+ ' gl_FragColor=vec4(col,1.0);\n'+
+ '}'
+);
+var bgBuf=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,bgBuf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+var bgLoc={aP:gl.getAttribLocation(bgP,'aP'),uDay:gl.getUniformLocation(bgP,'uDay'),uAspect:gl.getUniformLocation(bgP,'uAspect')};
+
+/* 主体：手写 toon shader。顶点在 shader 里绕 Y/X 旋转（等价于视角绕行），
+   沿法线外扩即 inverted-hull 描边。 */
+var mainP=prog(
+ 'attribute vec3 aPos; attribute vec3 aNormal; attribute vec3 aColor; attribute vec2 aUV;\n'+
+ 'uniform mat4 uVP; uniform float uRotY,uRotX,uOutline;\n'+
+ 'varying vec3 vN,vC,vW; varying vec2 vUV;\n'+
+ 'void main(){\n'+
+ ' vec3 p=aPos,n=aNormal;\n'+
+ ' float cx=cos(uRotX),sx=sin(uRotX);\n'+
+ ' p=vec3(p.x,cx*p.y-sx*p.z,sx*p.y+cx*p.z); n=vec3(n.x,cx*n.y-sx*n.z,sx*n.y+cx*n.z);\n'+
+ ' float cy=cos(uRotY),sy=sin(uRotY);\n'+
+ ' p=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z); n=vec3(cy*n.x+sy*n.z,n.y,-sy*n.x+cy*n.z);\n'+
+ ' p+=n*uOutline;\n'+
+ ' vN=n; vC=aColor; vUV=aUV; vW=p;\n'+
+ ' gl_Position=uVP*vec4(p,1.0);\n'+
+ '}',
+ 'precision mediump float;\n'+
+ 'varying vec3 vN,vC,vW; varying vec2 vUV;\n'+
+ 'uniform vec3 uLightDir,uLightCol; uniform float uAmbient,uDay;\n'+
+ 'uniform float uIsOutline,uUseTex,uCloud; uniform sampler2D uTex;\n'+
+ 'void main(){\n'+
+ ' if(uIsOutline>0.5){ gl_FragColor=vec4(0.13,0.11,0.10,1.0); return; }\n'+
+ ' if(uUseTex>0.5){ vec4 t=texture2D(uTex,vUV); if(t.a<0.05) discard; gl_FragColor=t; return; }\n'+
+ ' if(uCloud>0.5){\n'+
+ '   float a=sin(vW.x*2.7+sin(vW.z*2.1)*1.5)*0.5+0.5;\n'+
+ '   float b=sin(vW.z*4.9+vW.x*1.7)*0.5+0.5;\n'+
+ '   float n=a*0.6+b*0.4; if(n<0.49) discard;\n'+
+ '   vec3 cc=mix(vec3(0.76,0.82,0.92),vec3(0.99,0.99,0.96),uDay);\n'+
+ '   gl_FragColor=vec4(cc,0.64); return;\n'+
+ ' }\n'+
+ ' float d=max(dot(normalize(vN),normalize(uLightDir)),0.0);\n'+
+ ' float band = d<0.22?0.0:(d<0.50?1.0:(d<0.78?2.0:3.0));\n'+
+ ' float s=0.50+band*0.17;\n'+
+ ' vec3 col=vC*s*uLightCol+vC*uAmbient;\n'+
+ ' gl_FragColor=vec4(col,1.0);\n'+
+ '}'
+);
+var A={pos:gl.getAttribLocation(mainP,'aPos'),nrm:gl.getAttribLocation(mainP,'aNormal'),
+       col:gl.getAttribLocation(mainP,'aColor'),uv:gl.getAttribLocation(mainP,'aUV')};
+var U={};
+['uVP','uRotY','uRotX','uOutline','uLightDir','uLightCol','uAmbient','uDay','uIsOutline','uUseTex','uCloud','uTex']
+ .forEach(function(k){U[k]=gl.getUniformLocation(mainP,k);});
+
+/* ---------- 几何构建 ---------- */
+function B(){this.p=[];this.n=[];this.c=[];this.u=[];}
+B.prototype.tri=function(a,b,c,col,ua,ub,uc){
+  var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2];
+  var vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+  var nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+  var L=Math.sqrt(nx*nx+ny*ny+nz*nz)||1; nx/=L;ny/=L;nz/=L;
+  ua=ua||[0,0];ub=ub||[0,0];uc=uc||[0,0];
+  var pts=[a,b,c],uvs=[ua,ub,uc];
+  for(var i=0;i<3;i++){
+    this.p.push(pts[i][0],pts[i][1],pts[i][2]);
+    this.n.push(nx,ny,nz); this.c.push(col[0],col[1],col[2]);
+    this.u.push(uvs[i][0],uvs[i][1]);
+  }
+};
+B.prototype.quad=function(a,b,c,d,col,uvs){
+  uvs=uvs||[[0,0],[1,0],[1,1],[0,1]];
+  this.tri(a,b,c,col,uvs[0],uvs[1],uvs[2]);
+  this.tri(a,c,d,col,uvs[0],uvs[2],uvs[3]);
+};
+/* 封闭棱柱（8 边），法线朝外 */
+B.prototype.prism=function(cx,cz,r,y0,y1,col,sides){
+  sides=sides||8;
+  for(var i=0;i<sides;i++){
+    var a0=2*Math.PI*i/sides,a1=2*Math.PI*(i+1)/sides;
+    var p0=[cx+r*Math.cos(a0),y0,cz+r*Math.sin(a0)],p1=[cx+r*Math.cos(a1),y0,cz+r*Math.sin(a1)];
+    var p2=[cx+r*Math.cos(a1),y1,cz+r*Math.sin(a1)],p3=[cx+r*Math.cos(a0),y1,cz+r*Math.sin(a0)];
+    this.quad(p1,p0,p3,p2,col);                // 侧面法线朝外
+    this.tri([cx,y1,cz],p2,p3,col);           // 顶（法线朝上）
+    this.tri([cx,y0,cz],p0,p1,col);           // 底（法线朝下）
+  }
+};
+B.prototype.box=function(x0,y0,z0,x1,y1,z1,col){
+  var a=[x0,y0,z1],b=[x1,y0,z1],c=[x1,y1,z1],d=[x0,y1,z1];
+  var e=[x0,y0,z0],f=[x1,y0,z0],g=[x1,y1,z0],h=[x0,y1,z0];
+  this.quad(a,b,c,d,col); this.quad(f,e,h,g,col);
+  this.quad(e,a,d,h,col); this.quad(b,f,g,c,col);
+  this.quad(d,c,g,h,col); this.quad(e,f,b,a,col);
+};
+B.prototype.cone=function(cx,cz,baseY,r,h,col,sides){
+  sides=sides||7; var tip=[cx,baseY+h,cz];
+  for(var i=0;i<sides;i++){
+    var a0=2*Math.PI*i/sides,a1=2*Math.PI*(i+1)/sides;
+    var p0=[cx+r*Math.cos(a0),baseY,cz+r*Math.sin(a0)],p1=[cx+r*Math.cos(a1),baseY,cz+r*Math.sin(a1)];
+    this.tri(p1,p0,tip,col);                 // 侧面法线朝外上
+    this.tri([cx,baseY,cz],p0,p1,col);       // 底朝下
+  }
+};
+
+var C={
+ grass:[0.49,0.66,0.42], grass2:[0.58,0.71,0.46], soil:[0.72,0.60,0.42],
+ rock:[0.55,0.48,0.39], rock2:[0.44,0.39,0.34], rock3:[0.34,0.31,0.28],
+ path:[0.89,0.84,0.69], stone:[0.29,0.28,0.26], pine:[0.30,0.43,0.30],
+ trunk:[0.42,0.34,0.26], blue:[0.24,0.30,0.39], hair:[0.17,0.15,0.13],
+ hat:[0.79,0.73,0.56], bag:[0.55,0.40,0.27], mount:[0.40,0.55,0.53],
+ mount2:[0.32,0.46,0.47], cloud:[0.98,0.97,0.91]
+};
+
+var solid=new B(), pathG=new B(), textG=new B(), cloudG=new B();
+
+/* 岛顶面：48 段圆盘，扇区交替草色，边缘微起伏 */
+var R=2.20, SEG=48;
+function edgeY(a){return -0.03+0.045*Math.sin(a*5)+0.03*Math.sin(a*9);}
+for(var i=0;i<SEG;i++){
+  var a0=2*Math.PI*i/SEG,a1=2*Math.PI*(i+1)/SEG;
+  var p0=[R*Math.cos(a0),edgeY(a0),R*Math.sin(a0)];
+  var p1=[R*Math.cos(a1),edgeY(a1),R*Math.sin(a1)];
+  solid.tri([0,0,0],p1,p0,(i%6<3)?C.grass:C.grass2);   // 法线朝上
+  /* 土壁一圈 */
+  var q0=[p0[0],-0.30,p0[2]],q1=[p1[0],-0.30,p1[2]];
+  solid.quad(p0,p1,q1,q0,C.soil);
+}
+/* 倒锥岩柱：6 层，逐层收窄变深 */
+var rings=[{r:R,y:-0.30},{r:1.95,y:-0.72},{r:1.55,y:-1.20},{r:1.10,y:-1.72},{r:0.62,y:-2.20},{r:0.16,y:-2.62}];
+var cols=[C.soil,C.rock,C.rock,C.rock2,C.rock2,C.rock3];
+for(var L=0;L<rings.length-1;L++){
+  var A0=rings[L],A1=rings[L+1],cl=cols[L];
+  for(var s=0;s<SEG;s++){
+    var t0=2*Math.PI*s/SEG,t1=2*Math.PI*(s+1)/SEG;
+    var wob0=1+0.05*Math.sin(t0*7+L), wob1=1+0.05*Math.sin(t1*7+L);
+    var u0=[A0.r*wob0*Math.cos(t0),A0.y,A0.r*wob0*Math.sin(t0)];
+    var u1=[A0.r*wob1*Math.cos(t1),A0.y,A0.r*wob1*Math.sin(t1)];
+    var v0=[A1.r*wob0*Math.cos(t0),A1.y,A1.r*wob0*Math.sin(t0)];
+    var v1=[A1.r*wob1*Math.cos(t1),A1.y,A1.r*wob1*Math.sin(t1)];
+    solid.quad(u0,u1,v1,v0,cl);
+  }
+}
+solid.cone(0,0,-2.62,0.16,0.34,C.rock3,8);   // 底尖
+
+/* 小径：从岛心偏前伸向岛缘 */
+pathG.quad([0.85,0.02,1.85],[1.55,0.02,1.50],[0.20,0.02,0.35],[-0.20,0.02,0.35],C.path);
+
+/* 碑：基座 + 碑身 */
+solid.box(-0.92,-0.02,-1.12,0.92,0.14,-0.72,C.stone);
+solid.box(-0.80,0.14,-1.04,0.80,1.42,-0.88,C.stone);
+/* 碑面文字 quad（朝 +Z，面向观众） */
+textG.quad([-0.72,0.20,-0.872],[0.72,0.20,-0.872],[0.72,1.36,-0.872],[-0.72,1.36,-0.872],
+           [1,1,1],[[0,0],[1,0],[1,1],[0,1]]);
+
+/* 少年：纯背影，立在岛缘小径旁，无五官、无写实手部 */
+solid.prism(1.15,1.50,0.14,0.02,0.62,C.blue,8);            // 身
+solid.prism(1.15,1.50,0.105,0.62,0.76,C.hair,8);           // 后脑（发）
+solid.cone(1.15,1.50,0.74,0.245,0.17,C.hat,9);             // 斗笠
+solid.box(1.01,0.30,1.62,1.29,0.56,1.76,C.bag);            // 背箱（朝观众侧）
+
+/* 松树三株 */
+function pineAt(x,z,s){
+  solid.prism(x,z,0.055*s,0,0.34*s,C.trunk,6);
+  solid.cone(x,z,0.22*s,0.34*s,0.46*s,C.pine,7);
+  solid.cone(x,z,0.42*s,0.22*s,0.40*s,C.pine,7);
+  solid.cone(x,z,0.62*s,0.13*s,0.34*s,C.pine,7);
+}
+pineAt(-1.45,-0.30,1.05); pineAt(1.62,-0.72,0.86); pineAt(-1.25,1.05,0.78);
+
+/* 远山：低多边形青山，「人生无处不青山」 */
+function mountAt(x,z,r,h,col){ solid.cone(x,z,-1.15,r,h,col,5); }
+mountAt(-4.6,-6.4,2.5,2.9,C.mount);
+mountAt( 1.4,-7.8,3.1,3.5,C.mount2);
+mountAt( 5.4,-6.0,2.2,2.4,C.mount);
+mountAt(-6.8,-3.4,1.8,2.0,C.mount2);
+
+/* 云海：两层大圆盘 + 几片散云 */
+function disc(b,y,rad,seg){
+  for(var i=0;i<seg;i++){
+    var a0=2*Math.PI*i/seg,a1=2*Math.PI*(i+1)/seg;
+    b.tri([0,y,0],[rad*Math.cos(a0),y,rad*Math.sin(a0)],[rad*Math.cos(a1),y,rad*Math.sin(a1)],C.cloud);
+  }
+}
+disc(cloudG,-1.72,8.2,48);
+disc(cloudG,-2.18,9.4,48);
+/* 浮云片 */
+cloudG.quad([-5.0,-0.55,2.4],[-3.0,-0.55,2.4],[-3.0,-0.55,3.6],[-5.0,-0.55,3.6],C.cloud);
+cloudG.quad([ 3.2,-0.38,1.2],[ 5.0,-0.38,1.2],[ 5.0,-0.38,2.3],[ 3.2,-0.38,2.3],C.cloud);
+cloudG.quad([-2.4,-0.20,-4.6],[-0.8,-0.20,-4.6],[-0.8,-0.20,-3.6],[-2.4,-0.20,-3.6],C.cloud);
+
+/* ---------- 上传几何 ---------- */
+function upload(b){
+  var o={n:b.p.length/3};
+  function arr(data,idx){var x=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,x);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);o[idx]=x;return x;}
+  arr(b.p,'pos');arr(b.n,'nrm');arr(b.c,'col');arr(b.u,'uv');return o;
+}
+var G={solid:upload(solid),path:upload(pathG),text:upload(textG),cloud:upload(cloudG)};
+
+/* ---------- 文字贴图（canvas 生成，字字清楚） ---------- */
+var tex=gl.createTexture();
+(function(){
+  var cv=document.createElement('canvas');cv.width=512;cv.height=640;
+  var g=cv.getContext('2d');
+  g.fillStyle='#f3eeda';g.fillRect(0,0,512,640);
+  for(var i=0;i<5200;i++){
+    var x=Math.random()*512,y=Math.random()*640;
+    g.fillStyle='rgba(120,105,80,'+(Math.random()*0.06)+')';g.fillRect(x,y,1,1);
+  }
+  g.strokeStyle='#b33b2e';g.lineWidth=9;g.strokeRect(17,17,478,606);
+  g.lineWidth=2;g.strokeRect(30,30,452,580);
+  g.fillStyle='#2b2620';g.textAlign='center';g.textBaseline='middle';
+  var F='"WenQuanYi Micro Hei","Noto Serif CJK SC",serif';
+  g.font='43px '+F;
+  for(var k=0;k<4;k++){
+    var xx=452-k*100;
+    for(var j=0;j<7;j++) g.fillText(POEM[k][j],xx,112+j*68);
+  }
+  g.font='21px '+F;g.fillStyle='#5a5044';
+  var title='七絕·改詩贈父親';
+  for(var j2=0;j2<title.length;j2++) g.fillText(title[j2],62,120+j2*34);
+  g.font='16px '+F;
+  var yr='一九一〇年秋';
+  for(var j3=0;j3<yr.length;j3++) g.fillText(yr[j3],62,410+j3*26);
+  g.fillStyle='#b33b2e';g.fillRect(52,540,58,58);
+  g.fillStyle='#fff8ec';g.font='22px '+F;g.fillText('卷',81,557);g.fillText('一',81,581);
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);   // canvas 上行 → 贴图 v=1，碑面顶部读到的才是字头
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+})();
+
+/* ---------- 矩阵 ---------- */
+function perspective(fovy,asp,near,far){
+  var f=1/Math.tan(fovy/2),nf=1/(near-far);
+  return new Float32Array([f/asp,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+}
+function lookAt(eye,ctr,up){
+  var z=[eye[0]-ctr[0],eye[1]-ctr[1],eye[2]-ctr[2]];
+  var l=Math.sqrt(z[0]*z[0]+z[1]*z[1]+z[2]*z[2]);z=[z[0]/l,z[1]/l,z[2]/l];
+  var x=[up[1]*z[2]-up[2]*z[1],up[2]*z[0]-up[0]*z[2],up[0]*z[1]-up[1]*z[0]];
+  l=Math.sqrt(x[0]*x[0]+x[1]*x[1]+x[2]*x[2]);x=[x[0]/l,x[1]/l,x[2]/l];
+  var y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+  return new Float32Array([
+    x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0,
+    -(x[0]*eye[0]+x[1]*eye[1]+x[2]*eye[2]),
+    -(y[0]*eye[0]+y[1]*eye[1]+y[2]*eye[2]),
+    -(z[0]*eye[0]+z[1]*eye[1]+z[2]*eye[2]),1]);
+}
+function mul(a,b){
+  var o=new Float32Array(16);
+  for(var c=0;c<4;c++)for(var r=0;r<4;r++){
+    var s=0;for(var k=0;k<4;k++)s+=a[r+4*k]*b[k+4*c];o[r+4*c]=s;
+  }return o;
+}
+
+/* ---------- 状态 ---------- */
+var S={day:1,dayT:1,outline:true,spin:true,yaw:-0.32,pitch:0.10,radius:8.0,dragging:false,lastX:0,lastY:0};
+var dayBadge=document.getElementById('daybadge'),bDay=document.getElementById('bDay'),
+    bOut=document.getElementById('bOut'),bSpin=document.getElementById('bSpin');
+function syncUI(){
+  bDay.innerHTML=(S.dayT>0.5?'白昼 · <span class="v">DAY</span>':'夜晚 · <span class="v">NIGHT</span>');
+  bOut.innerHTML='描边 · <span class="v">'+(S.outline?'ON':'OFF')+'</span>';
+  bSpin.innerHTML='自转 · <span class="v">'+(S.spin?'ON':'OFF')+'</span>';
+  dayBadge.textContent=S.dayT>0.5?'DAYLIGHT':'NIGHTFALL';
+  dayBadge.style.background=S.dayT>0.5?'#b33b2e':'#2f3d63';
+}
+function toggleDay(){S.dayT=S.dayT>0.5?0:1;syncUI();}
+function toggleOut(){S.outline=!S.outline;syncUI();}
+function toggleSpin(){S.spin=!S.spin;syncUI();}
+function reset(){S.yaw=-0.32;S.pitch=0.10;S.radius=8.0;}
+bDay.addEventListener('click',toggleDay);bOut.addEventListener('click',toggleOut);
+bSpin.addEventListener('click',toggleSpin);document.getElementById('bReset').addEventListener('click',reset);
+window.addEventListener('keydown',function(e){
+  var k=e.key.toLowerCase();
+  if(k==='d'){toggleDay();} else if(k==='o'){toggleOut();}
+  else if(e.code==='Space'||k===' '){e.preventDefault();toggleSpin();}
+  else if(k==='r'){reset();}
+  else if(k==='p'||k==='escape'){setPanel(!PANEL.hidden);}
+});
+canvas.addEventListener('pointerdown',function(e){S.dragging=true;S.lastX=e.clientX;S.lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',function(e){
+  if(!S.dragging)return;
+  S.yaw+=(e.clientX-S.lastX)*0.006;
+  S.pitch=Math.max(-0.42,Math.min(0.48,S.pitch+(e.clientY-S.lastY)*0.004));
+  S.lastX=e.clientX;S.lastY=e.clientY;
+});
+canvas.addEventListener('pointerup',function(){S.dragging=false;});
+canvas.addEventListener('pointercancel',function(){S.dragging=false;});
+canvas.addEventListener('wheel',function(e){
+  e.preventDefault();S.radius=Math.max(4.6,Math.min(14,S.radius+e.deltaY*0.008));
+},{passive:false});
+syncUI();
+
+/* ---------- 绘制 ---------- */
+function bind(o){
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.pos);gl.vertexAttribPointer(A.pos,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(A.pos);
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.nrm);gl.vertexAttribPointer(A.nrm,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(A.nrm);
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.col);gl.vertexAttribPointer(A.col,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(A.col);
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.uv); gl.vertexAttribPointer(A.uv,2,gl.FLOAT,false,0,0); gl.enableVertexAttribArray(A.uv);
+}
+function draw(o,mode){
+  gl.uniform1f(U.uIsOutline,mode.isOutline);
+  gl.uniform1f(U.uOutline,mode.outlineAmt);
+  gl.uniform1f(U.uUseTex,mode.useTex);
+  gl.uniform1f(U.uCloud,mode.cloud);
+  bind(o);gl.drawArrays(gl.TRIANGLES,0,o.n);
+}
+function resize(){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  gl.viewport(0,0,canvas.width,canvas.height);
+}
+window.addEventListener('resize',resize);resize();
+
+var last=performance.now();
+function frame(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  S.day+=(S.dayT-S.day)*Math.min(1,dt*3.2);
+  if(S.spin&&!S.dragging)S.yaw+=dt*0.16;
+  resize();
+
+  /* 背景 */
+  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
+  for(var ai=1;ai<4;ai++)gl.disableVertexAttribArray(ai);
+  gl.useProgram(bgP);
+  gl.bindBuffer(gl.ARRAY_BUFFER,bgBuf);
+  gl.vertexAttribPointer(bgLoc.aP,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(bgLoc.aP);
+  gl.uniform1f(bgLoc.uDay,S.day);
+  gl.uniform1f(bgLoc.uAspect,canvas.width/canvas.height);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+
+  /* 主体 */
+  gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+  gl.useProgram(mainP);
+  var eye=[0,1.15,S.radius];
+  var VP=mul(perspective(0.86,canvas.width/canvas.height,0.1,100),lookAt(eye,[0,-0.18,0],[0,1,0]));
+  gl.uniformMatrix4fv(U.uVP,false,VP);
+  gl.uniform1f(U.uRotY,S.yaw);gl.uniform1f(U.uRotX,S.pitch);
+  gl.uniform1f(U.uDay,S.day);
+  var ld=[0.5+(-0.9)*S.day, 0.85, 0.4+(-0.9)*S.day];
+  gl.uniform3f(U.uLightDir,0.5-0.9*(1-S.day),0.85,0.4-0.9*(1-S.day));
+  gl.uniform3f(U.uLightCol,0.55+0.45*S.day,0.65+0.32*S.day,0.90-0.02*S.day);
+  gl.uniform1f(U.uAmbient,0.16+0.07*S.day);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.uTex,0);
+
+  var solidMode={isOutline:0,outlineAmt:0,useTex:0,cloud:0};
+  if(S.outline){
+    gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);
+    draw(G.solid,{isOutline:1,outlineAmt:0.020,useTex:0,cloud:0});
+  }
+  gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
+  draw(G.solid,solidMode);
+
+  /* 小径、碑文：双面，不描边 */
+  gl.disable(gl.CULL_FACE);
+  draw(G.path,solidMode);
+  draw(G.text,{isOutline:0,outlineAmt:0,useTex:1,cloud:0});
+
+  /* 云海：半透明，不写深度 */
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.depthMask(false);
+  draw(G.cloud,{isOutline:0,outlineAmt:0,useTex:0,cloud:1});
+  gl.depthMask(true);gl.disable(gl.BLEND);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__AETHER_READY__=true;
+window.__AETHER_STATE__=S;
+})();
+</script>
+</body>
+</html>

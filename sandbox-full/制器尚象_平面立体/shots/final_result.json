@@ -1,0 +1,13 @@
+{
+ "desktop": {
+  "glError": 0,
+  "errors": [],
+  "audit": "自检 · 8/8 通过"
+ },
+ "mobile": {
+  "audit": "自检 · 8/8 通过",
+  "reduced": true,
+  "overflow": false,
+  "errors": []
+ }
+}

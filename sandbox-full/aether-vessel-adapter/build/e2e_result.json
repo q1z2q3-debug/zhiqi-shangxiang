@@ -1,0 +1,56 @@
+{
+  "html": "八方梅瓶_突破版3D.html",
+  "desktop": {
+    "档0": {
+      "total": 10,
+      "passed": 10,
+      "failed": [],
+      "glError": 0
+    },
+    "档1": {
+      "total": 10,
+      "passed": 10,
+      "failed": [],
+      "glError": 0
+    },
+    "档2": {
+      "total": 10,
+      "passed": 10,
+      "failed": [],
+      "glError": 0
+    },
+    "档3": {
+      "total": 10,
+      "passed": 10,
+      "failed": [],
+      "glError": 0
+    }
+  },
+  "facet": {
+    "FACET": 0,
+    "audit": {
+      "total": 10,
+      "passed": 10,
+      "failed": []
+    }
+  },
+  "stages": {
+    "字层": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "三视": true,
+    "自转": true
+  },
+  "mobile": {
+    "面板收起": true,
+    "档0": "10/10",
+    "档3": "10/10"
+  },
+  "reduced": true,
+  "errors": [],
+  "title": "八方梅瓶·V13突破3D"
+}

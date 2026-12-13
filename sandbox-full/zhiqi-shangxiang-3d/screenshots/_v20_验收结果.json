@@ -1,0 +1,152 @@
+{
+  "desktop": {
+    "base": {
+      "器数": 21,
+      "顶点": 137154,
+      "六卷预载": true,
+      "默认态": 1,
+      "glError": 0
+    },
+    "auditBeforeAll": "30/30",
+    "allState": {
+      "all": true,
+      "vol": null,
+      "grid": true,
+      "mode": 1
+    },
+    "gridLabels": 21,
+    "auditAll": "30/30",
+    "bindEvidence": {
+      "frames": 21,
+      "unique": 6
+    },
+    "auditAfterVols": "30/30",
+    "back": {
+      "all": false,
+      "vol": null,
+      "grid": false
+    },
+    "vols": [
+      "缠枝万象",
+      "龙凤瑞兽",
+      "诗画开光",
+      "博古清供",
+      "花鸟折枝",
+      "青铜云雷"
+    ],
+    "forms": [
+      {
+        "i": 0,
+        "id": "meiping",
+        "gl": 0
+      },
+      {
+        "i": 1,
+        "id": "danping",
+        "gl": 0
+      },
+      {
+        "i": 2,
+        "id": "tianqiu",
+        "gl": 0
+      },
+      {
+        "i": 3,
+        "id": "suantou",
+        "gl": 0
+      },
+      {
+        "i": 4,
+        "id": "hulu",
+        "gl": 0
+      },
+      {
+        "i": 5,
+        "id": "sifang",
+        "gl": 0
+      },
+      {
+        "i": 6,
+        "id": "liufang",
+        "gl": 0
+      },
+      {
+        "i": 7,
+        "id": "bafang",
+        "gl": 0
+      },
+      {
+        "i": 8,
+        "id": "xiaozun",
+        "gl": 0
+      },
+      {
+        "i": 9,
+        "id": "yuhuchun",
+        "gl": 0
+      },
+      {
+        "i": 10,
+        "id": "guanyin",
+        "gl": 0
+      },
+      {
+        "i": 11,
+        "id": "bangchui",
+        "gl": 0
+      },
+      {
+        "i": 12,
+        "id": "fengwei",
+        "gl": 0
+      },
+      {
+        "i": 13,
+        "id": "shangping",
+        "gl": 0
+      },
+      {
+        "i": 14,
+        "id": "jiangjun",
+        "gl": 0
+      },
+      {
+        "i": 15,
+        "id": "congshi",
+        "gl": 0
+      },
+      {
+        "i": 16,
+        "id": "qinggutonggu",
+        "gl": 0
+      },
+      {
+        "i": 17,
+        "id": "guaner",
+        "gl": 0
+      },
+      {
+        "i": 18,
+        "id": "baoyue",
+        "gl": 0
+      },
+      {
+        "i": 19,
+        "id": "qingjue",
+        "gl": 0
+      },
+      {
+        "i": 20,
+        "id": "yuanding",
+        "gl": 0
+      }
+    ],
+    "errs": []
+  },
+  "mobile": {
+    "audit": "30/30",
+    "barOverflow": false,
+    "gridLabels": 21,
+    "errs": []
+  }
+}
