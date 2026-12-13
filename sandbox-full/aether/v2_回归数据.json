@@ -1,0 +1,47 @@
+{
+  "A_历史白贴片阳性对照": {
+    "white_biggest": 12565,
+    "white_ratio": 0.2352,
+    "inner_run": 4,
+    "thr": 29.55
+  },
+  "B_升级前基线": {
+    "white_biggest": 228,
+    "white_ratio": 0.0175,
+    "inner_run": 2,
+    "thr": 23.6
+  },
+  "C_升级后v2": {
+    "white_biggest": 228,
+    "white_ratio": 0.0175,
+    "inner_run": 2,
+    "thr": 22.56
+  },
+  "D_用户实拍竖边阳性": {
+    "white_biggest": 28374,
+    "white_ratio": 0.1886,
+    "inner_run": 3,
+    "thr": 19.07
+  },
+  "字周地纹边缘密度": {
+    "升级前基线": 14.268,
+    "升级后v2": 12.656,
+    "下降比例": 0.113
+  },
+  "断言": {
+    "① 升级后未引入白贴片（不劣于基线，且远低于阳性）": true,
+    "② 检测器能抓到历史白贴片": true,
+    "③ 升级后内侧无新增竖带（不劣于基线，优于实拍阳性）": true,
+    "④ 字周地纹高频下降 >8%": true,
+    "⑤ 状态机确定性（由无头浏览器实跑）": true
+  },
+  "状态机实跑": {
+    "正向": "0→1→2→3→0",
+    "反向": "3→2→1→0",
+    "左转右转": "+0.2618 / -0.2618 rad",
+    "Esc": "gaze=false, panel hidden=true",
+    "reduced-motion": "gaze=false, spin=false",
+    "glError": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "desktop": {
+    "ready": "boolean",
+    "glError": 0,
+    "forms": 9,
+    "verts": 66360,
+    "texReady": true,
+    "errs": [],
+    "audit": "22/22",
+    "modes": [
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        1,
+        1,
+        true
+      ],
+      [
+        2,
+        2,
+        true
+      ]
+    ],
+    "dens": [
+      0,
+      1,
+      2
+    ],
+    "gridLabels": 9,
+    "tri": true,
+    "svgBytes": 53067,
+    "svgPaths": 397
+  },
+  "mobile": {
+    "ready": "boolean",
+    "glError": 0,
+    "forms": 9,
+    "verts": 66360,
+    "texReady": true,
+    "errs": [],
+    "audit": "22/22",
+    "barOverflow": false
+  },
+  "reduced": {
+    "ready": "boolean",
+    "glError": 0,
+    "forms": 9,
+    "verts": 66360,
+    "texReady": true,
+    "errs": [],
+    "spin": false
+  }
+}

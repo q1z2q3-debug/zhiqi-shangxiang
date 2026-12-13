@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>梅瓶 · 游目读书｜润泽说 道可道</title>
+<style>
+  :root{ --paper:#f7f4ea; --ink:#2b2620; --red:#b33b2e; --fade:#7a6f5c; --line:#d9cfb8; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#d8d2c0;color:var(--ink);
+    font-family:"WenQuanYi Micro Hei","Noto Serif CJK SC","Songti SC",serif}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #gl:active{cursor:grabbing}
+  .ui{position:fixed;pointer-events:none;z-index:3}
+  .ui > *{pointer-events:auto}
+
+  #head{top:0;left:0;right:0;padding:14px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .brand{background:rgba(247,244,234,.88);border:1px solid var(--line);padding:9px 15px;backdrop-filter:blur(3px)}
+  .brand .k{font-size:10px;letter-spacing:.34em;color:var(--fade)}
+  .brand .n{font-size:18px;letter-spacing:.2em;margin-top:3px}
+  .brand .s{font-size:11px;color:var(--fade);margin-top:5px;letter-spacing:.05em}
+  #gazeBadge{background:var(--red);color:#fff8ec;font-size:11px;letter-spacing:.24em;padding:9px 14px;white-space:nowrap;text-align:center}
+  #gazeBadge small{display:block;font-size:9px;letter-spacing:.12em;opacity:.85;margin-top:3px}
+
+  #bar{top:110px;left:20px;display:flex;flex-wrap:wrap;gap:7px;max-width:min(760px,72vw)}
+  .btn{background:rgba(255,253,247,.93);border:1px solid var(--line);color:var(--ink);
+    font-family:inherit;font-size:12px;letter-spacing:.1em;padding:8px 12px;cursor:pointer;transition:.18s}
+  .btn:hover{border-color:var(--red);color:var(--red)}
+  .btn.on{background:var(--ink);color:#f7f4ea;border-color:var(--ink)}
+  .btn .v{color:var(--red);font-weight:bold}
+  .btn.on .v{color:#f0b8a8}
+  .sep{width:1px;background:var(--line);margin:2px 3px}
+
+  #hint{bottom:0;left:0;right:0;padding:11px 20px 15px;font-size:11.5px;color:var(--fade);
+    letter-spacing:.06em;background:linear-gradient(transparent,rgba(247,244,234,.8))}
+  #hint b{color:var(--ink);font-weight:normal}
+
+  #panel{right:18px;top:150px;width:min(335px,40vw);background:rgba(255,253,247,.94);
+    border:1px solid var(--line);backdrop-filter:blur(4px);max-height:calc(100vh - 250px);
+    display:flex;flex-direction:column}
+  #panel.hidden{display:none}
+  #panel .top{position:relative;padding:13px 60px 9px 15px;border-bottom:1px solid var(--line)}
+  #panel .tag{font-size:10px;letter-spacing:.3em;color:var(--red)}
+  #panel h1{font-size:16px;font-weight:normal;letter-spacing:.08em;margin:6px 0 2px}
+  #panel .yr{font-size:11px;color:var(--fade)}
+  #fold{position:absolute;right:8px;top:9px;background:rgba(255,253,247,.9);
+    border:1px solid var(--line);font-family:inherit;font-size:11px;color:var(--fade);
+    padding:5px 8px;cursor:pointer;white-space:nowrap}
+  #fold:hover{border-color:var(--red);color:var(--red)}
+  #showWrap{right:18px;top:150px;display:none}
+  #showWrap.on{display:block}
+  #showPanel{background:rgba(255,253,247,.93);border:1px solid var(--line);font-family:inherit;
+    font-size:12px;letter-spacing:.14em;color:var(--ink);padding:9px 13px;cursor:pointer;white-space:nowrap}
+  #showPanel:hover{border-color:var(--red);color:var(--red)}
+  #showPanel .v{color:var(--red);margin-left:4px}
+  #body{padding:13px 15px 15px;overflow:auto;font-size:12.5px;line-height:1.9;color:#4a4238}
+  #body .lbl{color:var(--red);font-size:11px;letter-spacing:.2em;margin:10px 0 6px}
+  #body p{margin:0 0 7px}
+  #body .ln{padding:7px 9px;margin:0 0 5px;border-left:3px solid var(--line);
+    background:rgba(245,241,230,.55);font-size:13.5px;line-height:1.7;letter-spacing:.04em;cursor:pointer}
+  #body .ln i{font-style:normal;color:var(--fade);font-size:10px;margin-right:7px;letter-spacing:.1em}
+  #body .ln.cur{border-left-color:var(--red);background:rgba(179,59,46,.08);color:var(--red)}
+  #body .ln.cur i{color:var(--red)}
+  #body .src{font-size:11px;color:var(--fade);line-height:1.8;border-top:1px dashed var(--line);padding-top:9px;margin-top:10px}
+
+  #exp{left:20px;bottom:50px;max-width:min(430px,52vw);font-size:11px;line-height:1.9;color:#4a4238;
+    background:rgba(247,244,234,.86);border-left:3px solid var(--red);padding:10px 13px}
+  #exp b{color:var(--red);font-weight:normal;letter-spacing:.14em}
+  #exp .t{color:var(--ink);font-size:12px;letter-spacing:.1em}
+
+  #fallback{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+    background:var(--paper);font-size:15px;letter-spacing:.1em;z-index:9;text-align:center;padding:30px}
+  @media(max-width:760px){
+    #panel{width:min(290px,60vw);top:190px;right:9px;max-height:calc(100vh - 280px)}
+    #showWrap{right:9px;top:190px}
+    #head{padding:9px 11px 0}
+    .brand .n{font-size:14px}
+    .brand .s{display:none}
+    #bar{left:11px;top:102px;max-width:96vw;gap:5px}
+    .btn{font-size:10.5px;padding:6px 8px;letter-spacing:.04em}
+    #exp{display:none}
+    #hint{font-size:10px;padding:9px 11px}
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="ui" id="head">
+  <div class="brand">
+    <div class="k">CEL-SHADED STUDY / 三渲二 · 青 花</div>
+    <div class="n">MEIPING · 图文瓶</div>
+    <div class="s">EXPERIMENT 05　｜　青花分水纹饰＋诗画同幅 · 绕瓶四幅，游目读之　｜　hand-written toon shaders, no post-processing</div>
+  </div>
+  <div id="gazeBadge">游目 · 其一<small>案头</small></div>
+</div>
+
+<div class="ui" id="bar">
+  <button class="btn on" id="bGaze">游目 · <span class="v">ON</span></button>
+  <button class="btn" id="bPrev">上一幅 ◀</button>
+  <button class="btn" id="bNext">下一幅 ▶</button>
+  <button class="btn" id="bBook">换书 · <span class="v">四支</span></button>
+  <span class="sep"></span>
+  <button class="btn" id="bZoomIn">放大 ＋</button>
+  <button class="btn" id="bZoomOut">缩小 −</button>
+  <button class="btn" id="bFit">适配</button>
+  <span class="sep"></span>
+  <button class="btn" id="bFold">收起诗</button>
+</div>
+
+<div class="ui" id="panel">
+  <div class="top">
+    <button id="fold" title="隐藏（也可按 P）">收起 −</button>
+    <div class="tag" id="bookTag">毛 诗 · 卷 一 第 一 章</div>
+    <h1 id="bookTitle">七绝 · 改诗赠父亲</h1>
+    <div class="yr" id="bookYr">一九一〇年秋　｜　绕瓶四幅，游目读之</div>
+  </div>
+  <div id="body"></div>
+</div>
+
+<div class="ui" id="showWrap">
+  <button id="showPanel" title="展开（也可按 P）">诗 · 展开<span class="v">▸</span></button>
+</div>
+
+<div class="ui" id="exp"></div>
+
+<div class="ui" id="hint">
+  <b>游目法</b>：视线随器转，一段一停，不一览无余　/　<b>拖拽</b>手动游目 · <b>滚轮 / 双击</b>放大　/　<b>1–4</b> 跳幅 · <b>B</b> 换书 · <b>P</b> 收诗　/　<b>D</b> 昼夜 · <b>O</b> 描边 · <b>空格</b> 自转　/　青花分水纹饰与诗画同幅
+</div>
+
+<div id="fallback">需要 WebGL<br>当前浏览器未启用 WebGL，无法渲染这个 3D 场景。</div>
+
+<script>
+/* ============================================================
+   梅瓶 · 游目读书：诗句绕瓶四幅，随曲面弯曲，环绕逐幅读
+   无碑。文字即图案。复刻 AETHER ISLE 核心：手写 toon shader /
+   inverted-hull 描边 / 零后处理 / 昼夜 / 自转 / 拖拽 / 滚轮。
+   单文件、零外链。
+   ============================================================ */
+(function(){
+'use strict';
+
+/* ---------- 两部可换的书，各四幅 ---------- */
+var BOOKS=[
+ {tag:'毛 诗 · 卷 一 第 一 章',title:'七绝 · 改诗赠父亲',yr:'一九一〇年秋　｜　绕瓶四幅，游目读之',
+  names:['出乡关','立志','埋骨','青山'],
+  lines:[['孩儿立志出乡关'],['学不成名誓不还'],['埋骨何须桑梓地'],['人生无处不青山']],
+  marks:['其一','其二','其三','其四'],
+  motif:['mount','sun','path','hill'],
+  exp:'<b>游 目 · 青 花 图 文 瓶</b><br><span class="t">四句绕瓶，起承转合随器转出；画片与诗句同处一幅</span><br>'+
+      '一转「出乡关」，二转「誓不还」，三转「何须桑梓」，四转「无处不青山」。器不转则只见一面，转起来才读得完一首——这正是游目：不一览无余，一段一停。<br>'+
+      '器身纹饰走青花：颈部蕉叶、肩部如意云肩、缠枝莲、腹部海棠开光、胫部变形莲瓣、近足海水江崖；青料分水五层，画片里远山、清供、花鸟皆以浓淡代色。',
+  note:'正文按通行本录入。全书目录页只列「章／注音／书幅」入口名，未暴露章页路径，站内定本原文本次未取到；出处核对《毛泽东年谱（1893—1949）》上卷、人民网、光明日报。'},
+ {tag:'声 律 · 第 010 课',title:'四支（上）· 儿童版',yr:'上平四支　｜　案头 → 鸟兽 → 花木 → 天时',
+  names:['案头','鸟兽','花木','天时'],
+  lines:[['茶对酒','赋对诗'],['燕子对莺儿','栽花对种竹'],['半池红菡萏','一架白荼蘼'],['几阵秋风能应候','一犁春雨甚知时']],
+  marks:['其一','其二','其三','其四'],
+  motif:['tea','bird','lotus','rain'],
+  exp:'<b>游 目 · 声 律</b><br><span class="t">四幅正合讲义的推进次序</span><br>'+
+      '先案头（茶酒赋诗），再鸟兽（燕莺栽竹），再花木（菡萏荼蘼），末天时（秋风春雨）。讲义说「开篇不写大景，写案头……先让孩子知道对子能对身边的东西」——绕瓶一圈，正是从身边一路对到天地。<br>'+
+      '四幅画片也照这个次序：案头清供 → 竹枝双燕 → 荷池荼蘼架 → 田垄风雨。青花不设红白，菡萏与荼蘼以浓淡分色，图文相生。',
+  note:'原句照录第010课讲义，未改字。韵脚诗、儿、丝、鸶、蘼、时、碑全在上平「四支」，念起来像连珠；讲义原文另见家长版。'}
+];
+var book=0;
+
+function panelHTML(){
+  var B=BOOKS[book],s='';
+  s+='<div class="lbl">绕 瓶 四 幅 · 点 一 幅 即 转 到</div>';
+  for(var k=0;k<4;k++){
+    s+='<div class="ln" data-k="'+k+'"><i>'+B.marks[k]+' · '+B.names[k]+'</i>'+B.lines[k].join('，')+'</div>';
+  }
+  s+='<div class="lbl">游 目 法</div>'+
+     '<p>视线随器转，一段一停，不一览无余。四幅按 θ 均分一圈：器转 90° 换一幅，转满一周读完一段。手动拖拽亦可，当前正对视野的一幅会自动高亮。</p>'+
+     '<div class="src">'+B.note+'</div>';
+  return s;
+}
+var bodyEl=document.getElementById('body');
+function refreshPanel(){
+  var B=BOOKS[book];
+  document.getElementById('bookTag').textContent=B.tag;
+  document.getElementById('bookTitle').textContent=B.title;
+  document.getElementById('bookYr').textContent=B.yr;
+  document.getElementById('exp').innerHTML=B.exp;
+  bodyEl.innerHTML=panelHTML();
+  var lns=bodyEl.querySelectorAll('.ln');
+  for(var i=0;i<lns.length;i++)lns[i].addEventListener('click',function(){goTo(parseInt(this.getAttribute('data-k'),10));});
+  markCur(frontK());
+}
+/* 面板初始化延后到游目状态变量 S 定义之后（见下方） */
+
+/* ---------- 诗面板收起 ---------- */
+var PANEL={hidden:false};window.__AETHER_PANEL__=PANEL;
+var panelEl=document.getElementById('panel'),showWrap=document.getElementById('showWrap');
+function setPanel(h){PANEL.hidden=h;panelEl.classList.toggle('hidden',h);showWrap.classList.toggle('on',h);}
+document.getElementById('fold').addEventListener('click',function(){setPanel(true);});
+document.getElementById('showPanel').addEventListener('click',function(){setPanel(false);});
+document.getElementById('bFold').addEventListener('click',function(){setPanel(!PANEL.hidden);});
+
+/* ---------- WebGL ---------- */
+var canvas=document.getElementById('gl');
+var gl=canvas.getContext('webgl',{antialias:true,alpha:false})||canvas.getContext('experimental-webgl');
+if(!gl){document.getElementById('fallback').style.display='flex';return;}
+function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+function prog(vs,fs){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p;}
+
+var bgP=prog(
+ 'attribute vec2 aP; varying vec2 vU; void main(){vU=aP*0.5+0.5;gl_Position=vec4(aP,0.0,1.0);}',
+ 'precision mediump float; varying vec2 vU; uniform float uDay,uAspect;\n'+
+ 'void main(){\n'+
+ ' vec3 dBot=vec3(0.955,0.965,0.958),dTop=vec3(0.775,0.855,0.875);\n'+
+ ' vec3 nBot=vec3(0.27,0.30,0.40),nTop=vec3(0.09,0.12,0.22);\n'+
+ ' vec3 col=mix(mix(nBot,nTop,smoothstep(0.0,1.0,vU.y)),mix(dBot,dTop,smoothstep(0.0,1.0,vU.y)),uDay);\n'+
+ ' vec2 q=(vU-vec2(0.5,0.62))*vec2(uAspect,1.0);\n'+
+ ' col+=vec3(0.13,0.07,0.03)*smoothstep(0.75,0.0,length(q))*uDay;\n'+
+ ' col+=vec3(0.03,0.04,0.09)*smoothstep(0.75,0.0,length(q))*(1.0-uDay);\n'+
+ ' gl_FragColor=vec4(col,1.0);\n'+
+ '}'
+);
+var bgBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bgBuf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+var bgLoc={aP:gl.getAttribLocation(bgP,'aP'),uDay:gl.getUniformLocation(bgP,'uDay'),uAspect:gl.getUniformLocation(bgP,'uAspect')};
+
+var mainP=prog(
+ 'attribute vec3 aPos; attribute vec3 aNormal; attribute vec3 aColor; attribute vec2 aUV;\n'+
+ 'uniform mat4 uVP; uniform float uRotY,uRotX,uOutline;\n'+
+ 'varying vec3 vN,vC,vW; varying vec2 vUV;\n'+
+ 'void main(){\n'+
+ ' vec3 p=aPos,n=aNormal;\n'+
+ ' float cx=cos(uRotX),sx=sin(uRotX);\n'+
+ ' p=vec3(p.x,cx*p.y-sx*p.z,sx*p.y+cx*p.z); n=vec3(n.x,cx*n.y-sx*n.z,sx*n.y+cx*n.z);\n'+
+ ' float cy=cos(uRotY),sy=sin(uRotY);\n'+
+ ' p=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z); n=vec3(cy*n.x+sy*n.z,n.y,-sy*n.x+cy*n.z);\n'+
+ ' p+=n*uOutline;\n'+
+ ' vN=n;vC=aColor;vUV=aUV;vW=p;\n'+
+ ' gl_Position=uVP*vec4(p,1.0);\n'+
+ '}',
+ 'precision mediump float;\n'+
+ 'varying vec3 vN,vC,vW; varying vec2 vUV;\n'+
+ 'uniform vec3 uLightDir,uLightCol; uniform float uAmbient,uDay;\n'+
+ 'uniform float uIsOutline,uUseTex,uCloud,uRed,uInk,uCur,uDeco; uniform sampler2D uTex;\n'+
+ 'void main(){\n'+
+ ' if(uIsOutline>0.5){gl_FragColor=vec4(0.055,0.135,0.295,1.0);return;}\n'+
+ ' if(uDeco>0.5){gl_FragColor=vec4(vC*0.96,1.0);return;}\n'+
+ ' if(uUseTex>0.5){\n'+
+ '   vec4 t=texture2D(uTex,vUV); if(t.a<0.05)discard;\n'+
+ '   t.rgb*=mix(0.93,1.0,uCur);   /* 侧缘极轻压暗，不把相邻幅压成灰块 */\n'+
+ '   gl_FragColor=t;return;\n'+
+ ' }\n'+
+ ' if(uCloud>0.5){\n'+
+ '   float a=sin(vW.x*2.6+sin(vW.z*2.0)*1.4)*0.5+0.5;\n'+
+ '   float b=sin(vW.z*4.7+vW.x*1.6)*0.5+0.5;\n'+
+ '   if(a*0.6+b*0.4<0.32)discard;\n'+
+ '   vec3 cc=mix(vec3(0.72,0.78,0.88),vec3(0.99,0.98,0.93),uDay);\n'+
+ '   gl_FragColor=vec4(cc,0.34);return;\n'+
+ ' }\n'+
+ ' float d=max(dot(normalize(vN),normalize(uLightDir)),0.0);\n'+
+ ' float band=d<0.22?0.0:(d<0.50?1.0:(d<0.78?2.0:3.0));\n'+
+ ' float s=0.50+band*0.17;\n'+
+ ' vec3 col;\n'+
+ ' if(uInk>0.5){col=vec3(0.085,0.205,0.435)*(0.70+0.30*s);}\n'+
+ ' else if(uRed>0.5){col=mix(vec3(0.90,0.93,0.99),vec3(0.86,0.25,0.17),uDay)*(0.62+0.38*s);}\n'+
+ ' else {col=vC*s*uLightCol+vC*uAmbient;}\n'+
+ ' gl_FragColor=vec4(col,1.0);\n'+
+ '}'
+);
+var A={pos:gl.getAttribLocation(mainP,'aPos'),nrm:gl.getAttribLocation(mainP,'aNormal'),
+       col:gl.getAttribLocation(mainP,'aColor'),uv:gl.getAttribLocation(mainP,'aUV')};
+var U={};['uVP','uRotY','uRotX','uOutline','uLightDir','uLightCol','uAmbient','uDay',
+ 'uIsOutline','uUseTex','uCloud','uRed','uInk','uCur','uDeco','uTex'].forEach(function(k){U[k]=gl.getUniformLocation(mainP,k);});
+
+/* ---------- 几何工具 ---------- */
+function B(){this.p=[];this.n=[];this.c=[];this.u=[];}
+B.prototype.tri=function(a,b,c,col,ua,ub,uc){
+  var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2];
+  var vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+  var nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+  var L=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;nx/=L;ny/=L;nz/=L;
+  ua=ua||[0,0];ub=ub||[0,0];uc=uc||[0,0];
+  var pts=[a,b,c],uvs=[ua,ub,uc];
+  for(var i=0;i<3;i++){this.p.push(pts[i][0],pts[i][1],pts[i][2]);this.n.push(nx,ny,nz);
+    this.c.push(col[0],col[1],col[2]);this.u.push(uvs[i][0],uvs[i][1]);}
+};
+B.prototype.quad=function(a,b,c,d,col,uvs){
+  uvs=uvs||[[0,0],[1,0],[1,1],[0,1]];
+  this.tri(a,b,c,col,uvs[0],uvs[1],uvs[2]);this.tri(a,c,d,col,uvs[0],uvs[2],uvs[3]);
+};
+B.prototype.prism=function(cx,cz,r,y0,y1,col,sides){
+  sides=sides||8;
+  for(var i=0;i<sides;i++){
+    var a0=2*Math.PI*i/sides,a1=2*Math.PI*(i+1)/sides;
+    var p0=[cx+r*Math.cos(a0),y0,cz+r*Math.sin(a0)],p1=[cx+r*Math.cos(a1),y0,cz+r*Math.sin(a1)];
+    var p2=[cx+r*Math.cos(a1),y1,cz+r*Math.sin(a1)],p3=[cx+r*Math.cos(a0),y1,cz+r*Math.sin(a0)];
+    this.quad(p1,p0,p3,p2,col);
+    this.tri([cx,y1,cz],p2,p3,col);this.tri([cx,y0,cz],p0,p1,col);
+  }
+};
+B.prototype.box=function(x0,y0,z0,x1,y1,z1,col){
+  var a=[x0,y0,z1],b=[x1,y0,z1],c=[x1,y1,z1],d=[x0,y1,z1];
+  var e=[x0,y0,z0],f=[x1,y0,z0],g=[x1,y1,z0],h=[x0,y1,z0];
+  this.quad(a,b,c,d,col);this.quad(f,e,h,g,col);
+  this.quad(e,a,d,h,col);this.quad(b,f,g,c,col);
+  this.quad(d,c,g,h,col);this.quad(e,f,b,a,col);
+};
+B.prototype.cone=function(cx,cz,baseY,r,h,col,sides){
+  sides=sides||7;var tip=[cx,baseY+h,cz];
+  for(var i=0;i<sides;i++){
+    var a0=2*Math.PI*i/sides,a1=2*Math.PI*(i+1)/sides;
+    var p0=[cx+r*Math.cos(a0),baseY,cz+r*Math.sin(a0)],p1=[cx+r*Math.cos(a1),baseY,cz+r*Math.sin(a1)];
+    this.tri(p1,p0,tip,col);this.tri([cx,baseY,cz],p0,p1,col);
+  }
+};
+
+/* ---------- 梅瓶轮廓 ---------- */
+var PROFILE=[
+ [-2.34,0.58],[-2.26,0.66],[-2.16,0.67],[-1.96,0.70],[-1.60,0.78],
+ [-1.20,0.92],[-0.80,1.10],[-0.40,1.28],[ 0.00,1.42],[ 0.30,1.49],
+ [ 0.50,1.47],[ 0.68,1.38],[ 0.84,1.16],[ 0.96,0.86],[ 1.04,0.55],
+ [ 1.12,0.43],[ 1.24,0.41],[ 1.30,0.47],[ 1.35,0.50],[ 1.38,0.44]
+];
+function R(y){
+  if(y<=PROFILE[0][0])return PROFILE[0][1];
+  if(y>=PROFILE[PROFILE.length-1][0])return PROFILE[PROFILE.length-1][1];
+  for(var i=0;i<PROFILE.length-1;i++){
+    var a=PROFILE[i],b=PROFILE[i+1];
+    if(y>=a[0]&&y<=b[0]){var t=(y-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t;}
+  }return 1.0;
+}
+function surf(th,y,dep){var r=R(y)+dep;return [r*Math.sin(th),y,r*Math.cos(th)];}
+
+/* 青花体系：冷白釉地，钴蓝分水五层（头浓→正浓→二浓→正淡→影淡）。
+   朱红只留一枚极小矾红印作全书血脉，不参与器身纹饰。 */
+var C={
+ glaze:[0.948,0.960,0.952],glaze2:[0.938,0.952,0.945],glaze3:[0.956,0.968,0.960],
+ ink:[0.085,0.205,0.435],      /* 头浓：弦纹、开光框、山石皴 */
+ ink2:[0.165,0.320,0.545],     /* 正浓 */
+ blueMid:[0.300,0.475,0.665],  /* 二浓：枝叶、云肩内填 */
+ bluePale:[0.520,0.665,0.785], /* 正淡：分水远景 */
+ blueWash:[0.710,0.810,0.865], /* 影淡：水波、留白处淡染 */
+ qing:[0.300,0.475,0.665],qing2:[0.200,0.375,0.585],qing3:[0.520,0.665,0.785],
+ path:[0.710,0.810,0.865],stone:[0.165,0.320,0.545],
+ blue:[0.165,0.320,0.545],hair:[0.085,0.205,0.435],hat:[0.520,0.665,0.785],
+ belt:[0.085,0.205,0.435],red:[0.86,0.25,0.17],cloud:[0.985,0.988,0.980],
+ ruyi:[0.710,0.810,0.865],lotus1:[0.630,0.755,0.835],lotus2:[0.780,0.865,0.900]
+};
+/* decoG：蕉叶、云肩、缠枝花、莲瓣垂珠、卷珠、海水山石等浅浮雕。
+   它不参与反向壳描边——小纹饰一旦被 0.016 深钴壳勾住就会变成黑星／黑三角。 */
+var solid=new B(),inkG=new B(),redG=new B(),cloudG=new B(),decoG=new B(),panels=[];
+
+/* 瓶身 lathe */
+var SEG=48;
+for(var j=0;j<PROFILE.length-1;j++){
+  var y0=PROFILE[j][0],y1=PROFILE[j+1][0];
+  for(var i=0;i<SEG;i++){
+    var t0=2*Math.PI*i/SEG,t1=2*Math.PI*(i+1)/SEG;
+    var col=((i+j)%7<4)?C.glaze:(((i+j)%7===4)?C.glaze2:C.glaze3);
+    solid.quad(surf(t0,y0,0),surf(t1,y0,0),surf(t1,y1,0),surf(t0,y1,0),col);
+  }
+}
+(function(){
+  var yTop=PROFILE[PROFILE.length-1][0],rTop=PROFILE[PROFILE.length-1][1];
+  var yBot=PROFILE[0][0],rBot=PROFILE[0][1];
+  for(var i=0;i<SEG;i++){
+    var t0=2*Math.PI*i/SEG,t1=2*Math.PI*(i+1)/SEG;
+    solid.tri([0,yTop,0],[rTop*Math.sin(t1),yTop,rTop*Math.cos(t1)],[rTop*Math.sin(t0),yTop,rTop*Math.cos(t0)],C.ink2);
+    solid.tri([0,yBot,0],[rBot*Math.sin(t0),yBot,rBot*Math.cos(t0)],[rBot*Math.sin(t1),yBot,rBot*Math.cos(t1)],C.ink2);
+  }
+})();
+function ring(y,dep,col,target){
+  for(var i=0;i<SEG;i++){
+    var t0=2*Math.PI*i/SEG,t1=2*Math.PI*(i+1)/SEG;
+    target.quad(surf(t0,y,dep),surf(t1,y,dep),surf(t1,y+0.022,dep),surf(t0,y+0.022,dep),col);
+  }
+}
+ring(1.16,0.012,C.ink,inkG);ring(1.26,0.012,C.ink,inkG);
+ring(0.62,0.014,C.ink,inkG);ring(0.70,0.014,C.ink,inkG);
+ring(-1.86,0.014,C.ink,inkG);ring(-1.92,0.014,C.ink,inkG);
+
+function reliefPoly(target,pts,dep,col){
+  var ctr=[0,0,0];
+  for(var i=0;i<pts.length;i++){var p=surf(pts[i][0],pts[i][1],dep);ctr[0]+=p[0];ctr[1]+=p[1];ctr[2]+=p[2];}
+  ctr[0]/=pts.length;ctr[1]/=pts.length;ctr[2]/=pts.length;
+  for(var k=0;k<pts.length;k++){
+    var a=surf(pts[k][0],pts[k][1],dep),b=surf(pts[(k+1)%pts.length][0],pts[(k+1)%pts.length][1],dep);
+    target.tri(ctr,b,a,col);
+  }
+}
+/* 曲面笔画：把 (θ,y) 点列连成沿瓶面弯曲的青料线带 */
+function stroke(target,pts,dep,w,col){
+  for(var i=0;i<pts.length-1;i++){
+    var a=pts[i],b=pts[i+1];
+    var p0=surf(a[0],a[1],dep),p1=surf(b[0],b[1],dep);
+    var p0b=surf(a[0],a[1]-w,dep),p1b=surf(b[0],b[1]-w,dep);
+    target.quad(p1,p0,p0b,p1b,col);
+  }
+}
+/* ① 颈部蕉叶纹：八片长尖叶，一仰一覆，中脉与斜脉用头浓勾 */
+for(var k=0;k<8;k++){
+  var th=-Math.PI+2*Math.PI*(k+0.5)/8;
+  var leaf=[[th-0.115,0.86],[th+0.115,0.86],[th+0.07,1.08],[th,1.32],[th-0.07,1.08]];
+  /* 蕉叶只用青料勾线留白，不填实——填实会看成一排灰山 */
+  stroke(inkG,[leaf[0],leaf[4],leaf[3],leaf[2],leaf[1]],0.030,0.010,C.blueMid);
+  stroke(inkG,[[th,0.88],[th,1.30]],0.032,0.010,C.ink2);  /* 中脉 */
+  for(var v=0;v<4;v++){
+    var yy=0.96+v*0.095,sgn=(v%2===0)?1:-1;
+    stroke(inkG,[[th,yy],[th+sgn*0.075,yy+0.055]],0.032,0.008,C.blueMid);
+  }
+}
+/* ② 口沿回纹：小方折一周，青料双弦之内 */
+(function(){var N=24;
+  for(var i=0;i<N;i++){
+    var t=-Math.PI+2*Math.PI*i/N,dt=2*Math.PI/N;
+    stroke(inkG,[[t,1.20],[t+dt*0.5,1.20],[t+dt*0.5,1.245],[t+dt,1.245]],0.030,0.012,C.ink2);
+  }})();
+/* ③ 肩部青花如意云肩：浅刻云头 + 内填卷草 */
+for(var k3=0;k3<8;k3++){
+  var th3=-Math.PI+2*Math.PI*k3/8+Math.PI/8;
+  var pts=[[th3-0.30,0.36],[th3-0.20,0.56],[th3-0.08,0.50],[th3,0.62],
+           [th3+0.08,0.50],[th3+0.20,0.56],[th3+0.30,0.36]];
+  /* 如意云头只勾线留白，内填一朵卷草；不填实才不会与画片远山混淆 */
+  for(var m=0;m<pts.length-1;m++)stroke(inkG,[pts[m],pts[m+1]],0.034,0.009,C.blueMid);
+  stroke(inkG,[[th3-0.09,0.40],[th3-0.03,0.49],[th3+0.03,0.43],[th3+0.09,0.52]],0.036,0.009,C.ink2);
+}
+/* ④ 肩下缠枝莲：波状茎绕器一周，八朵莲花、两侧卷叶 */
+(function(){
+  var stem=[];
+  for(var i=0;i<=96;i++){var t=-Math.PI+2*Math.PI*i/96;stem.push([t,0.46+0.075*Math.sin(8*t+0.6)]);}
+  stroke(inkG,stem,0.032,0.011,C.ink2);
+  for(var q=0;q<8;q++){
+    var tc=-Math.PI+2*Math.PI*(q+0.5)/8,yc=0.46+0.075*Math.sin(8*tc+0.6);
+    /* 六瓣莲花：小菱形绕心 */
+    for(var p=0;p<6;p++){
+      var a=2*Math.PI*p/6;
+      reliefPoly(decoG,[[tc,yc],[tc+0.055*Math.cos(a),yc+0.075*Math.sin(a)],
+                       [tc+0.085*Math.cos(a+0.28),yc+0.110*Math.sin(a+0.28)],
+                       [tc+0.055*Math.cos(a+0.56),yc+0.075*Math.sin(a+0.56)]],
+                0.036,C.bluePale);
+    }
+    /* 两侧卷叶 */
+    stroke(inkG,[[tc-0.11,yc],[tc-0.17,yc+0.06],[tc-0.22,yc+0.04]],0.034,0.009,C.blueMid);
+    stroke(inkG,[[tc+0.11,yc],[tc+0.17,yc-0.05],[tc+0.22,yc-0.03]],0.034,0.009,C.blueMid);
+  }
+})();
+/* ⑤ 胫部变形莲瓣：影淡／正淡相间，内填垂珠卷草 */
+for(var k2=0;k2<16;k2++){
+  var th2=-Math.PI+2*Math.PI*(k2+0.5)/16;
+  var pts2=[[th2-0.17,-1.62],[th2+0.17,-1.62],[th2+0.11,-1.84],[th2,-2.02],[th2-0.11,-1.84]];
+  reliefPoly(decoG,pts2,0.018,(k2%2===0)?C.lotus1:C.lotus2);
+  stroke(inkG,[pts2[0],pts2[4],pts2[3],pts2[2],pts2[1]],0.030,0.009,C.bluePale);
+  stroke(inkG,[[th2,-1.66],[th2,-1.92]],0.032,0.008,C.blueMid);
+  /* 垂珠：影淡，不勾壳 */
+  reliefPoly(decoG,[[th2-0.028,-1.74],[th2+0.028,-1.74],[th2,-1.82]],0.034,C.blueWash);
+}
+/* ⑥ 近足海水江崖：三道波涛 + 三座山石，青花典型收底 */
+(function(){
+  for(var w=0;w<3;w++){
+    var yy=-2.08-w*0.075,wave=[];
+    for(var i=0;i<=96;i++){var t=-Math.PI+2*Math.PI*i/96;
+      wave.push([t,yy+0.020*Math.sin(12*t+w*1.3)]);}
+    stroke(inkG,wave,0.030,0.014,(w===1)?C.blueMid:C.bluePale);
+  }
+  for(var s=0;s<3;s++){
+    var ts=-Math.PI+2*Math.PI*(s+0.5)/3;
+    reliefPoly(decoG,[[ts-0.16,-2.28],[ts-0.06,-2.10],[ts+0.02,-2.20],
+                      [ts+0.10,-2.04],[ts+0.20,-2.28]],0.032,C.qing2);
+  }
+})();
+
+/* ---------- 四幅环绕开光：中心角均分一圈 ---------- */
+var TH=[0,Math.PI/2,Math.PI,Math.PI*1.5];
+var HALF=0.66,YB=-1.50,YT=0.20,DEP=0.055;
+function panelMesh(thC){
+  var b=new B(),NX=10,NY=6;
+  for(var i=0;i<NX;i++)for(var q=0;q<NY;q++){
+    var t0=thC-HALF+2*HALF*i/NX,t1=thC-HALF+2*HALF*(i+1)/NX;
+    var y0=YB+(YT-YB)*q/NY,y1=YB+(YT-YB)*(q+1)/NY;
+    var p00=surf(t0,y0,DEP),p10=surf(t1,y0,DEP),p11=surf(t1,y1,DEP),p01=surf(t0,y1,DEP);
+    var u0=i/NX,u1=(i+1)/NX,v0=q/NY,v1=(q+1)/NY;
+    b.quad(p00,p10,p11,p01,[1,1,1],[[u0,v0],[u1,v0],[u1,v1],[u0,v1]]);
+  }
+  return b;
+}
+/* 每幅墨框（沿曲面） */
+function panelFrame(thC){
+  var L=thC-HALF,Rr=thC+HALF,N=18;
+  function hline(y,dep){for(var i=0;i<N;i++){
+    var t0=L+(Rr-L)*i/N,t1=L+(Rr-L)*(i+1)/N;
+    inkG.quad(surf(t0,y,dep),surf(t1,y,dep),surf(t1,y+0.022,dep),surf(t0,y+0.022,dep),C.ink);}}
+  function vline(th,dep){for(var i=0;i<N;i++){
+    var y0=YB+(YT-YB)*i/N,y1=YB+(YT-YB)*(i+1)/N;
+    inkG.quad(surf(th-0.022,y0,dep),surf(th,y0,dep),surf(th,y1,dep),surf(th-0.022,y1,dep),C.ink);}}
+  hline(YB,DEP+0.012);hline(YT,DEP+0.012);
+  vline(L,DEP+0.012);vline(Rr,DEP+0.012);
+  hline(YB-0.06,DEP+0.010);hline(YT+0.06,DEP+0.010);
+}
+for(var f=0;f<4;f++){panels.push(panelMesh(TH[f]));panelFrame(TH[f]);}
+
+/* 幅间青花卷草竖条：开光之外的「锦地」，把四幅连成一整卷 */
+for(var c=0;c<4;c++){
+  var mid=TH[c]+Math.PI/4,vine=[];
+  for(var q=0;q<=18;q++){
+    var yy=YB-0.04+(YT-YB+0.08)*q/18;
+    vine.push([mid+0.085*Math.sin(q*0.62+c),yy]);
+  }
+  stroke(inkG,vine,DEP+0.016,0.014,C.bluePale);       /* 正淡茎，不抢字 */
+  for(var l=0;l<5;l++){
+    var q2=2+l*3, yy2=vine[q2][1], tt=vine[q2][0], sg=(l%2===0)?1:-1;
+    stroke(inkG,[[tt,yy2],[tt+sg*0.055,yy2+0.045],[tt+sg*0.085,yy2+0.028]],
+           DEP+0.018,0.011,C.blueMid);
+    /* 小卷珠 */
+    reliefPoly(decoG,[[tt-sg*0.018,yy2+0.012],[tt+sg*0.018,yy2+0.012],
+                      [tt,yy2+0.040]],DEP+0.014,C.blueWash);
+  }
+}
+/* 无独立日轮：其二「立志」的日轮已画在贴图意象里，不再叠 3D 红饼压住字幅 */
+
+/* 无碑、无独立堆塑人物：诗与图案就是瓶身本身。
+   第四幅「青山」的线描背影画在贴图里（见 motif 'hill'），仍是纯背影、不画正脸。 */
+
+/* 瓶外云气 */
+cloudG.quad([-2.5,-1.90,1.0],[-1.1,-1.90,1.0],[-1.1,-1.90,1.7],[-2.5,-1.90,1.7],C.cloud);
+cloudG.quad([ 1.2,-2.10,0.9],[ 2.6,-2.10,0.9],[ 2.6,-2.10,1.6],[ 1.2,-2.10,1.6],C.cloud);
+cloudG.quad([-1.9,-2.30,-1.4],[-0.6,-2.30,-1.4],[-0.6,-2.30,-0.7],[-1.9,-2.30,-0.7],C.cloud);
+
+/* ---------- 上传 ---------- */
+function upload(b){
+  var o={n:b.p.length/3};
+  function arr(data,key){var x=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,x);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);o[key]=x;}
+  arr(b.p,'pos');arr(b.n,'nrm');arr(b.c,'col');arr(b.u,'uv');return o;
+}
+var G={solid:upload(solid),ink:upload(inkG),red:upload(redG),cloud:upload(cloudG),
+       deco:upload(decoG),panels:panels.map(upload)};
+
+/* ---------- 四幅真字贴图（canvas 生成，随换书重绘） ---------- */
+var TEX=[gl.createTexture(),gl.createTexture(),gl.createTexture(),gl.createTexture()];
+var F='"WenQuanYi Micro Hei","Noto Serif CJK SC",serif';
+
+/* 青料五色：头浓 / 正浓 / 二浓 / 正淡 / 影淡，另有苏麻离青铁锈斑 */
+var Q={deep:'#16336f',mid:'#2a5490',mid2:'#4c79ab',pale:'#85a9c9',wash:'#b8d0de',rust:'#0e2a5c'};
+function qfill(g,path,color){g.fillStyle=color;g.fill();}
+/* 海棠式开光：青花瓷常见的菱花画片轮廓 */
+function haitang(g,cx,cy,rx,ry){
+  g.beginPath();
+  g.moveTo(cx-rx,cy);
+  g.quadraticCurveTo(cx-rx*0.56,cy-ry*0.56,cx,cy-ry);
+  g.quadraticCurveTo(cx+rx*0.56,cy-ry*0.56,cx+rx,cy);
+  g.quadraticCurveTo(cx+rx*0.56,cy+ry*0.56,cx,cy+ry);
+  g.quadraticCurveTo(cx-rx*0.56,cy+ry*0.56,cx-rx,cy);
+  g.closePath();
+}
+function rust(g,cx,cy,r,n){
+  g.fillStyle=Q.rust;
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2,d=Math.random()*r;
+    g.beginPath();g.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,0.7+Math.random()*1.4,0,Math.PI*2);g.fill();
+  }
+}
+/* 远山分水：影淡铺底 → 二浓勾脊 → 头浓点皴 */
+function qmount(g,ox,oy,s){
+  /* 最远一层：影淡，几乎化入釉地 */
+  var far=[[-190,10,-120,-40,-50,6],[-60,6,10,-52,80,4],[40,8,120,-36,195,10]];
+  for(var f=0;f<far.length;f++){
+    var b=far[f];
+    g.beginPath();g.moveTo(ox+b[0]*s,oy+40*s);g.lineTo(ox+b[1]*s,oy+b[2]*s);
+    g.lineTo(ox+b[3]*s,oy+b[4]*s);g.lineTo(ox+b[5]*s,oy+40*s);g.closePath();
+    g.fillStyle=Q.wash;g.fill();
+  }
+  /* 主峰三层分水 */
+  var peaks=[[-120,-18,-64,-76,-16,-28],[-52,-24,4,-92,58,-16],[30,-18,86,-68,140,-14]];
+  for(var p=0;p<peaks.length;p++){
+    var a=peaks[p];
+    g.beginPath();g.moveTo(ox+a[0]*s,oy+22*s);g.lineTo(ox+a[1]*s,oy+a[2]*s);
+    g.lineTo(ox+a[3]*s,oy+a[4]*s);g.lineTo(ox+a[5]*s,oy+22*s);g.closePath();
+    g.fillStyle=(p===1)?Q.pale:Q.mid2;g.fill();
+    g.strokeStyle=(p===1)?Q.deep:Q.mid;g.lineWidth=2.2*s;g.stroke();
+    /* 披麻皴：顺峰势三道头浓细线 */
+    g.strokeStyle=Q.deep;g.lineWidth=1.3*s;
+    for(var c=0;c<3;c++){
+      var fx=ox+a[2]*s+(c-1)*12*s,fy=oy+a[3]*s+18*s;
+      g.beginPath();g.moveTo(fx,fy);g.quadraticCurveTo(fx+6*s,fy+14*s,fx+2*s,fy+30*s);g.stroke();
+    }
+    /* 点苔 */
+    g.fillStyle=Q.rust;
+    for(var m=0;m<5;m++){
+      g.beginPath();g.arc(ox+a[2]*s+(m-2)*9*s,oy+a[3]*s+10*s+(m%2)*5*s,1.7*s,0,Math.PI*2);g.fill();
+    }
+  }
+  /* 云气两道：留白横带，青花山水常用 */
+  g.strokeStyle=Q.pale;g.lineWidth=2.2;
+  for(var cl=0;cl<2;cl++){
+    var cy3=oy-6*s+cl*16*s;
+    g.beginPath();
+    for(var xx=-190;xx<=190;xx+=16)g.quadraticCurveTo(xx+8,cy3-7*Math.sin(xx*0.03+cl),xx+16,cy3);
+    g.stroke();
+  }
+}
+/* 青花画片：诗与画同处一幅，画在上、诗在下 */
+function motif(g,kind,cx,cy){
+  g.save();g.translate(cx,cy);g.lineCap='round';g.lineJoin='round';
+  var S=1.0;
+  /* 开光淡染地 */
+  haitang(g,0,0,182,116);
+  g.fillStyle='#f7faf8';g.fill();
+  g.save();haitang(g,0,0,182,116);g.clip();
+  g.scale(0.88,0.88);   /* 画片收进四尖之内，不把主体裁掉 */
+
+  if(kind==='mount'||kind==='hill'||kind==='path'){
+    /* 远山三层分水 */
+    qmount(g,0,10,0.95);
+    /* 近坡淡染 */
+    g.beginPath();g.moveTo(-190,74);g.quadraticCurveTo(-60,50,0,66);
+    g.quadraticCurveTo(80,48,190,72);g.lineTo(190,120);g.lineTo(-190,120);g.closePath();
+    qfill(g,null,Q.wash);
+    g.strokeStyle=Q.mid2;g.lineWidth=2;g.beginPath();
+    g.moveTo(-190,74);g.quadraticCurveTo(-60,50,0,66);g.quadraticCurveTo(80,48,190,72);g.stroke();
+    if(kind==='mount'||kind==='path'){
+      /* 一道小径：出乡关 */
+      g.strokeStyle=Q.mid;g.lineWidth=3.4;g.beginPath();
+      g.moveTo(28,112);g.quadraticCurveTo(-10,84,18,64);g.quadraticCurveTo(38,50,22,36);g.stroke();
+      g.strokeStyle=Q.pale;g.lineWidth=1.6;g.beginPath();
+      g.moveTo(38,112);g.quadraticCurveTo(2,86,30,64);g.stroke();
+    }
+    if(kind==='path'){
+      /* 桑梓：两株故乡树，青花夹叶 */
+      for(var t=0;t<2;t++){
+        var tx=-108+t*46;
+        g.strokeStyle=Q.deep;g.lineWidth=3.6;g.beginPath();g.moveTo(tx,108);g.lineTo(tx,34);g.stroke();
+        for(var l=0;l<7;l++){
+          var ly=40+l*10,sg=(l%2===0)?1:-1;
+          g.fillStyle=(l%2===0)?Q.mid:Q.pale;
+          g.beginPath();g.ellipse(tx+sg*(9+l*1.2),ly,10-l*0.5,4.5,sg*0.4,0,Math.PI*2);g.fill();
+        }
+      }
+    }
+    if(kind==='hill'){
+      /* 青山下斗笠背影：只有后脑与肩背，不画五官 */
+      g.fillStyle=Q.mid;
+      g.beginPath();g.moveTo(-16,110);g.quadraticCurveTo(-22,72,-16,58);
+      g.lineTo(16,58);g.quadraticCurveTo(22,72,16,110);g.closePath();g.fill();
+      g.beginPath();g.arc(0,50,12,Math.PI,0);g.fillStyle=Q.deep;g.fill();
+      g.beginPath();g.moveTo(-34,58);g.quadraticCurveTo(0,36,34,58);g.closePath();g.fillStyle=Q.pale;g.fill();
+      g.strokeStyle=Q.deep;g.lineWidth=3;g.beginPath();g.moveTo(-40,59);g.lineTo(40,59);g.stroke();
+    }
+  }else if(kind==='sun'){
+    /* 青云托日：青花不设朱红，日轮用留白＋淡染，云涛分水 */
+    g.beginPath();g.arc(34,-30,40,0,Math.PI*2);qfill(g,null,Q.wash);
+    g.strokeStyle=Q.mid2;g.lineWidth=2.6;g.stroke();
+    for(var c=0;c<4;c++){
+      var cy2=8+c*20;
+      g.beginPath();g.moveTo(-190,cy2);
+      for(var x=-180;x<=190;x+=18)g.quadraticCurveTo(x+9,cy2-12*Math.sin((x+c*30)*0.045),x+18,cy2);
+      g.lineTo(190,cy2+16);g.lineTo(-190,cy2+16);g.closePath();
+      qfill(g,null,(c%2===0)?Q.pale:Q.wash);
+      g.strokeStyle=Q.mid2;g.lineWidth=1.6;g.stroke();
+    }
+    rust(g,34,-30,30,10);
+  }else if(kind==='tea'){
+    /* 案头清供：茶盏、酒壶、卷册、笔架 */
+    g.fillStyle=Q.wash;g.strokeStyle=Q.deep;g.lineWidth=2.8;
+    g.beginPath();g.moveTo(-118,34);g.lineTo(-118,72);g.quadraticCurveTo(-86,94,-54,72);
+    g.lineTo(-54,34);g.closePath();g.fill();g.stroke();
+    g.beginPath();g.moveTo(-124,34);g.lineTo(-48,34);g.stroke();
+    g.fillStyle=Q.pale;g.beginPath();g.ellipse(-86,34,38,9,0,0,Math.PI*2);g.fill();g.stroke();
+    for(var v=0;v<3;v++){g.strokeStyle=Q.mid2;g.lineWidth=2;g.beginPath();
+      g.moveTo(-100+v*14,26);g.quadraticCurveTo(-96+v*14,10,-90+v*14,4);g.stroke();}
+    /* 酒壶 */
+    g.fillStyle=Q.wash;g.strokeStyle=Q.deep;g.lineWidth=2.8;
+    g.beginPath();g.moveTo(50,24);g.quadraticCurveTo(30,46,36,84);
+    g.quadraticCurveTo(78,100,116,84);g.quadraticCurveTo(122,46,102,24);g.closePath();g.fill();g.stroke();
+    g.beginPath();g.moveTo(110,40);g.quadraticCurveTo(140,44,132,72);g.stroke();
+    g.fillStyle=Q.mid;g.beginPath();g.ellipse(76,24,26,8,0,0,Math.PI*2);g.fill();g.stroke();
+    g.beginPath();g.arc(76,12,7,0,Math.PI*2);g.fill();
+    rust(g,72,60,20,9);
+    /* 卷册 */
+    g.fillStyle=Q.pale;g.strokeStyle=Q.mid;g.lineWidth=2;
+    g.fillRect(-30,84,84,16);g.strokeRect(-30,84,84,16);
+  }else if(kind==='bird'){
+    /* 燕莺与竹枝：青花花鸟 */
+    g.strokeStyle=Q.deep;g.lineWidth=3.4;g.beginPath();g.moveTo(-140,112);g.lineTo(-128,-30);g.stroke();
+    for(var b=0;b<5;b++){
+      var by=-10+b*24,sg=(b%2===0)?1:-1;
+      g.fillStyle=(b%2===0)?Q.mid:Q.pale;
+      g.beginPath();g.ellipse(-128+sg*26,by,24,7,sg*0.5,0,Math.PI*2);g.fill();
+      g.strokeStyle=Q.mid2;g.lineWidth=1.5;g.stroke();
+    }
+    /* 双燕：剪尾 */
+    function bird(bx,byy,sc,col){
+      g.save();g.translate(bx,byy);g.scale(sc,sc);g.fillStyle=col;g.strokeStyle=Q.deep;g.lineWidth=2;
+      g.beginPath();g.moveTo(-26,0);g.quadraticCurveTo(-8,-20,10,-6);
+      g.quadraticCurveTo(28,-18,40,2);g.quadraticCurveTo(20,6,8,14);
+      g.lineTo(-2,30);g.lineTo(-10,14);g.quadraticCurveTo(-20,10,-26,0);g.closePath();g.fill();g.stroke();
+      g.restore();
+    }
+    bird(24,-36,1.0,Q.mid);bird(96,18,0.72,Q.pale);
+    rust(g,24,-36,16,6);
+  }else if(kind==='lotus'){
+    /* 半池红菡萏、一架白荼蘼：青花以浓淡代红白 */
+    g.strokeStyle=Q.mid2;g.lineWidth=2;
+    for(var w=0;w<4;w++){g.beginPath();g.moveTo(-190,76+w*12);
+      for(var xx=-180;xx<=190;xx+=20)g.quadraticCurveTo(xx+10,76+w*12-6,xx+20,76+w*12);
+      g.stroke();}
+    /* 荷叶分水 */
+    for(var h=0;h<3;h++){
+      var hx=-110+h*96,hy=52-(h%2)*8;
+      g.fillStyle=(h===1)?Q.mid2:Q.pale;
+      g.beginPath();g.ellipse(hx,hy,40,17,-0.2,0,Math.PI*2);g.fill();
+      g.strokeStyle=Q.deep;g.lineWidth=2;g.stroke();
+      g.strokeStyle=Q.mid;g.lineWidth=2;g.beginPath();g.moveTo(hx,hy+16);g.lineTo(hx,96);g.stroke();
+    }
+    /* 荷花：留白瓣＋头浓蕊 */
+    g.fillStyle='#f7faf8';g.strokeStyle=Q.deep;g.lineWidth=2.2;
+    for(var p2=0;p2<6;p2++){
+      var a2=Math.PI+p2*Math.PI/3;
+      g.beginPath();g.ellipse(10+Math.cos(a2)*17,16+Math.sin(a2)*17,12,20,a2+Math.PI/2,0,Math.PI*2);
+      g.fill();g.stroke();
+    }
+    g.fillStyle=Q.deep;g.beginPath();g.arc(10,16,7,0,Math.PI*2);g.fill();
+    /* 荼蘼架 */
+    g.strokeStyle=Q.mid;g.lineWidth=3;
+    g.beginPath();g.moveTo(96,112);g.lineTo(96,-20);g.moveTo(160,112);g.lineTo(160,-20);
+    g.moveTo(88,-20);g.lineTo(168,-20);g.stroke();
+    for(var f2=0;f2<9;f2++){
+      g.fillStyle=(f2%2===0)?Q.wash:Q.pale;
+      g.beginPath();g.arc(100+(f2%3)*26,-14+Math.floor(f2/3)*18,6,0,Math.PI*2);g.fill();
+    }
+  }else if(kind==='rain'){
+    /* 秋风春雨、一犁知时：田垄＋雨丝＋犁 */
+    g.strokeStyle=Q.pale;g.lineWidth=2;
+    for(var r=0;r<5;r++){
+      g.beginPath();g.moveTo(-190,72+r*12);g.quadraticCurveTo(0,58+r*12,190,72+r*12);g.stroke();
+    }
+    g.strokeStyle=Q.mid2;g.lineWidth=1.8;
+    for(var d=0;d<13;d++){
+      var dx=-170+d*28;
+      g.beginPath();g.moveTo(dx,-56);g.lineTo(dx-12,32+((d%3)*8));g.stroke();
+    }
+    /* 云气 */
+    g.fillStyle=Q.wash;
+    for(var cc=0;cc<3;cc++){
+      g.beginPath();g.ellipse(-100+cc*100,-62,54,18,0,0,Math.PI*2);g.fill();
+      g.strokeStyle=Q.mid2;g.lineWidth=2;g.stroke();
+    }
+    /* 犁 */
+    g.strokeStyle=Q.deep;g.lineWidth=3.6;
+    g.beginPath();g.moveTo(-40,104);g.lineTo(26,56);g.lineTo(64,56);g.stroke();
+    g.beginPath();g.moveTo(26,56);g.lineTo(10,96);g.lineTo(-6,104);g.stroke();
+    rust(g,0,80,20,8);
+  }
+  g.restore();  /* 解 clip */
+  /* 海棠开光青花双线 */
+  haitang(g,0,0,182,116);g.strokeStyle=Q.mid;g.lineWidth=4;g.stroke();
+  haitang(g,0,0,174,108);g.strokeStyle=Q.pale;g.lineWidth=1.6;g.stroke();
+  /* 四角小卷草 */
+  for(var q=0;q<4;q++){
+    var ax=(q%2===0?-1:1)*166,ay=(q<2?-1:1)*100;
+    g.strokeStyle=Q.mid2;g.lineWidth=2;g.beginPath();
+    g.moveTo(ax,ay);g.quadraticCurveTo(ax-(q%2===0?-1:1)*14,ay-(q<2?-1:1)*10,
+      ax-(q%2===0?-1:1)*22,ay);g.stroke();
+  }
+  g.restore();
+}
+function makePanel(k){
+  var B=BOOKS[book],cv=document.createElement('canvas');cv.width=512;cv.height=768;
+  var g=cv.getContext('2d');
+  /* 冷白釉地 + 细颗粒 */
+  g.fillStyle='#f7faf8';g.fillRect(0,0,512,768);
+  for(var i=0;i<4200;i++){g.fillStyle='rgba(40,80,130,'+(Math.random()*0.045)+')';
+    g.fillRect(Math.random()*512,Math.random()*768,1,1);}
+  /* 青花双线框（不再是朱红） */
+  g.strokeStyle=Q.mid;g.lineWidth=8;g.strokeRect(15,15,482,738);
+  g.strokeStyle=Q.pale;g.lineWidth=1.8;g.strokeRect(27,27,458,714);
+  /* 题头：青花小字 + 两侧回纹 */
+  g.fillStyle=Q.deep;g.font='20px '+F;g.textAlign='center';g.textBaseline='middle';
+  g.fillText(B.marks[k]+' · '+B.names[k],256,56);
+  g.strokeStyle=Q.mid2;g.lineWidth=1.6;
+  for(var h=0;h<5;h++){
+    var hx=54+h*18;
+    g.beginPath();g.moveTo(hx,56);g.lineTo(hx+9,56);g.lineTo(hx+9,48);g.lineTo(hx+16,48);g.stroke();
+    g.beginPath();g.moveTo(458-hx,56);g.lineTo(449-hx,56);g.lineTo(449-hx,48);g.lineTo(442-hx,48);g.stroke();
+  }
+  /* 画片：诗与画同幅 */
+  motif(g,B.motif[k],256,206);
+  /* 回纹隔带：画下诗上分开 */
+  g.strokeStyle=Q.mid2;g.lineWidth=2;
+  g.beginPath();g.moveTo(44,346);g.lineTo(468,346);g.stroke();
+  for(var z=0;z<12;z++){
+    var zx=48+z*35;
+    g.beginPath();g.moveTo(zx,346);g.lineTo(zx,354);g.lineTo(zx+16,354);g.lineTo(zx+16,346);g.stroke();
+  }
+  /* 竖排诗句：钴蓝真字，右起第一句 */
+  var L=B.lines[k];
+  g.fillStyle=Q.deep;g.textAlign='center';g.textBaseline='middle';
+  var cols=[344,196];
+  for(var c=0;c<L.length;c++){
+    var s=L[c],n=s.length,fs=(n>=7)?48:(n>=5?54:60),step=Math.min(82,330/Math.max(n,1));
+    g.font=fs+'px '+F;
+    for(var q=0;q<n;q++)g.fillText(s[q],cols[c],394+q*step);
+  }
+  /* 左侧小注：正淡 */
+  g.fillStyle=Q.mid2;g.font='16px '+F;
+  var note=(book===0?'卷一 · 改诗赠父亲':'上平四支 · 第010课');
+  for(var q2=0;q2<note.length;q2++)g.fillText(note[q2],62,400+q2*24);
+  /* 单句书时补一列淡青料题跋，与右列诗句相望，留白不空 */
+  if(L.length===1){
+    g.fillStyle=Q.pale;g.font='20px '+F;
+    var tb='润泽说道可道';
+    for(var t2=0;t2<tb.length;t2++)g.fillText(tb[t2],146,414+t2*30);
+  }
+  /* 青花方章 + 一枚极小矾红印（全书血脉，仿青花加矾红点彩） */
+  g.fillStyle=Q.mid;g.fillRect(410,668,52,52);
+  g.fillStyle='#f7faf8';g.font='24px '+F;g.fillText(['一','二','三','四'][k],436,694);
+  g.fillStyle='#b33b2e';g.fillRect(56,690,22,22);
+  g.fillStyle='#fff8ec';g.font='11px '+F;g.fillText('润',67,701);
+  return cv;
+}
+function uploadTextures(){
+  for(var k=0;k<4;k++){
+    var cv=makePanel(k);
+    gl.bindTexture(gl.TEXTURE_2D,TEX[k]);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  }
+}
+uploadTextures();
+
+/* ---------- 矩阵 ---------- */
+function perspective(fovy,asp,near,far){
+  var f=1/Math.tan(fovy/2),nf=1/(near-far);
+  return new Float32Array([f/asp,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0]);
+}
+function lookAt(eye,ctr,up){
+  var z=[eye[0]-ctr[0],eye[1]-ctr[1],eye[2]-ctr[2]];
+  var l=Math.sqrt(z[0]*z[0]+z[1]*z[1]+z[2]*z[2]);z=[z[0]/l,z[1]/l,z[2]/l];
+  var x=[up[1]*z[2]-up[2]*z[1],up[2]*z[0]-up[0]*z[2],up[0]*z[1]-up[1]*z[0]];
+  l=Math.sqrt(x[0]*x[0]+x[1]*x[1]+x[2]*x[2]);x=[x[0]/l,x[1]/l,x[2]/l];
+  var y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+  return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,
+    -(x[0]*eye[0]+x[1]*eye[1]+x[2]*eye[2]),-(y[0]*eye[0]+y[1]*eye[1]+y[2]*eye[2]),
+    -(z[0]*eye[0]+z[1]*eye[1]+z[2]*eye[2]),1]);
+}
+function mul(a,b){var o=new Float32Array(16);
+  for(var c=0;c<4;c++)for(var r=0;r<4;r++){var s=0;for(var k=0;k<4;k++)s+=a[r+4*k]*b[k+4*c];o[r+4*c]=s;}return o;}
+
+/* ---------- 游目状态机 ---------- */
+var DEF_R=(innerWidth<760)?9.4:6.6;
+var S={day:1,dayT:1,outline:true,spin:true,yaw:0,pitch:0.06,radius:DEF_R,
+       dragging:false,lastX:0,lastY:0,
+       gaze:true,hold:2.0,moving:false,target:0,cur:0};
+function wrap(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;}
+function frontK(){
+  /* 正对视野的角度 = -yaw（模 2π），找最近幅 */
+  var front=wrap(-S.yaw),best=0,bd=9;
+  for(var k=0;k<4;k++){var d=Math.abs(wrap(front-TH[k]));if(d<bd){bd=d;best=k;}}
+  return best;
+}
+var gazeBadge=document.getElementById('gazeBadge');
+function markCur(k){
+  S.cur=k;
+  var B=BOOKS[book];
+  gazeBadge.innerHTML='游目 · '+B.marks[k]+'<small>'+B.names[k]+'</small>';
+  var lns=document.querySelectorAll('#body .ln');
+  for(var i=0;i<lns.length;i++)lns[i].className=(i===k?'ln cur':'ln');
+}
+refreshPanel();          /* 此时 S / gazeBadge 均已就绪 */
+markCur(frontK());
+function nearestTarget(k){
+  var base=-TH[k],d=wrap(base-S.yaw);
+  return S.yaw+d;
+}
+function goTo(k){
+  k=((k%4)+4)%4;
+  S.gaze=false;syncGazeBtn();
+  S.moving=true;S.target=nearestTarget(k);
+  markCur(k);
+}
+function syncGazeBtn(){
+  var b=document.getElementById('bGaze');
+  b.innerHTML='游目 · <span class="v">'+(S.gaze?'ON':'OFF')+'</span>';
+  b.className=S.gaze?'btn on':'btn';
+}
+document.getElementById('bGaze').addEventListener('click',function(){
+  S.gaze=!S.gaze;
+  if(S.gaze){S.moving=false;S.hold=0.8;}
+  syncGazeBtn();
+});
+document.getElementById('bPrev').addEventListener('click',function(){goTo(frontK()-1);});
+document.getElementById('bNext').addEventListener('click',function(){goTo(frontK()+1);});
+document.getElementById('bBook').addEventListener('click',function(){
+  book=(book+1)%BOOKS.length;
+  document.getElementById('bBook').innerHTML='换书 · <span class="v">'+(book===0?'四支':'毛诗')+'</span>';
+  uploadTextures();refreshPanel();
+});
+function zoom(f){S.radius=Math.max(2.2,Math.min(16,S.radius*f));}
+function fit(){S.yaw=0;S.pitch=0.06;S.radius=DEF_R;S.gaze=true;S.moving=false;S.hold=0.8;syncGazeBtn();markCur(0);}
+document.getElementById('bZoomIn').addEventListener('click',function(){zoom(0.80);});
+document.getElementById('bZoomOut').addEventListener('click',function(){zoom(1.25);});
+document.getElementById('bFit').addEventListener('click',fit);
+canvas.addEventListener('dblclick',function(){zoom(S.radius>DEF_R*0.72?0.55:1.82);});
+
+window.addEventListener('keydown',function(e){
+  var k=e.key.toLowerCase();
+  if(k==='1'||k==='2'||k==='3'||k==='4')goTo(parseInt(k,10)-1);
+  else if(k==='b')document.getElementById('bBook').click();
+  else if(k==='g')document.getElementById('bGaze').click();
+  else if(k==='arrowleft')goTo(frontK()-1);
+  else if(k==='arrowright')goTo(frontK()+1);
+  else if(k==='p'||k==='escape')setPanel(!PANEL.hidden);
+  else if(k==='+'||k==='=')zoom(0.80);
+  else if(k==='-'||k==='_')zoom(1.25);
+  else if(k==='f')fit();
+  else if(k==='d'){S.dayT=S.dayT>0.5?0:1;}
+  else if(k==='o'){S.outline=!S.outline;}
+  else if(e.code==='Space'||k===' '){e.preventDefault();S.spin=!S.spin;S.gaze=false;syncGazeBtn();}
+});
+canvas.addEventListener('pointerdown',function(e){S.dragging=true;S.lastX=e.clientX;S.lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',function(e){
+  if(!S.dragging)return;
+  S.yaw+=(e.clientX-S.lastX)*0.006;
+  S.pitch=Math.max(-0.42,Math.min(0.48,S.pitch+(e.clientY-S.lastY)*0.004));
+  S.lastX=e.clientX;S.lastY=e.clientY;
+  if(S.gaze){S.gaze=false;S.moving=false;syncGazeBtn();}
+});
+canvas.addEventListener('pointerup',function(){S.dragging=false;});
+canvas.addEventListener('pointercancel',function(){S.dragging=false;});
+canvas.addEventListener('wheel',function(e){e.preventDefault();
+  S.radius=Math.max(2.2,Math.min(16,S.radius+e.deltaY*0.006));},{passive:false});
+
+/* ---------- 绘制 ---------- */
+function bindB(o){
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.pos);gl.vertexAttribPointer(A.pos,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(A.pos);
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.nrm);gl.vertexAttribPointer(A.nrm,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(A.nrm);
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.col);gl.vertexAttribPointer(A.col,3,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(A.col);
+  gl.bindBuffer(gl.ARRAY_BUFFER,o.uv); gl.vertexAttribPointer(A.uv,2,gl.FLOAT,false,0,0); gl.enableVertexAttribArray(A.uv);
+}
+function drawB(o,m){
+  gl.uniform1f(U.uIsOutline,m.isOutline||0);gl.uniform1f(U.uOutline,m.outlineAmt||0);
+  gl.uniform1f(U.uUseTex,m.useTex||0);gl.uniform1f(U.uCloud,m.cloud||0);
+  gl.uniform1f(U.uRed,m.red||0);gl.uniform1f(U.uInk,m.ink||0);
+  gl.uniform1f(U.uCur,m.cur===undefined?1:m.cur);
+  gl.uniform1f(U.uDeco,m.deco||0);
+  bindB(o);gl.drawArrays(gl.TRIANGLES,0,o.n);
+}
+function resize(){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  gl.viewport(0,0,canvas.width,canvas.height);
+}
+window.addEventListener('resize',resize);resize();
+var M_PLAIN={isOutline:0,outlineAmt:0,useTex:0,cloud:0,red:0,ink:0,cur:1};
+var M_OUT={isOutline:1,outlineAmt:0.016,useTex:0,cloud:0,red:0,ink:0,cur:1};
+
+var last=performance.now();
+function frame(now){
+  var dt=Math.min(0.25,(now-last)/1000);last=now;   /* 按真实秒，低帧率下游目节奏不拖慢 */
+  S.day+=(S.dayT-S.day)*Math.min(1,dt*3.2);
+
+  /* 游目：一段一停，缓动转 90° 到下一幅 */
+  if(S.moving){
+    var d=wrap(S.target-S.yaw),step=1.75*dt;   /* 固定角速度，约 0.9 秒转 90° */
+    if(Math.abs(d)<=step){S.yaw=S.target;S.moving=false;S.hold=2.0;}
+    else S.yaw+=(d>0?step:-step);
+  }else if(S.gaze&&!S.dragging){
+    S.hold-=dt;
+    if(S.hold<=0){var k=(frontK()+1)%4;S.target=nearestTarget(k);S.moving=true;markCur(k);}
+  }else if(!S.gaze&&S.spin&&!S.dragging){
+    S.yaw+=dt*0.16;
+  }
+  /* 手动视角时实时高亮正对一幅 */
+  if(!S.gaze&&!S.moving){var fk=frontK();if(fk!==S.cur)markCur(fk);}
+  resize();
+
+  for(var ai=0;ai<8;ai++)gl.disableVertexAttribArray(ai);
+  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
+  gl.useProgram(bgP);
+  gl.bindBuffer(gl.ARRAY_BUFFER,bgBuf);
+  gl.vertexAttribPointer(bgLoc.aP,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(bgLoc.aP);
+  gl.uniform1f(bgLoc.uDay,S.day);gl.uniform1f(bgLoc.uAspect,canvas.width/canvas.height);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+
+  gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+  gl.useProgram(mainP);
+  var eye=[0,0.30,S.radius];
+  var VP=mul(perspective(0.82,canvas.width/canvas.height,0.1,100),lookAt(eye,[0,-0.28,0],[0,1,0]));
+  gl.uniformMatrix4fv(U.uVP,false,VP);
+  gl.uniform1f(U.uRotY,S.yaw);gl.uniform1f(U.uRotX,S.pitch);
+  gl.uniform1f(U.uDay,S.day);
+  gl.uniform3f(U.uLightDir,0.5-0.9*(1-S.day),0.85,0.4-0.9*(1-S.day));
+  gl.uniform3f(U.uLightCol,0.93+0.07*S.day,0.96+0.04*S.day,1.00);
+  gl.uniform1f(U.uAmbient,0.17+0.07*S.day);
+
+  if(S.outline){
+    /* 反向壳只勾器形轮廓；青料线若也被 0.016 壳包一遍会粗成黑带 */
+    gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);
+    drawB(G.solid,M_OUT);
+  }
+  gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
+  drawB(G.solid,M_PLAIN);
+  drawB(G.deco,{isOutline:0,outlineAmt:0,useTex:0,cloud:0,red:0,ink:0,cur:1,deco:1});
+  drawB(G.ink,{isOutline:0,outlineAmt:0,useTex:0,cloud:0,red:0,ink:1,cur:1});
+  drawB(G.red,{isOutline:0,outlineAmt:0,useTex:0,cloud:0,red:1,ink:0,cur:1});
+
+  /* 四幅曲面文字：双面，非当前幅压暗 0.82 */
+  gl.disable(gl.CULL_FACE);
+  gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uTex,0);
+  for(var p=0;p<4;p++){
+    gl.bindTexture(gl.TEXTURE_2D,TEX[p]);
+    drawB(G.panels[p],{isOutline:0,outlineAmt:0,useTex:1,cloud:0,red:0,ink:0,
+                       cur:(p===frontK()?1:0)});
+  }
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.depthMask(false);
+  drawB(G.cloud,{isOutline:0,outlineAmt:0,useTex:0,cloud:1,red:0,ink:0,cur:1});
+  gl.depthMask(true);gl.disable(gl.BLEND);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__AETHER_READY__=true;
+window.__AETHER_STATE__=S;
+window.__AETHER_FRONT__=function(){return frontK();};
+window.__AETHER_BOOK__=function(){return book;};
+})();
+</script>
+</body>
+</html>
