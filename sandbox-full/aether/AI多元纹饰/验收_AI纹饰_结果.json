@@ -1,0 +1,110 @@
+{
+  "desktop": {
+    "ready": "boolean",
+    "glError": 0,
+    "forms": 9,
+    "verts": 66360,
+    "texReady": true,
+    "vols": [
+      [
+        0,
+        true
+      ],
+      [
+        1,
+        true
+      ],
+      [
+        2,
+        true
+      ],
+      [
+        3,
+        true
+      ],
+      [
+        4,
+        true
+      ],
+      [
+        5,
+        true
+      ]
+    ],
+    "states": 4,
+    "seams": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "errs": [],
+    "audit": "25/25",
+    "modes": [
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        1,
+        1,
+        true
+      ],
+      [
+        2,
+        2,
+        true
+      ],
+      [
+        3,
+        3,
+        true
+      ]
+    ],
+    "gridLabels": 9,
+    "tri": true,
+    "jpgChars": 1039799
+  },
+  "mobile": {
+    "ready": "boolean",
+    "glError": 0,
+    "forms": 9,
+    "verts": 66360,
+    "texReady": true,
+    "vols": 6,
+    "states": 4,
+    "seams": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "errs": [],
+    "audit": "25/25",
+    "barOverflow": false
+  },
+  "reduced": {
+    "ready": "boolean",
+    "glError": 0,
+    "forms": 9,
+    "verts": 66360,
+    "texReady": true,
+    "vols": 6,
+    "states": 4,
+    "seams": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "errs": [],
+    "spin": false
+  }
+}

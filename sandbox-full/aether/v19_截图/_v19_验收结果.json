@@ -1,0 +1,455 @@
+{
+  "原胚形制谱": {
+    "NF": 21,
+    "forms": 21,
+    "verts": 137154,
+    "cols": 5,
+    "rows": 5,
+    "groups": [
+      "瓷 · 圆器",
+      "瓷 · 棱器",
+      "青铜 · 礼器",
+      "瓷 · 拼体"
+    ],
+    "atlas": 5,
+    "facets": 4,
+    "glError": 0,
+    "errs": [],
+    "audit": "16/16",
+    "formListItems": 21,
+    "gridLabels": 21,
+    "key0": 9,
+    "keyNext": 10,
+    "lastForm": 18,
+    "dingName": "圆鼎",
+    "newForms": [
+      {
+        "idx": 9,
+        "id": "yuhuchun",
+        "name": "玉壶春瓶",
+        "group": "瓷 · 圆器",
+        "hw": 1.672,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 599
+      },
+      {
+        "idx": 10,
+        "id": "guanyin",
+        "name": "观音瓶",
+        "group": "瓷 · 圆器",
+        "hw": 1.98,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 11,
+        "id": "bangchui",
+        "name": "棒槌瓶",
+        "group": "瓷 · 圆器",
+        "hw": 2.18,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 12,
+        "id": "fengwei",
+        "name": "凤尾瓶",
+        "group": "瓷 · 圆器",
+        "hw": 2.06,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 13,
+        "id": "shangping",
+        "name": "赏瓶",
+        "group": "瓷 · 圆器",
+        "hw": 1.94,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 14,
+        "id": "jiangjun",
+        "name": "将军罐",
+        "group": "瓷 · 圆器",
+        "hw": 1.52,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 15,
+        "id": "congshi",
+        "name": "琮式瓶",
+        "group": "瓷 · 棱器",
+        "hw": 1.76,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 596
+      },
+      {
+        "idx": 16,
+        "id": "qinggutonggu",
+        "name": "青铜觚",
+        "group": "青铜 · 礼器",
+        "hw": 2.24,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 600
+      },
+      {
+        "idx": 17,
+        "id": "guaner",
+        "name": "贯耳瓶",
+        "group": "瓷 · 拼体",
+        "hw": 1.96,
+        "parts": 3,
+        "glError": 0,
+        "objKB": 623
+      },
+      {
+        "idx": 18,
+        "id": "baoyue",
+        "name": "抱月瓶",
+        "group": "瓷 · 拼体",
+        "hw": 1.48,
+        "parts": 7,
+        "glError": 0,
+        "objKB": 389
+      },
+      {
+        "idx": 19,
+        "id": "qingjue",
+        "name": "青铜爵",
+        "group": "青铜 · 礼器",
+        "hw": 1.42,
+        "parts": 9,
+        "glError": 0,
+        "objKB": 271
+      },
+      {
+        "idx": 20,
+        "id": "yuanding",
+        "name": "圆鼎",
+        "group": "青铜 · 礼器",
+        "hw": 1.35,
+        "parts": 8,
+        "glError": 0,
+        "objKB": 181
+      }
+    ],
+    "mobile": {
+      "audit": "16/16",
+      "barOverflow": false,
+      "errs": []
+    }
+  },
+  "通体线稿谱": {
+    "NF": 21,
+    "forms": 21,
+    "verts": 137154,
+    "cols": 5,
+    "rows": 5,
+    "groups": [
+      "瓷 · 圆器",
+      "瓷 · 棱器",
+      "青铜 · 礼器",
+      "瓷 · 拼体"
+    ],
+    "atlas": 5,
+    "facets": 4,
+    "glError": 0,
+    "errs": [],
+    "audit": "25/25",
+    "formListItems": 21,
+    "gridLabels": 21,
+    "key0": 9,
+    "keyNext": 10,
+    "lastForm": 18,
+    "dingName": "圆鼎",
+    "newForms": [
+      {
+        "idx": 9,
+        "id": "yuhuchun",
+        "name": "玉壶春瓶",
+        "group": "瓷 · 圆器",
+        "hw": 1.672,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 599
+      },
+      {
+        "idx": 10,
+        "id": "guanyin",
+        "name": "观音瓶",
+        "group": "瓷 · 圆器",
+        "hw": 1.98,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 11,
+        "id": "bangchui",
+        "name": "棒槌瓶",
+        "group": "瓷 · 圆器",
+        "hw": 2.18,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 12,
+        "id": "fengwei",
+        "name": "凤尾瓶",
+        "group": "瓷 · 圆器",
+        "hw": 2.06,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 13,
+        "id": "shangping",
+        "name": "赏瓶",
+        "group": "瓷 · 圆器",
+        "hw": 1.94,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 14,
+        "id": "jiangjun",
+        "name": "将军罐",
+        "group": "瓷 · 圆器",
+        "hw": 1.52,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 15,
+        "id": "congshi",
+        "name": "琮式瓶",
+        "group": "瓷 · 棱器",
+        "hw": 1.76,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 596
+      },
+      {
+        "idx": 16,
+        "id": "qinggutonggu",
+        "name": "青铜觚",
+        "group": "青铜 · 礼器",
+        "hw": 2.24,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 600
+      },
+      {
+        "idx": 17,
+        "id": "guaner",
+        "name": "贯耳瓶",
+        "group": "瓷 · 拼体",
+        "hw": 1.96,
+        "parts": 3,
+        "glError": 0,
+        "objKB": 623
+      },
+      {
+        "idx": 18,
+        "id": "baoyue",
+        "name": "抱月瓶",
+        "group": "瓷 · 拼体",
+        "hw": 1.48,
+        "parts": 7,
+        "glError": 0,
+        "objKB": 389
+      },
+      {
+        "idx": 19,
+        "id": "qingjue",
+        "name": "青铜爵",
+        "group": "青铜 · 礼器",
+        "hw": 1.42,
+        "parts": 9,
+        "glError": 0,
+        "objKB": 271
+      },
+      {
+        "idx": 20,
+        "id": "yuanding",
+        "name": "圆鼎",
+        "group": "青铜 · 礼器",
+        "hw": 1.35,
+        "parts": 8,
+        "glError": 0,
+        "objKB": 181
+      }
+    ],
+    "mobile": {
+      "audit": "25/25",
+      "barOverflow": false,
+      "errs": []
+    }
+  },
+  "AI多元纹饰谱": {
+    "NF": 21,
+    "forms": 21,
+    "verts": 137154,
+    "cols": 5,
+    "rows": 5,
+    "groups": [
+      "瓷 · 圆器",
+      "瓷 · 棱器",
+      "青铜 · 礼器",
+      "瓷 · 拼体"
+    ],
+    "atlas": 5,
+    "facets": 4,
+    "glError": 0,
+    "errs": [],
+    "audit": "28/28",
+    "formListItems": 21,
+    "gridLabels": 21,
+    "key0": 9,
+    "keyNext": 10,
+    "lastForm": 18,
+    "dingName": "圆鼎",
+    "newForms": [
+      {
+        "idx": 9,
+        "id": "yuhuchun",
+        "name": "玉壶春瓶",
+        "group": "瓷 · 圆器",
+        "hw": 1.672,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 599
+      },
+      {
+        "idx": 10,
+        "id": "guanyin",
+        "name": "观音瓶",
+        "group": "瓷 · 圆器",
+        "hw": 1.98,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 11,
+        "id": "bangchui",
+        "name": "棒槌瓶",
+        "group": "瓷 · 圆器",
+        "hw": 2.18,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 12,
+        "id": "fengwei",
+        "name": "凤尾瓶",
+        "group": "瓷 · 圆器",
+        "hw": 2.06,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 13,
+        "id": "shangping",
+        "name": "赏瓶",
+        "group": "瓷 · 圆器",
+        "hw": 1.94,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 14,
+        "id": "jiangjun",
+        "name": "将军罐",
+        "group": "瓷 · 圆器",
+        "hw": 1.52,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 598
+      },
+      {
+        "idx": 15,
+        "id": "congshi",
+        "name": "琮式瓶",
+        "group": "瓷 · 棱器",
+        "hw": 1.76,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 596
+      },
+      {
+        "idx": 16,
+        "id": "qinggutonggu",
+        "name": "青铜觚",
+        "group": "青铜 · 礼器",
+        "hw": 2.24,
+        "parts": 6,
+        "glError": 0,
+        "objKB": 600
+      },
+      {
+        "idx": 17,
+        "id": "guaner",
+        "name": "贯耳瓶",
+        "group": "瓷 · 拼体",
+        "hw": 1.96,
+        "parts": 3,
+        "glError": 0,
+        "objKB": 623
+      },
+      {
+        "idx": 18,
+        "id": "baoyue",
+        "name": "抱月瓶",
+        "group": "瓷 · 拼体",
+        "hw": 1.48,
+        "parts": 7,
+        "glError": 0,
+        "objKB": 389
+      },
+      {
+        "idx": 19,
+        "id": "qingjue",
+        "name": "青铜爵",
+        "group": "青铜 · 礼器",
+        "hw": 1.42,
+        "parts": 9,
+        "glError": 0,
+        "objKB": 271
+      },
+      {
+        "idx": 20,
+        "id": "yuanding",
+        "name": "圆鼎",
+        "group": "青铜 · 礼器",
+        "hw": 1.35,
+        "parts": 8,
+        "glError": 0,
+        "objKB": 181
+      }
+    ],
+    "mobile": {
+      "audit": "28/28",
+      "barOverflow": false,
+      "errs": []
+    }
+  }
+}
