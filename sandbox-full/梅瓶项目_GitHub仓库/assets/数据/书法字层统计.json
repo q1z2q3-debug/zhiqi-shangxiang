@@ -1,0 +1,13 @@
+{
+  "font": "MaShanZheng-Regular.ttf (Google Fonts / SIL OFL 1.1)",
+  "font_cn": "马善政毛笔楷书",
+  "fallback": "SourceHanSerifSC-Regular 轮廓 + 书法化（仅 4 字）",
+  "fallback_chars": "厖娀戁絿",
+  "rules": "仅诗词正文汉字；无标点、无章名、无题头、无朱印、无铭文、无独立题句；鸮尊第八格不题字",
+  "layers": [
+    "书法字_梅瓶_毛诗.svg",
+    "书法字_梅瓶_四支.svg",
+    "书法字_鸮尊_长发.svg",
+    "书法字_鸮尊_长发_亮.svg"
+  ]
+}
