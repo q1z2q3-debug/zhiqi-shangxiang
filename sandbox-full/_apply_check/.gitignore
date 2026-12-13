@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.pyc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+build/
+*.log
+*.zip
+!examples/*.html
+
+# 案例轨的离线发布整包属证据，随仓保存
+!cases/yuhuchun/archive/*.zip

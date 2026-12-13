@@ -1,0 +1,135 @@
+{
+  "test": "玉壶春瓶顶部纹饰升级",
+  "reason": "撇口椭圆透视展开成 V 形条纹，旧版纵向延拓丢失颈部分层纹饰",
+  "layers": [
+    "口沿双弦+32 点珠",
+    "卷草窄带 16 单元",
+    "颈部蕉叶 8 枚（双勾+中脉+5 对侧脉+卷须）",
+    "回纹/雷纹 16 单元",
+    "卷草过渡 16 单元",
+    "肩部如意云头 8 枚（三卷+内卷+点珠+云尾）"
+  ],
+  "cycle_note": "贴图 u 是角度而非弧长：细颈周长仅约 1.26，按 3D 实测把单元数降到 8/16 并给叶片 0.90 横向补偿，才能让 3D 上叶片宽高比约 0.48；展开图因此横向拉伸，属柱面展开固有特性",
+  "personalized": {
+    "blue": "钴蓝，完整细节",
+    "octagonal": "同青花 + 8 条竖棱暗线呼应开光",
+    "red": "铜红，删繁就简：粗线、去侧脉、简化云头、高斯散晕模拟铜料散晕",
+    "celadon": "单色釉无彩绘，改为低对比刻划暗花，釉下若隐若现"
+  },
+  "cycle": "所有单元数整除 4096（2^12），跨边界 wrap + 首尾列锁定，无镜像轴",
+  "results": {
+    "blue": {
+      "ink": [
+        34,
+        56,
+        108
+      ],
+      "ground": [
+        222,
+        233,
+        235
+      ],
+      "svg_paths": 563,
+      "units": {
+        "rim_dots": 32,
+        "scroll_top": 16,
+        "banana_leaf": 8,
+        "meander": 16,
+        "scroll_mid": 16,
+        "ruyi_cloud": 8,
+        "facet_lines": 0
+      },
+      "svg": "pattern/14_blue_top.svg",
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 4.939,
+      "seam_ok": true,
+      "seam_on_disk": 0.9884
+    },
+    "red": {
+      "ink": [
+        80,
+        36,
+        33
+      ],
+      "ground": [
+        178,
+        180,
+        179
+      ],
+      "svg_paths": 443,
+      "units": {
+        "rim_dots": 32,
+        "scroll_top": 16,
+        "banana_leaf": 8,
+        "meander": 16,
+        "scroll_mid": 16,
+        "ruyi_cloud": 8,
+        "facet_lines": 0
+      },
+      "svg": "pattern/14_red_top.svg",
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 3.499,
+      "seam_ok": true,
+      "seam_on_disk": 0.0
+    },
+    "celadon": {
+      "ink": [
+        116,
+        159,
+        139
+      ],
+      "ground": [
+        160,
+        203,
+        183
+      ],
+      "svg_paths": 563,
+      "units": {
+        "rim_dots": 32,
+        "scroll_top": 16,
+        "banana_leaf": 8,
+        "meander": 16,
+        "scroll_mid": 16,
+        "ruyi_cloud": 8,
+        "facet_lines": 0
+      },
+      "svg": "pattern/14_celadon_top.svg",
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 2.501,
+      "seam_ok": true,
+      "seam_on_disk": 0.0
+    },
+    "octagonal": {
+      "ink": [
+        31,
+        90,
+        156
+      ],
+      "ground": [
+        174,
+        202,
+        205
+      ],
+      "svg_paths": 571,
+      "units": {
+        "rim_dots": 32,
+        "scroll_top": 16,
+        "banana_leaf": 8,
+        "meander": 16,
+        "scroll_mid": 16,
+        "ruyi_cloud": 8,
+        "facet_lines": 8
+      },
+      "svg": "pattern/14_octagonal_top.svg",
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 4.087,
+      "seam_ok": true,
+      "seam_on_disk": 0.0
+    }
+  },
+  "all_pass": true,
+  "outputs": [
+    "pattern/14_top_comparison.jpg",
+    "preview/top_upgrade.jpg"
+  ]
+}

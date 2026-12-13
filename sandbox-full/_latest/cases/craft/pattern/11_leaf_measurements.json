@@ -1,0 +1,15 @@
+{
+  "detected": 18,
+  "upper": 14,
+  "lower": 4,
+  "upper_median_L": 122.3,
+  "upper_median_S": 39.6,
+  "lower_median_L": 74.9,
+  "lower_median_S": 26.6,
+  "upper_median_angle": -39.0,
+  "lower_median_angle": -13.1,
+  "aspect": 3.09,
+  "upper_mean_y": 461.5,
+  "lower_mean_y": 590.4,
+  "note": "从用户原照片像素级连通域实测；用于驱动 360° 程序化矢量重绘"
+}

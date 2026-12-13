@@ -1,0 +1,245 @@
+{
+  "title": "通体线质统一 + 无竖缝",
+  "method": "4 级色阶量化 → 循环周期化 → 三周期延展绘制裁中间段 → 同一份半周平移重复；不淡出到任何颜色，纹样自己跨边界连续",
+  "period": "180° 平移重复（非镜像）；±90° 柱面压扁边界由循环平滑过渡，纹样内容保留、不硬造细节也不留地色竖带",
+  "line_style": "五件共用白底 + 2px 统一深色描边；顶部与腹部同一绘制管线",
+  "preserved": "纹样形状来自当前落盘贴图（含照片实测母题与顶部六层矢量纹饰）；收敛掉照片光影/笔触/高光与随机斑驳噪点",
+  "results": {
+    "painted": {
+      "name": "马家窑半山彩陶罐",
+      "palette": [
+        [
+          31,
+          27,
+          22
+        ],
+        [
+          95,
+          59,
+          38
+        ],
+        [
+          147,
+          103,
+          59
+        ],
+        [
+          193,
+          145,
+          79
+        ]
+      ],
+      "svg_paths": 4362,
+      "adjacent_col_max": 30.503,
+      "adjacent_col_p99": 4.168,
+      "isolated_seam_columns": [],
+      "isolated_seam_count": 0,
+      "period_ssim_left_right_color": 1.0,
+      "period_ssim_left_right_line": 1.0,
+      "left_right_mean_abs_diff": 0.0,
+      "seam_abs_diff_at_pm90_and_half": [
+        1.645,
+        0.0,
+        1.645
+      ],
+      "wrap_seam_abs_diff": 0.0,
+      "line_coverage_by_band": {
+        "口沿带": 0.2106,
+        "颈肩带": 0.1591,
+        "主纹带": 0.0462,
+        "下腹带": 0.0042,
+        "素胎 / 圈足": 0.0089
+      },
+      "pass_": true
+    },
+    "blue": {
+      "name": "青花缠枝花卉纹玉壶春瓶",
+      "palette": [
+        [
+          221,
+          233,
+          235
+        ],
+        [
+          151,
+          183,
+          214
+        ],
+        [
+          73,
+          105,
+          181
+        ],
+        [
+          33,
+          55,
+          106
+        ]
+      ],
+      "svg_paths": 3067,
+      "adjacent_col_max": 8.959,
+      "adjacent_col_p99": 7.354,
+      "isolated_seam_columns": [],
+      "isolated_seam_count": 0,
+      "period_ssim_left_right_color": 1.0,
+      "period_ssim_left_right_line": 1.0,
+      "left_right_mean_abs_diff": 0.0,
+      "seam_abs_diff_at_pm90_and_half": [
+        5.32,
+        0.472,
+        5.32
+      ],
+      "wrap_seam_abs_diff": 0.691,
+      "line_coverage_by_band": {
+        "口沿带": 0.0435,
+        "颈肩带": 0.0565,
+        "主纹带": 0.1222,
+        "下腹带": 0.1115,
+        "素胎 / 圈足": 0.096
+      },
+      "pass_": true
+    },
+    "red": {
+      "name": "釉里红缠枝菊纹玉壶春瓶",
+      "palette": [
+        [
+          177,
+          180,
+          179
+        ],
+        [
+          216,
+          217,
+          216
+        ],
+        [
+          133,
+          112,
+          107
+        ],
+        [
+          78,
+          37,
+          32
+        ]
+      ],
+      "svg_paths": 6539,
+      "adjacent_col_max": 30.2,
+      "adjacent_col_p99": 7.173,
+      "isolated_seam_columns": [],
+      "isolated_seam_count": 0,
+      "period_ssim_left_right_color": 1.0,
+      "period_ssim_left_right_line": 1.0,
+      "left_right_mean_abs_diff": 0.0,
+      "seam_abs_diff_at_pm90_and_half": [
+        4.83,
+        0.0,
+        4.83
+      ],
+      "wrap_seam_abs_diff": 0.0,
+      "line_coverage_by_band": {
+        "口沿带": 0.1011,
+        "颈肩带": 0.0855,
+        "主纹带": 0.14,
+        "下腹带": 0.1084,
+        "素胎 / 圈足": 0.1118
+      },
+      "pass_": true
+    },
+    "celadon": {
+      "name": "龙泉窑梅子青釉玉壶春瓶",
+      "palette": [
+        [
+          160,
+          203,
+          183
+        ],
+        [
+          183,
+          220,
+          206
+        ],
+        [
+          137,
+          182,
+          161
+        ],
+        [
+          110,
+          156,
+          134
+        ]
+      ],
+      "svg_paths": 8505,
+      "adjacent_col_max": 11.539,
+      "adjacent_col_p99": 3.326,
+      "isolated_seam_columns": [],
+      "isolated_seam_count": 0,
+      "period_ssim_left_right_color": 1.0,
+      "period_ssim_left_right_line": 1.0,
+      "left_right_mean_abs_diff": 0.0,
+      "seam_abs_diff_at_pm90_and_half": [
+        3.669,
+        0.0,
+        3.669
+      ],
+      "wrap_seam_abs_diff": 0.0,
+      "line_coverage_by_band": {
+        "口沿带": 0.0332,
+        "颈肩带": 0.0246,
+        "主纹带": 0.1128,
+        "下腹带": 0.1245,
+        "素胎 / 圈足": 0.0882
+      },
+      "pass_": true
+    },
+    "octagonal": {
+      "name": "青花八棱玉壶春瓶",
+      "palette": [
+        [
+          174,
+          202,
+          204
+        ],
+        [
+          106,
+          154,
+          171
+        ],
+        [
+          31,
+          90,
+          156
+        ],
+        [
+          21,
+          35,
+          72
+        ]
+      ],
+      "svg_paths": 3787,
+      "adjacent_col_max": 39.459,
+      "adjacent_col_p99": 10.806,
+      "isolated_seam_columns": [],
+      "isolated_seam_count": 0,
+      "period_ssim_left_right_color": 1.0,
+      "period_ssim_left_right_line": 1.0,
+      "left_right_mean_abs_diff": 0.0,
+      "seam_abs_diff_at_pm90_and_half": [
+        1.743,
+        0.0,
+        1.743
+      ],
+      "wrap_seam_abs_diff": 0.0,
+      "line_coverage_by_band": {
+        "口沿带": 0.0456,
+        "颈肩带": 0.0578,
+        "主纹带": 0.1437,
+        "下腹带": 0.1155,
+        "素胎 / 圈足": 0.1359
+      },
+      "pass_": true
+    }
+  },
+  "all_pass": true
+}

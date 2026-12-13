@@ -1,0 +1,4 @@
+# CI 只跑 tests/verify_repo.py（静态校验，不需要浏览器）
+numpy>=1.26
+opencv-python-headless>=4.9
+Pillow>=10.0

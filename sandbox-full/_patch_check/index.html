@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>制器尚象 · 三渲二青花器形适配器</title>
+<meta name="description" content="任意一张瓷器正面照 → 实测轮廓 → 展开长卷 → 弧长 UV 网格 → 单文件 toon 3D 页。V13 支持正 n 棱与复杂曲线。">
+<style>
+  :root{
+    --ink:#12171c; --ink2:#1b2229; --paper:#f3f0e8; --paper2:#e8e2d5;
+    --qing:#2c4a6e; --qing-lt:#4d7ea8; --line:rgba(243,240,232,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink); color:var(--paper);
+    font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+    -webkit-font-smoothing:antialiased; line-height:1.75;
+  }
+  a{color:var(--qing-lt);text-decoration:none}
+  a:hover{color:#8fb6d6}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  header{padding:84px 0 54px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  header::after{
+    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(77,126,168,.28),transparent 68%);pointer-events:none
+  }
+  h1{font-size:clamp(38px,7vw,62px);letter-spacing:.14em;margin:0 0 14px;font-weight:500}
+  .epi{color:#9aa6b2;font-size:15px;letter-spacing:.06em;margin:0 0 6px}
+  .lead{font-size:17px;color:#cfd6dd;max-width:640px;margin:22px 0 0}
+  .lead b{color:#fff;font-weight:500}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:15px;letter-spacing:.32em;color:#8b98a5;font-weight:500;margin:0 0 26px;text-transform:uppercase}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.cards{grid-template-columns:1fr}}
+  .card{
+    display:block;padding:26px 24px;border:1px solid var(--line);border-radius:3px;
+    background:linear-gradient(160deg,rgba(77,126,168,.10),rgba(255,255,255,.015));
+    transition:border-color .2s,transform .2s,background .2s
+  }
+  .card:hover{border-color:rgba(77,126,168,.55);transform:translateY(-2px);background:linear-gradient(160deg,rgba(77,126,168,.18),rgba(255,255,255,.03))}
+  .card .k{font-size:22px;letter-spacing:.06em;color:#fff;display:block;margin-bottom:6px}
+  .card .m{font-size:13px;color:#9aa6b2;letter-spacing:.04em}
+  .keys{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#7f8d9b}
+
+  figure{margin:0}
+  figure img{width:100%;display:block;border:1px solid var(--line);border-radius:3px;background:#0c1014}
+  figcaption{font-size:13px;color:#8b98a5;margin-top:10px;letter-spacing:.03em}
+
+  ul.links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+  @media(max-width:680px){ul.links{grid-template-columns:1fr}}
+  ul.links li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  ul.links span{color:#7f8d9b;font-size:13px;margin-left:8px}
+
+  footer{padding:44px 0 70px;color:#7f8d9b;font-size:13px;letter-spacing:.04em}
+  footer p{margin:6px 0}
+  .dot{color:var(--qing-lt)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="epi">《周易·系辞上》：以制器者尚其象</p>
+    <h1>制器尚象</h1>
+    <p class="lead">三渲二青花器形适配器：一张瓷器正面照 → <b>实测轮廓</b> → <b>展开长卷</b> → <b>弧长 UV 网格</b> → <b>手写 toon shader 单文件 3D 页</b>。纯器无字、零外链、无后处理。V13 起支持正 n 棱与双鼓／收腰。</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>成品 · 点开即转</h2>
+    <div class="cards">
+      <a class="card" href="examples/八方梅瓶_突破版3D.html">
+        <span class="k">八方梅瓶</span>
+        <span class="m">正八棱 · 19.39 MB · 单文件</span><br>
+        <span class="keys">X 四档 · N 圆棱对照 · V 五态 · A 自检</span>
+      </a>
+      <a class="card" href="examples/六方瓶_突破版3D.html">
+        <span class="k">六方瓶</span>
+        <span class="m">正六棱 · 21.73 MB · 单文件</span><br>
+        <span class="keys">X 四档 · N 圆棱对照 · V 五态 · A 自检</span>
+      </a>
+    </div>
+    <p class="keys" style="margin-top:16px">拖拽旋转 / 滚轮缩放 · X 切四档（①观感·圆 ②准形·圆 ③折中·圆 ④棱角）· N 在第四档切圆棱 · 空格暂停自转</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>突破前后 · 对照</h2>
+    <figure>
+      <img src="figures/V13_突破升级_对照板.png" alt="V13 突破升级对照板：圆截面基线 vs 正 n 棱">
+      <figcaption>外接圆相对真正 n 边形的棱面中心误差：正八棱 7.61%、正六棱 13.40%。V13 以「正 n 棱横截面 + 面恒定法线 + 按面平面展开」补齐。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>仓库</h2>
+    <ul class="links">
+      <li><a href="README.md">README</a><span>用法与结构</span></li>
+      <li><a href="DISCUSSION.md">DISCUSSION</a><span>两轮讨论与结论矩阵</span></li>
+      <li><a href="docs/02-V13突破升级报告.md">V13 突破报告</a><span>七项改动</span></li>
+      <li><a href="docs/03-验收记录.md">验收记录</a><span>10/10 × 四档</span></li>
+      <li><a href="docs/04-边界与后续路线.md">边界与路线</a><span>判棱不可靠等</span></li>
+      <li><a href="https://github.com/q1z2q3-debug/zhiqi-shangxiang">GitHub 源</a><span>MIT</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>制器尚象 <span class="dot">·</span> zhiqi-shangxiang <span class="dot">·</span> v13.0 <span class="dot">·</span> MIT</p>
+    <p>全部为当代数字转译，非馆藏复原、非机构参与、不作断代依据。单张正面照仅含可见半圈，另半圈为镜像补全。</p>
+  </div>
+</footer>
+
+</body>
+</html>

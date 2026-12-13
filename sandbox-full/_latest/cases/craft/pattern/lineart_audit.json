@@ -1,0 +1,174 @@
+{
+  "title": "整体线描审核",
+  "audit_object": "当前 3D 实际使用的五张 4096×2048 落盘贴图（不是旧线描稿）",
+  "lineart_source": "优先读取 16_*_unified_lineart.png 全矢量统一线描；缺失时回退 Canny 反推",
+  "period": "180° 平移重复，非镜像；正面半周 = 一个完整周期；±90° 为柱面压扁边界，不硬造细节",
+  "mapping": "逐行等距采样展开（非严格 sinθ 反投影）；上器正视等价按同一映射重投影",
+  "ssim_note": "SSIM 为贴图自洽性校验，不是与实拍照片的像素级比对",
+  "bands": [
+    "口沿带",
+    "颈肩带",
+    "主纹带",
+    "下腹带",
+    "素胎 / 圈足"
+  ],
+  "results": {
+    "painted": {
+      "name": "马家窑半山彩陶罐",
+      "description": "黑彩为地 / 赭黄留白梭形叶纹 / 锯齿带 / 垂弧收尾",
+      "period_ssim_left_right_line": 1.0,
+      "period_ssim_left_right_color": 1.0,
+      "seam_abs_diff_at_pm90_and_wrap": [
+        2.194,
+        2.194,
+        0.0
+      ],
+      "half_period_joint_abs_diff": 0.0,
+      "wrap_seam_abs_diff": 0.0,
+      "line_coverage_by_band": {
+        "口沿带": 0.2106,
+        "颈肩带": 0.1591,
+        "主纹带": 0.0462,
+        "下腹带": 0.0042,
+        "素胎 / 圈足": 0.0089
+      },
+      "line_coverage_main_band": 0.0462,
+      "gates": {
+        "period_ssim_line": 0.99,
+        "period_ssim_color": 0.95,
+        "seam_diff": 8.0,
+        "wrap_seam": 3.0,
+        "half_period_joint": 8.0
+      },
+      "pass_": true
+    },
+    "blue": {
+      "name": "青花缠枝花卉纹玉壶春瓶",
+      "description": "白地钴蓝 / 顶部六层矢量 / 腹部缠枝",
+      "period_ssim_left_right_line": 1.0,
+      "period_ssim_left_right_color": 1.0,
+      "seam_abs_diff_at_pm90_and_wrap": [
+        6.136,
+        6.136,
+        1.327
+      ],
+      "half_period_joint_abs_diff": 0.988,
+      "wrap_seam_abs_diff": 0.988,
+      "line_coverage_by_band": {
+        "口沿带": 0.0435,
+        "颈肩带": 0.0565,
+        "主纹带": 0.1222,
+        "下腹带": 0.1115,
+        "素胎 / 圈足": 0.096
+      },
+      "line_coverage_main_band": 0.1222,
+      "gates": {
+        "period_ssim_line": 0.99,
+        "period_ssim_color": 0.95,
+        "seam_diff": 8.0,
+        "wrap_seam": 3.0,
+        "half_period_joint": 8.0
+      },
+      "pass_": true
+    },
+    "red": {
+      "name": "釉里红缠枝菊纹玉壶春瓶",
+      "description": "白地铜红 / 删繁就简 + 晕散",
+      "period_ssim_left_right_line": 1.0,
+      "period_ssim_left_right_color": 1.0,
+      "seam_abs_diff_at_pm90_and_wrap": [
+        5.55,
+        5.55,
+        0.0
+      ],
+      "half_period_joint_abs_diff": 0.0,
+      "wrap_seam_abs_diff": 0.0,
+      "line_coverage_by_band": {
+        "口沿带": 0.1011,
+        "颈肩带": 0.0855,
+        "主纹带": 0.14,
+        "下腹带": 0.1084,
+        "素胎 / 圈足": 0.1118
+      },
+      "line_coverage_main_band": 0.14,
+      "gates": {
+        "period_ssim_line": 0.99,
+        "period_ssim_color": 0.95,
+        "seam_diff": 8.0,
+        "wrap_seam": 3.0,
+        "half_period_joint": 8.0
+      },
+      "pass_": true
+    },
+    "celadon": {
+      "name": "龙泉窑梅子青釉玉壶春瓶",
+      "description": "单色釉 / 釉下刻划暗花",
+      "period_ssim_left_right_line": 1.0,
+      "period_ssim_left_right_color": 1.0,
+      "seam_abs_diff_at_pm90_and_wrap": [
+        4.092,
+        4.092,
+        0.0
+      ],
+      "half_period_joint_abs_diff": 0.0,
+      "wrap_seam_abs_diff": 0.0,
+      "line_coverage_by_band": {
+        "口沿带": 0.0332,
+        "颈肩带": 0.0246,
+        "主纹带": 0.1128,
+        "下腹带": 0.1245,
+        "素胎 / 圈足": 0.0882
+      },
+      "line_coverage_main_band": 0.1128,
+      "gates": {
+        "period_ssim_line": 0.99,
+        "period_ssim_color": 0.95,
+        "seam_diff": 8.0,
+        "wrap_seam": 3.0,
+        "half_period_joint": 8.0
+      },
+      "pass_": true
+    },
+    "octagonal": {
+      "name": "青花八棱玉壶春瓶",
+      "description": "正八棱 / 顶部棱线对齐",
+      "period_ssim_left_right_line": 1.0,
+      "period_ssim_left_right_color": 1.0,
+      "seam_abs_diff_at_pm90_and_wrap": [
+        2.231,
+        2.231,
+        0.0
+      ],
+      "half_period_joint_abs_diff": 0.0,
+      "wrap_seam_abs_diff": 0.0,
+      "line_coverage_by_band": {
+        "口沿带": 0.0456,
+        "颈肩带": 0.0578,
+        "主纹带": 0.1437,
+        "下腹带": 0.1155,
+        "素胎 / 圈足": 0.1359
+      },
+      "line_coverage_main_band": 0.1437,
+      "gates": {
+        "period_ssim_line": 0.99,
+        "period_ssim_color": 0.95,
+        "seam_diff": 8.0,
+        "wrap_seam": 3.0,
+        "half_period_joint": 8.0
+      },
+      "pass_": true
+    }
+  },
+  "all_pass": true,
+  "outputs": {
+    "full_lineart_all": "pattern/15_full_lineart_all.png",
+    "audit_board": "preview/lineart_audit.jpg",
+    "per_item": [
+      "pattern/15_painted_full_lineart.png",
+      "pattern/15_blue_full_lineart.png",
+      "pattern/15_red_full_lineart.png",
+      "pattern/15_celadon_full_lineart.png",
+      "pattern/15_octagonal_full_lineart.png"
+    ]
+  }
+}

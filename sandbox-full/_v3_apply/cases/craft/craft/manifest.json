@@ -1,0 +1,391 @@
+{
+  "title": "仿真实制作过程的九工序数字流程",
+  "principle": "颜色由【胎 / 彩料 / 釉】三层材质栈经 firing LUT 显色，而非直接贴成品照片",
+  "stages": [
+    {
+      "n": "01",
+      "d": "clay",
+      "real": "采石 · 淘洗 · 陈腐 · 练泥",
+      "digital": "照片归一化：去渐变背景/水印、判胎色、测 bbox",
+      "depends": [],
+      "key": "原料去杂，泥料可塑性"
+    },
+    {
+      "n": "02",
+      "d": "forming",
+      "real": "泥条盘筑 + 慢轮 / 拉坯 / 分节印坯 / 八方模印",
+      "digital": "逐行轮廓 → 母线回转；facets 极径调制；aspect 定高宽比",
+      "depends": [
+        "01"
+      ],
+      "key": "成型方式决定网格拓扑"
+    },
+    {
+      "n": "03",
+      "d": "trimming",
+      "real": "晾干 · 利坯 · 修足 · 挖足 · 磨光",
+      "digital": "轮廓规范（口沿保底、下腹 smoothstep）、逐行低频光照拉平",
+      "depends": [
+        "02"
+      ],
+      "key": "修坯后才可装饰"
+    },
+    {
+      "n": "04",
+      "d": "biscuit",
+      "real": "施陶衣 / 素烧",
+      "digital": "生成地色层 ground：陶衣橙黄 / 白釉 / 青釉",
+      "depends": [
+        "03"
+      ],
+      "key": "地色是绘彩的基底"
+    },
+    {
+      "n": "05",
+      "d": "painting",
+      "real": "绘彩（釉下）：等分定位 → 先主后次 → 勾线分水 → 磨光",
+      "digital": "线描 → 矢量 → 分层环带；反推彩料 mask，赋未烧矿物色",
+      "depends": [
+        "04"
+      ],
+      "key": "必须在施釉之前"
+    },
+    {
+      "n": "06",
+      "d": "glazing",
+      "real": "施釉：蘸 / 吹 / 荡 / 涂；青瓷 3~4 次素烧+施釉",
+      "digital": "glaze 层：低频釉厚场、积釉、开片、釉面高光 → 釉下彩坯",
+      "depends": [
+        "05"
+      ],
+      "key": "必须在烧成之前"
+    },
+    {
+      "n": "07",
+      "d": "loading",
+      "real": "装匣 · 垫饼 · 满窑 · 定窑位",
+      "digital": "写 kiln.json：窑型 / 温度曲线 / 气氛 / 窑位",
+      "depends": [
+        "06"
+      ],
+      "key": "窑位温差影响呈色"
+    },
+    {
+      "n": "08",
+      "d": "firing",
+      "real": "烧成：氧化 → 还原 → 高火氧化 → 降温",
+      "digital": "firing LUT 显色：Mn/Fe→黑褐、Fe→赭红、Co→菁蓝、Cu→铜红、Fe 釉→梅子青",
+      "depends": [
+        "07"
+      ],
+      "key": "颜色是烧出来的，不是画出来的"
+    },
+    {
+      "n": "09",
+      "d": "output",
+      "real": "开窑 · 出窑 · 验收",
+      "digital": "接缝/相邻列检验 → GLB·STL·OBJ、单文件 3D、三视图",
+      "depends": [
+        "08"
+      ],
+      "key": "成品回溯到工序"
+    }
+  ],
+  "hard_dependencies": [
+    "05→06 绘彩必须在施釉前（釉下彩）",
+    "06→08 施釉必须在烧成前",
+    "07→08 装匣定窑位后才烧成"
+  ],
+  "firing_schedules": {
+    "painted": {
+      "type": "横穴窑",
+      "atmosphere": "氧化焰",
+      "temp_c": [
+        900,
+        1050
+      ],
+      "stages": "阴干 → 氧化烧成 → 自然冷却",
+      "note": "窑顶开放呈橙黄，封闭则灰陶"
+    },
+    "blue": {
+      "type": "景德镇柴窑 / 匣钵",
+      "atmosphere": "先氧化焰后还原焰",
+      "temp_c": [
+        1270,
+        1300
+      ],
+      "stages": "溜火 → 紧火 → 净火 → 一昼夜",
+      "note": "钴料釉下，一次烧成"
+    },
+    "red": {
+      "type": "景德镇柴窑 / 匣钵",
+      "atmosphere": "还原焰",
+      "temp_c": [
+        1300,
+        1350
+      ],
+      "stages": "氧化 → 强还原 → 弱还原 → 冷却",
+      "note": "铜离子对窑温极敏感，易晕散 / 烧飞"
+    },
+    "celadon": {
+      "type": "龙窑 / 匣钵",
+      "atmosphere": "还原焰（近 1300℃ 封窑门）",
+      "temp_c": [
+        1250,
+        1300
+      ],
+      "stages": "烘干 → 氧化 → 恒温 → 还原 → 高火氧化 → 降温",
+      "note": "釉料铁 1%~3% 决定粉青 / 梅子青"
+    },
+    "octagonal": {
+      "type": "景德镇柴窑 / 匣钵",
+      "atmosphere": "先氧化焰后还原焰",
+      "temp_c": [
+        1270,
+        1300
+      ],
+      "stages": "溜火 → 紧火 → 净火 → 一昼夜",
+      "note": "同青花；棱面转折靠成型而非拉坯"
+    }
+  },
+  "outputs": {
+    "process_sheet": "craft/process_sheet.jpg",
+    "firing_compare": "craft/firing_compare.jpg",
+    "craft_process": "preview/craft_process.jpg"
+  },
+  "crafts": [
+    {
+      "key": "painted",
+      "name": "马家窑半山彩陶罐",
+      "craft": "彩陶",
+      "forming": "泥条盘筑 + 慢轮修整",
+      "coating": "施淘洗细泥陶衣（无釉）",
+      "painting": "等分定位 → 红彩主干 → 黑彩锯齿 → 磨光",
+      "kiln": {
+        "type": "横穴窑",
+        "atmosphere": "氧化焰",
+        "temp_c": [
+          900,
+          1050
+        ],
+        "stages": "阴干 → 氧化烧成 → 自然冷却",
+        "note": "窑顶开放呈橙黄，封闭则灰陶"
+      },
+      "pigment_layers": [
+        "黑彩（铁锰矿）",
+        "红彩（赤铁矿）"
+      ],
+      "pigment_ratios": [
+        0.5373,
+        0.0867
+      ],
+      "ground_rgb": [
+        147,
+        102,
+        60
+      ],
+      "unfired": "craft/texture_painted_unfired.jpg",
+      "fired": "craft/texture_painted_fired.jpg",
+      "kiln_json": "craft/kiln_painted.json",
+      "wip": {
+        "01": "craft/wip/01_clay/painted.jpg",
+        "02": "craft/wip/02_forming/painted.jpg",
+        "03": "craft/wip/03_trimming/painted.jpg",
+        "04": "craft/wip/04_biscuit/painted.jpg",
+        "05": "craft/wip/05_painting/painted.jpg",
+        "06": "craft/wip/06_glazing/painted.jpg",
+        "07": "craft/wip/07_loading/painted.jpg",
+        "08": "craft/wip/08_firing/painted.jpg",
+        "09": "craft/wip/09_output/painted.jpg"
+      },
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 1.63,
+      "seam_ok": true
+    },
+    {
+      "key": "blue",
+      "name": "青花缠枝花卉纹玉壶春瓶",
+      "craft": "青花",
+      "forming": "分节拉坯 / 印坯 + 接头泥接正",
+      "coating": "石灰釉，蘸釉 / 吹釉",
+      "painting": "设计起稿 → 勾线 → 分水（头浓~影淡五色阶）",
+      "kiln": {
+        "type": "景德镇柴窑 / 匣钵",
+        "atmosphere": "先氧化焰后还原焰",
+        "temp_c": [
+          1270,
+          1300
+        ],
+        "stages": "溜火 → 紧火 → 净火 → 一昼夜",
+        "note": "钴料釉下，一次烧成"
+      },
+      "pigment_layers": [
+        "钴土矿"
+      ],
+      "pigment_ratios": [
+        0.356
+      ],
+      "ground_rgb": [
+        222,
+        233,
+        235
+      ],
+      "unfired": "craft/texture_blue_unfired.jpg",
+      "fired": "craft/texture_blue_fired.jpg",
+      "kiln_json": "craft/kiln_blue.json",
+      "wip": {
+        "01": "craft/wip/01_clay/blue.jpg",
+        "02": "craft/wip/02_forming/blue.jpg",
+        "03": "craft/wip/03_trimming/blue.jpg",
+        "04": "craft/wip/04_biscuit/blue.jpg",
+        "05": "craft/wip/05_painting/blue.jpg",
+        "06": "craft/wip/06_glazing/blue.jpg",
+        "07": "craft/wip/07_loading/blue.jpg",
+        "08": "craft/wip/08_firing/blue.jpg",
+        "09": "craft/wip/09_output/blue.jpg"
+      },
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 1.261,
+      "seam_ok": true
+    },
+    {
+      "key": "red",
+      "name": "釉里红缠枝菊纹玉壶春瓶",
+      "craft": "釉里红",
+      "forming": "分节拉坯 / 印坯 + 接头泥接正",
+      "coating": "透明釉",
+      "painting": "删繁就简：先主干后补空，铜料易散晕故纹样简",
+      "kiln": {
+        "type": "景德镇柴窑 / 匣钵",
+        "atmosphere": "还原焰",
+        "temp_c": [
+          1300,
+          1350
+        ],
+        "stages": "氧化 → 强还原 → 弱还原 → 冷却",
+        "note": "铜离子对窑温极敏感，易晕散 / 烧飞"
+      },
+      "pigment_layers": [
+        "氧化铜"
+      ],
+      "pigment_ratios": [
+        0.035
+      ],
+      "ground_rgb": [
+        217,
+        217,
+        217
+      ],
+      "unfired": "craft/texture_red_unfired.jpg",
+      "fired": "craft/texture_red_fired.jpg",
+      "kiln_json": "craft/kiln_red.json",
+      "wip": {
+        "01": "craft/wip/01_clay/red.jpg",
+        "02": "craft/wip/02_forming/red.jpg",
+        "03": "craft/wip/03_trimming/red.jpg",
+        "04": "craft/wip/04_biscuit/red.jpg",
+        "05": "craft/wip/05_painting/red.jpg",
+        "06": "craft/wip/06_glazing/red.jpg",
+        "07": "craft/wip/07_loading/red.jpg",
+        "08": "craft/wip/08_firing/red.jpg",
+        "09": "craft/wip/09_output/red.jpg"
+      },
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 1.6,
+      "seam_ok": true
+    },
+    {
+      "key": "celadon",
+      "name": "龙泉窑梅子青釉玉壶春瓶",
+      "craft": "青瓷",
+      "forming": "拉坯 → 晾干 → 修坯 → 刻划花",
+      "coating": "厚釉：晾干 → 素烧 → 施釉，反复三至四次",
+      "painting": "无彩绘；刻划缠枝暗花在釉下若隐若现",
+      "kiln": {
+        "type": "龙窑 / 匣钵",
+        "atmosphere": "还原焰（近 1300℃ 封窑门）",
+        "temp_c": [
+          1250,
+          1300
+        ],
+        "stages": "烘干 → 氧化 → 恒温 → 还原 → 高火氧化 → 降温",
+        "note": "釉料铁 1%~3% 决定粉青 / 梅子青"
+      },
+      "pigment_layers": [
+        "刻划暗花 / 开片"
+      ],
+      "pigment_ratios": [
+        0.2477
+      ],
+      "ground_rgb": [
+        160,
+        203,
+        183
+      ],
+      "unfired": "craft/texture_celadon_unfired.jpg",
+      "fired": "craft/texture_celadon_fired.jpg",
+      "kiln_json": "craft/kiln_celadon.json",
+      "wip": {
+        "01": "craft/wip/01_clay/celadon.jpg",
+        "02": "craft/wip/02_forming/celadon.jpg",
+        "03": "craft/wip/03_trimming/celadon.jpg",
+        "04": "craft/wip/04_biscuit/celadon.jpg",
+        "05": "craft/wip/05_painting/celadon.jpg",
+        "06": "craft/wip/06_glazing/celadon.jpg",
+        "07": "craft/wip/07_loading/celadon.jpg",
+        "08": "craft/wip/08_firing/celadon.jpg",
+        "09": "craft/wip/09_output/celadon.jpg"
+      },
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 0.738,
+      "seam_ok": true
+    },
+    {
+      "key": "octagonal",
+      "name": "青花八棱玉壶春瓶",
+      "craft": "八棱青花",
+      "forming": "分节模印八棱 + 接头泥拼合，校准棱面角度",
+      "coating": "石灰釉，蘸釉 / 吹釉",
+      "painting": "八棱开光内折枝花卉，棱面各自起稿",
+      "kiln": {
+        "type": "景德镇柴窑 / 匣钵",
+        "atmosphere": "先氧化焰后还原焰",
+        "temp_c": [
+          1270,
+          1300
+        ],
+        "stages": "溜火 → 紧火 → 净火 → 一昼夜",
+        "note": "同青花；棱面转折靠成型而非拉坯"
+      },
+      "pigment_layers": [
+        "钴土矿"
+      ],
+      "pigment_ratios": [
+        0.2999
+      ],
+      "ground_rgb": [
+        174,
+        202,
+        205
+      ],
+      "unfired": "craft/texture_octagonal_unfired.jpg",
+      "fired": "craft/texture_octagonal_fired.jpg",
+      "kiln_json": "craft/kiln_octagonal.json",
+      "wip": {
+        "01": "craft/wip/01_clay/octagonal.jpg",
+        "02": "craft/wip/02_forming/octagonal.jpg",
+        "03": "craft/wip/03_trimming/octagonal.jpg",
+        "04": "craft/wip/04_biscuit/octagonal.jpg",
+        "05": "craft/wip/05_painting/octagonal.jpg",
+        "06": "craft/wip/06_glazing/octagonal.jpg",
+        "07": "craft/wip/07_loading/octagonal.jpg",
+        "08": "craft/wip/08_firing/octagonal.jpg",
+        "09": "craft/wip/09_output/octagonal.jpg"
+      },
+      "seam_mean_abs_diff": 0.0,
+      "normal_adjacent_col_mean_abs_diff": 1.871,
+      "seam_ok": true
+    }
+  ],
+  "all_pass": true
+}

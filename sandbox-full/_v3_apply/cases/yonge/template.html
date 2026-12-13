@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>咏鹅梅瓶 · 制器尚象</title>
+<style>
+  :root{--ink:#1b3a63;--paper:#f7f3e8;--line:#d8cfba}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);
+    font-family:"Noto Serif CJK SC","Songti SC","AR PL UKai CN",serif;
+    background:radial-gradient(120% 90% at 50% 0%,#fbf8ef 0%,#f2ecdd 55%,#e8e0cd 100%)}
+  #c{display:block}
+  header{position:fixed;left:26px;top:20px;z-index:5;pointer-events:none}
+  h1{margin:0;font-size:20px;letter-spacing:.16em;font-weight:600}
+  header p{margin:7px 0 0;font-size:12.5px;letter-spacing:.08em;color:#6b7f96}
+  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:6;display:flex;gap:4px;
+      background:rgba(255,253,246,.8);border:1px solid var(--line);border-radius:999px;padding:6px}
+  nav button{border:0;background:transparent;color:#5b6f86;font:inherit;font-size:13px;
+      padding:8px 15px;border-radius:999px;cursor:pointer;letter-spacing:.06em}
+  nav button[aria-pressed="true"]{background:#1b3a63;color:#f7f3e8}
+  #tools{position:fixed;right:24px;top:20px;z-index:6;display:flex;flex-direction:column;gap:8px}
+  #tools button{border:1px solid var(--line);background:rgba(255,253,246,.82);color:#3c5573;
+      font:inherit;font-size:12.5px;padding:7px 12px;border-radius:10px;cursor:pointer;letter-spacing:.05em}
+  .pane{position:fixed;inset:0;display:none;overflow:auto;padding:84px 24px 92px}
+  .pane.on{display:block}
+  .pane svg{display:block;margin:0 auto;max-width:min(1480px,100%);height:auto}
+  #hud{position:fixed;left:26px;bottom:24px;z-index:6;font-size:11.5px;color:#7c8b9b;
+      letter-spacing:.04em;line-height:1.75;white-space:pre;pointer-events:none}
+  .note{max-width:780px;margin:16px auto 0;font-size:12.5px;line-height:1.95;color:#68788a;text-align:center}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<header><h1>咏鹅梅瓶</h1>
+  <p>制器尚象 · 形（梅瓶）／象（咏鹅）／工（青花四态）</p></header>
+<div id="tools">
+  <button id="btnSpin">暂停旋转</button>
+  <button id="btnWire">线框</button>
+  <button id="btnReset">复位</button>
+</div>
+<section class="pane" id="p1">__FLAT__
+<p class="note">态一 · 平面展开线稿：横向 u 为周向（0 与 1 是同一条接缝，落在器背），纵向 v 为器高；左侧为器型剖面。</p></section>
+<section class="pane" id="p2">__SOLID__
+<p class="note">态二 · 矢量立体线稿：同一套 (u,v) 正交柱面投影，x = r(v)·sinθ，y = (1−v)·H；背面纹样不画，线宽按 cosθ 衰减。</p></section>
+<section class="pane" id="p3"><img id="img3" alt="上色" style="display:block;margin:0 auto;max-width:min(880px,100%)">
+<p class="note">态三 · 上色：展开贴图逐像素逆映射回器身（u = (π + asin(x/r)) / 2π），叠 Lambert、高光与边缘光；水面自地平线渐入、至胫部渐出。</p></section>
+<nav>
+  <button data-p="p1" aria-pressed="false">① 平面展开</button>
+  <button data-p="p2" aria-pressed="false">② 立体线稿</button>
+  <button data-p="p3" aria-pressed="false">③ 上色</button>
+  <button data-p="p4" aria-pressed="true">④ 三维</button>
+</nav>
+<div id="hud"></div>
+<script>__THREE__</script>
+<script>
+(function(){
+  var TEX_LINE = "__TEX_LINE__", TEX_COL = "__TEX_COL__";
+  var PROF = __PROF__;
+
+  var canvas = document.getElementById('c');
+  var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(34, 1, 1, 12000);
+
+  var root = new THREE.Group(); scene.add(root);
+
+  var pts = PROF.map(function(p){ return new THREE.Vector2(p[0], p[1] - 500); });
+  var inner = [];
+  for (var i = pts.length - 1; i >= 0; i--) {
+    var k = (i > 140) ? 0.90 : 0.94;
+    inner.push(new THREE.Vector2(Math.max(pts[i].x * k, 4), pts[i].y));
+  }
+  var ring = pts.concat(inner);
+
+  var SEG = 168;
+  var geo = new THREE.LatheGeometry(ring, SEG);
+  // 重写 UV：v 沿剖面 0（足）→1（口），内壁镜像；否则内外两半各占贴图一半
+  (function fixUV(){
+    var uv = geo.attributes.uv, RL = ring.length, N = 160;
+    for (var k = 0; k < uv.count; k++) {
+      var j = k % RL, i = Math.floor(k / RL);
+      var vv = (j <= N) ? (N - j) / N : (j - N) / N;
+      uv.setXY(k, i / SEG, Math.min(1, Math.max(0, vv)));
+    }
+    uv.needsUpdate = true;
+  })();
+  var loader = new THREE.TextureLoader();
+  var tCol = loader.load(TEX_COL), tLine = loader.load(TEX_LINE);
+  [tCol, tLine].forEach(function(t){ t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; });
+
+  var matCol = new THREE.MeshPhysicalMaterial({map:tCol, roughness:0.46, metalness:0.0,
+      clearcoat:0.26, clearcoatRoughness:0.30, side:THREE.DoubleSide});
+  var matLine = new THREE.MeshBasicMaterial({map:tLine, side:THREE.DoubleSide});
+  var mesh = new THREE.Mesh(geo, matCol); root.add(mesh);
+
+  var wire = new THREE.LineSegments(new THREE.WireframeGeometry(geo),
+    new THREE.LineBasicMaterial({color:0x2c4f7c, transparent:true, opacity:0.16}));
+  wire.visible = false; root.add(wire);
+
+  var cav = new THREE.Mesh(new THREE.LatheGeometry(
+      pts.map(function(p){ return new THREE.Vector2(p.x*0.86, p.y); }), 96),
+    new THREE.MeshBasicMaterial({color:0x2b3f5c, side:THREE.BackSide}));
+  root.add(cav);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xc9bda3, 0.72));
+  var key = new THREE.DirectionalLight(0xfff6e6, 0.95); key.position.set(-900,1400,1300); scene.add(key);
+  var fill = new THREE.DirectionalLight(0xdfe9f7, 0.50); fill.position.set(1200,300,700); scene.add(fill);
+  var rim = new THREE.DirectionalLight(0xbcd2ee, 0.60); rim.position.set(400,600,-1500); scene.add(rim);
+
+  var yaw = Math.PI + 0.30, pitch = 0.05, dist = 2280, spin = true;
+  function layout(){
+    camera.aspect = innerWidth/innerHeight;
+    camera.position.set(dist*Math.sin(yaw)*Math.cos(pitch), 140 + dist*Math.sin(pitch),
+                        dist*Math.cos(yaw)*Math.cos(pitch));
+    camera.lookAt(0, 40, 0);
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  }
+  addEventListener('resize', layout); layout();
+
+  var drag = false, px = 0, py = 0;
+  canvas.addEventListener('pointerdown', function(e){ drag = true; px = e.clientX; py = e.clientY; });
+  addEventListener('pointerup', function(){ drag = false; });
+  addEventListener('pointermove', function(e){
+    if(!drag) return;
+    yaw -= (e.clientX - px) * 0.006;
+    pitch = Math.max(-0.55, Math.min(0.75, pitch + (e.clientY - py) * 0.004));
+    px = e.clientX; py = e.clientY;
+  });
+  canvas.addEventListener('wheel', function(e){
+    e.preventDefault(); dist = Math.max(1200, Math.min(5200, dist + e.deltaY * 1.6));
+  }, {passive:false});
+
+  document.getElementById('btnSpin').onclick = function(){
+    spin = !spin; this.textContent = spin ? '暂停旋转' : '继续旋转';
+  };
+  document.getElementById('btnWire').onclick = function(){
+    wire.visible = !wire.visible;
+    this.textContent = wire.visible ? '隐去线框' : '线框';
+    mesh.material = wire.visible ? matLine : matCol;
+  };
+  document.getElementById('btnReset').onclick = function(){ yaw = Math.PI + 0.30; pitch = 0.05; dist = 2280; };
+
+  function show(id){
+    ['p1','p2','p3'].forEach(function(k){
+      document.getElementById(k).classList.toggle('on', k === id);
+    });
+    canvas.style.display = (id === 'p4') ? 'block' : 'none';
+    document.querySelectorAll('nav button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.p === id ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('nav button').forEach(function(b){
+    b.onclick = function(){ show(b.dataset.p); };
+  });
+  show('p4');
+
+  var bad = 0;
+  for (var i = 0; i < ring.length; i++){
+    if(!isFinite(ring[i].x) || !isFinite(ring[i].y) || ring[i].x < 0) bad++;
+  }
+  var tri = geo.index ? geo.index.count/3 : geo.attributes.position.count/3;
+  var hud = document.getElementById('hud');
+  function report(){
+    hud.textContent = '剖面点 ' + ring.length + ' · 顶点 ' + geo.attributes.position.count +
+      ' · 三角面 ' + Math.round(tri) +
+      '\n自检：' + (bad === 0 ? '几何无 NaN ✓' : '异常点 ' + bad + ' ✗') +
+      ' · 贴图 ' + (tCol.image ? tCol.image.width + '×' + tCol.image.height : '载入中');
+  }
+  report();
+  document.getElementById('img3').src = 'data:image/png;base64,__COLOR_PNG__';
+  setTimeout(report, 900);
+
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(spin && canvas.style.display !== 'none') yaw += 0.0032;
+    layout();
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+</body></html>

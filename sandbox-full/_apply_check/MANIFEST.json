@@ -1,0 +1,1553 @@
+{
+ "name": "zhiqi-shangxiang",
+ "version": "v13.0+case-v4.1+craft-v3",
+ "summary": "制器尚象 · 形（器形适配器 V13）· 象（玉壶春瓶 v4.1）· 工（彩陶与色系 v3）· 落地页平面↔立体重排",
+ "files": 386,
+ "total_bytes": 218380846,
+ "items": [
+  {
+   "path": ".github/workflows/verify.yml",
+   "size": 397
+  },
+  {
+   "path": ".gitignore",
+   "size": 189
+  },
+  {
+   "path": ".nojekyll",
+   "size": 0
+  },
+  {
+   "path": "CHANGELOG.md",
+   "size": 2120
+  },
+  {
+   "path": "DISCUSSION.md",
+   "size": 10950
+  },
+  {
+   "path": "LICENSE",
+   "size": 1069
+  },
+  {
+   "path": "MANIFEST.json",
+   "size": 31119
+  },
+  {
+   "path": "Makefile",
+   "size": 1595
+  },
+  {
+   "path": "README.md",
+   "size": 14999
+  },
+  {
+   "path": "assets/references/P1_八方梅瓶.jpg",
+   "size": 49093
+  },
+  {
+   "path": "assets/references/P1_八方梅瓶_v13.jpg",
+   "size": 49093
+  },
+  {
+   "path": "assets/references/P2_六方瓶.jpg",
+   "size": 59294
+  },
+  {
+   "path": "assets/references/P3_六方瓶2.jpg",
+   "size": 95464
+  },
+  {
+   "path": "assets/references/P4_葫芦瓶.jpg",
+   "size": 118985
+  },
+  {
+   "path": "assets/references/P5_葫芦瓶2.jpg",
+   "size": 34803
+  },
+  {
+   "path": "assets/references/P6_展柜瓶.jpg",
+   "size": 645963
+  },
+  {
+   "path": "assets/references/baseline_A_正定博物馆.jpg",
+   "size": 313654
+  },
+  {
+   "path": "assets/references/baseline_B_故宫孔雀牡丹.jpg",
+   "size": 499600
+  },
+  {
+   "path": "assets/references/baseline_C_故宫花卉.jpg",
+   "size": 113919
+  },
+  {
+   "path": "assets/references/baseline_D_元青花云龙.jpg",
+   "size": 160064
+  },
+  {
+   "path": "assets/references/baseline_E_穿花龙带盖.jpg",
+   "size": 450605
+  },
+  {
+   "path": "assets/references/baseline_参考图.jpg",
+   "size": 313654
+  },
+  {
+   "path": "cases/craft/CRAFT.md",
+   "size": 11527
+  },
+  {
+   "path": "cases/craft/README.md",
+   "size": 34914
+  },
+  {
+   "path": "cases/craft/assets/input.jpg",
+   "size": 102355
+  },
+  {
+   "path": "cases/craft/assets/input_blue.jpg",
+   "size": 94258
+  },
+  {
+   "path": "cases/craft/assets/input_celadon.jpg",
+   "size": 472502
+  },
+  {
+   "path": "cases/craft/assets/input_octagonal.jpg",
+   "size": 688526
+  },
+  {
+   "path": "cases/craft/assets/input_red.jpg",
+   "size": 695326
+  },
+  {
+   "path": "cases/craft/assets/mask_blue.png",
+   "size": 5714
+  },
+  {
+   "path": "cases/craft/assets/mask_celadon.png",
+   "size": 8272
+  },
+  {
+   "path": "cases/craft/assets/mask_octagonal.png",
+   "size": 8430
+  },
+  {
+   "path": "cases/craft/assets/mask_red.png",
+   "size": 9032
+  },
+  {
+   "path": "cases/craft/assets/texture.jpg",
+   "size": 2262220
+  },
+  {
+   "path": "cases/craft/assets/texture_blue.jpg",
+   "size": 3030398
+  },
+  {
+   "path": "cases/craft/assets/texture_celadon.jpg",
+   "size": 1758669
+  },
+  {
+   "path": "cases/craft/assets/texture_octagonal.jpg",
+   "size": 3102464
+  },
+  {
+   "path": "cases/craft/assets/texture_red.jpg",
+   "size": 2689142
+  },
+  {
+   "path": "cases/craft/blue-and-white-3d.html",
+   "size": 4067808
+  },
+  {
+   "path": "cases/craft/celadon-3d.html",
+   "size": 2372163
+  },
+  {
+   "path": "cases/craft/ceramic-3d-statue.html",
+   "size": 3043716
+  },
+  {
+   "path": "cases/craft/craft-blue-fired-3d.html",
+   "size": 2014785
+  },
+  {
+   "path": "cases/craft/craft-blue-unfired-3d.html",
+   "size": 1638645
+  },
+  {
+   "path": "cases/craft/craft/firing_compare.jpg",
+   "size": 585802
+  },
+  {
+   "path": "cases/craft/craft/kiln_blue.json",
+   "size": 221
+  },
+  {
+   "path": "cases/craft/craft/kiln_celadon.json",
+   "size": 262
+  },
+  {
+   "path": "cases/craft/craft/kiln_octagonal.json",
+   "size": 239
+  },
+  {
+   "path": "cases/craft/craft/kiln_painted.json",
+   "size": 200
+  },
+  {
+   "path": "cases/craft/craft/kiln_red.json",
+   "size": 230
+  },
+  {
+   "path": "cases/craft/craft/manifest.json",
+   "size": 12123
+  },
+  {
+   "path": "cases/craft/craft/process_sheet.jpg",
+   "size": 445050
+  },
+  {
+   "path": "cases/craft/index.html",
+   "size": 3621
+  },
+  {
+   "path": "cases/craft/model/ceramic_statue.stl",
+   "size": 1328084
+  },
+  {
+   "path": "cases/craft/model/profile.json",
+   "size": 7771
+  },
+  {
+   "path": "cases/craft/model_blue/blue_white_statue.stl",
+   "size": 1200084
+  },
+  {
+   "path": "cases/craft/model_blue/profile.json",
+   "size": 7507
+  },
+  {
+   "path": "cases/craft/model_celadon/celadon_statue.stl",
+   "size": 1200084
+  },
+  {
+   "path": "cases/craft/model_celadon/profile.json",
+   "size": 7505
+  },
+  {
+   "path": "cases/craft/model_octagonal/octagonal_statue.stl",
+   "size": 1200084
+  },
+  {
+   "path": "cases/craft/model_octagonal/profile.json",
+   "size": 7513
+  },
+  {
+   "path": "cases/craft/model_red/profile.json",
+   "size": 7503
+  },
+  {
+   "path": "cases/craft/model_red/red_white_statue.stl",
+   "size": 1200084
+  },
+  {
+   "path": "cases/craft/octagonal-3d.html",
+   "size": 4163905
+  },
+  {
+   "path": "cases/craft/pattern/11_leaf_measurements.json",
+   "size": 383
+  },
+  {
+   "path": "cases/craft/pattern/14_blue_top.svg",
+   "size": 115081
+  },
+  {
+   "path": "cases/craft/pattern/14_blue_top_color.jpg",
+   "size": 234891
+  },
+  {
+   "path": "cases/craft/pattern/14_blue_top_lineart.jpg",
+   "size": 230340
+  },
+  {
+   "path": "cases/craft/pattern/14_celadon_top.svg",
+   "size": 115081
+  },
+  {
+   "path": "cases/craft/pattern/14_octagonal_top.svg",
+   "size": 115793
+  },
+  {
+   "path": "cases/craft/pattern/14_red_top.svg",
+   "size": 105011
+  },
+  {
+   "path": "cases/craft/pattern/14_top_comparison.jpg",
+   "size": 437138
+  },
+  {
+   "path": "cases/craft/pattern/15_blue_color_annotated.jpg",
+   "size": 545831
+  },
+  {
+   "path": "cases/craft/pattern/15_blue_lineart_annotated.jpg",
+   "size": 556801
+  },
+  {
+   "path": "cases/craft/pattern/15_full_lineart_all.png",
+   "size": 1684471
+  },
+  {
+   "path": "cases/craft/pattern/16_blue_source.jpg",
+   "size": 2165523
+  },
+  {
+   "path": "cases/craft/pattern/16_blue_unified.svg",
+   "size": 1451408
+  },
+  {
+   "path": "cases/craft/pattern/16_blue_unified_lineart.png",
+   "size": 291686
+  },
+  {
+   "path": "cases/craft/pattern/16_celadon_source.jpg",
+   "size": 1513583
+  },
+  {
+   "path": "cases/craft/pattern/16_celadon_unified.svg",
+   "size": 2600801
+  },
+  {
+   "path": "cases/craft/pattern/16_celadon_unified_lineart.png",
+   "size": 303438
+  },
+  {
+   "path": "cases/craft/pattern/16_full_lineart_all.png",
+   "size": 1635926
+  },
+  {
+   "path": "cases/craft/pattern/16_octagonal_source.jpg",
+   "size": 2554031
+  },
+  {
+   "path": "cases/craft/pattern/16_octagonal_unified.svg",
+   "size": 1662057
+  },
+  {
+   "path": "cases/craft/pattern/16_octagonal_unified_lineart.png",
+   "size": 310895
+  },
+  {
+   "path": "cases/craft/pattern/16_painted_source.jpg",
+   "size": 3018546
+  },
+  {
+   "path": "cases/craft/pattern/16_painted_unified.svg",
+   "size": 1285851
+  },
+  {
+   "path": "cases/craft/pattern/16_painted_unified_lineart.png",
+   "size": 207847
+  },
+  {
+   "path": "cases/craft/pattern/16_red_source.jpg",
+   "size": 2450340
+  },
+  {
+   "path": "cases/craft/pattern/16_red_unified.svg",
+   "size": 2515388
+  },
+  {
+   "path": "cases/craft/pattern/16_red_unified_lineart.png",
+   "size": 340841
+  },
+  {
+   "path": "cases/craft/pattern/craft_report.json",
+   "size": 1664
+  },
+  {
+   "path": "cases/craft/pattern/lineart_audit.json",
+   "size": 5216
+  },
+  {
+   "path": "cases/craft/pattern/reuse_report_blue.json",
+   "size": 3026
+  },
+  {
+   "path": "cases/craft/pattern/seam_report.json",
+   "size": 570
+  },
+  {
+   "path": "cases/craft/pattern/seam_report_v3.json",
+   "size": 1517
+  },
+  {
+   "path": "cases/craft/pattern/top_report.json",
+   "size": 3395
+  },
+  {
+   "path": "cases/craft/pattern/unified_audit.json",
+   "size": 5559
+  },
+  {
+   "path": "cases/craft/pattern/variants_report.json",
+   "size": 5518
+  },
+  {
+   "path": "cases/craft/preview/blue_browser_view.jpg",
+   "size": 70615
+  },
+  {
+   "path": "cases/craft/preview/blue_hero.jpg",
+   "size": 107233
+  },
+  {
+   "path": "cases/craft/preview/blue_hero_shape_bug.jpg",
+   "size": 97033
+  },
+  {
+   "path": "cases/craft/preview/blue_preview.jpg",
+   "size": 124346
+  },
+  {
+   "path": "cases/craft/preview/browser_view.jpg",
+   "size": 78105
+  },
+  {
+   "path": "cases/craft/preview/celadon_hero.jpg",
+   "size": 66683
+  },
+  {
+   "path": "cases/craft/preview/comparison.jpg",
+   "size": 512298
+  },
+  {
+   "path": "cases/craft/preview/craft_fired_browser.jpg",
+   "size": 56925
+  },
+  {
+   "path": "cases/craft/preview/craft_fired_shape_bug.jpg",
+   "size": 55466
+  },
+  {
+   "path": "cases/craft/preview/craft_process.jpg",
+   "size": 256227
+  },
+  {
+   "path": "cases/craft/preview/craft_side_by_side.jpg",
+   "size": 177945
+  },
+  {
+   "path": "cases/craft/preview/craft_side_by_side_shape_bug.jpg",
+   "size": 177531
+  },
+  {
+   "path": "cases/craft/preview/craft_unfired_browser.jpg",
+   "size": 56268
+  },
+  {
+   "path": "cases/craft/preview/craft_unfired_shape_bug.jpg",
+   "size": 57954
+  },
+  {
+   "path": "cases/craft/preview/fix_check.jpg",
+   "size": 164134
+  },
+  {
+   "path": "cases/craft/preview/hero.jpg",
+   "size": 138586
+  },
+  {
+   "path": "cases/craft/preview/lineart_audit.jpg",
+   "size": 2007332
+  },
+  {
+   "path": "cases/craft/preview/octagonal_browser_view.jpg",
+   "size": 61664
+  },
+  {
+   "path": "cases/craft/preview/octagonal_hero.jpg",
+   "size": 97080
+  },
+  {
+   "path": "cases/craft/preview/preview.jpg",
+   "size": 156586
+  },
+  {
+   "path": "cases/craft/preview/red_hero.jpg",
+   "size": 96063
+  },
+  {
+   "path": "cases/craft/preview/reuse_test.jpg",
+   "size": 661645
+  },
+  {
+   "path": "cases/craft/preview/shape_fix.jpg",
+   "size": 158435
+  },
+  {
+   "path": "cases/craft/preview/spin_check.jpg",
+   "size": 403399
+  },
+  {
+   "path": "cases/craft/preview/top_upgrade.jpg",
+   "size": 227679
+  },
+  {
+   "path": "cases/craft/preview/unified_audit.jpg",
+   "size": 1967506
+  },
+  {
+   "path": "cases/craft/preview/variants_test.jpg",
+   "size": 575552
+  },
+  {
+   "path": "cases/craft/preview/wireframe.jpg",
+   "size": 73318
+  },
+  {
+   "path": "cases/craft/src/geometry.js",
+   "size": 4590
+  },
+  {
+   "path": "cases/craft/src/main.js",
+   "size": 3865
+  },
+  {
+   "path": "cases/craft/src/math.js",
+   "size": 1265
+  },
+  {
+   "path": "cases/craft/src/orbit.js",
+   "size": 3161
+  },
+  {
+   "path": "cases/craft/src/renderer.js",
+   "size": 7402
+  },
+  {
+   "path": "cases/craft/tools/adapt_blue_texture.py",
+   "size": 15190
+  },
+  {
+   "path": "cases/craft/tools/adapt_variants.py",
+   "size": 17112
+  },
+  {
+   "path": "cases/craft/tools/build_single_html.py",
+   "size": 4177
+  },
+  {
+   "path": "cases/craft/tools/craft_pipeline.py",
+   "size": 25771
+  },
+  {
+   "path": "cases/craft/tools/lineart_audit.py",
+   "size": 14745
+  },
+  {
+   "path": "cases/craft/tools/make_comparison.py",
+   "size": 4443
+  },
+  {
+   "path": "cases/craft/tools/rebuild_from_photo.py",
+   "size": 22939
+  },
+  {
+   "path": "cases/craft/tools/render_preview.py",
+   "size": 10160
+  },
+  {
+   "path": "cases/craft/tools/replicate_v3.py",
+   "size": 22423
+  },
+  {
+   "path": "cases/craft/tools/requirements.txt",
+   "size": 33
+  },
+  {
+   "path": "cases/craft/tools/reuse_test.py",
+   "size": 6913
+  },
+  {
+   "path": "cases/craft/tools/seam_lock.py",
+   "size": 2590
+  },
+  {
+   "path": "cases/craft/tools/top_band.py",
+   "size": 25496
+  },
+  {
+   "path": "cases/craft/tools/unified_band.py",
+   "size": 17526
+  },
+  {
+   "path": "cases/craft/tools/variants_test.py",
+   "size": 6530
+  },
+  {
+   "path": "cases/craft/tools/vase_shape.py",
+   "size": 2822
+  },
+  {
+   "path": "cases/craft/tools/vectorize_pattern.py",
+   "size": 10756
+  },
+  {
+   "path": "cases/craft/underglaze-red-3d.html",
+   "size": 3612811
+  },
+  {
+   "path": "cases/yonge/01_平面线稿.png",
+   "size": 1939915
+  },
+  {
+   "path": "cases/yonge/01_平面线稿.svg",
+   "size": 616589
+  },
+  {
+   "path": "cases/yonge/02_立体线稿.png",
+   "size": 379959
+  },
+  {
+   "path": "cases/yonge/02_立体线稿.svg",
+   "size": 127952
+  },
+  {
+   "path": "cases/yonge/03_上色.png",
+   "size": 836971
+  },
+  {
+   "path": "cases/yonge/03_展开贴图.png",
+   "size": 3510890
+  },
+  {
+   "path": "cases/yonge/04_咏鹅梅瓶.html",
+   "size": 3707799
+  },
+  {
+   "path": "cases/yonge/README.md",
+   "size": 2821
+  },
+  {
+   "path": "cases/yonge/ai_band_2.jpg",
+   "size": 807505
+  },
+  {
+   "path": "cases/yonge/ai_color_2.jpg",
+   "size": 759603
+  },
+  {
+   "path": "cases/yonge/build.py",
+   "size": 31438
+  },
+  {
+   "path": "cases/yonge/build_ai.py",
+   "size": 11657
+  },
+  {
+   "path": "cases/yonge/geo.py",
+   "size": 5161
+  },
+  {
+   "path": "cases/yonge/template.html",
+   "size": 8789
+  },
+  {
+   "path": "cases/yuhuchun/.gitattributes",
+   "size": 506
+  },
+  {
+   "path": "cases/yuhuchun/.github/ISSUE_TEMPLATE/bug_report.md",
+   "size": 794
+  },
+  {
+   "path": "cases/yuhuchun/.github/workflows/ci.yml",
+   "size": 662
+  },
+  {
+   "path": "cases/yuhuchun/.github/workflows/pages.yml",
+   "size": 1685
+  },
+  {
+   "path": "cases/yuhuchun/.gitignore",
+   "size": 469
+  },
+  {
+   "path": "cases/yuhuchun/BACKUP_MANIFEST.sha256",
+   "size": 12909
+  },
+  {
+   "path": "cases/yuhuchun/CHANGELOG.md",
+   "size": 3765
+  },
+  {
+   "path": "cases/yuhuchun/CONTRIBUTING.md",
+   "size": 2781
+  },
+  {
+   "path": "cases/yuhuchun/LICENSE",
+   "size": 1088
+  },
+  {
+   "path": "cases/yuhuchun/NOTICE.md",
+   "size": 1921
+  },
+  {
+   "path": "cases/yuhuchun/PUSH_TO_GITHUB.md",
+   "size": 3513
+  },
+  {
+   "path": "cases/yuhuchun/README.md",
+   "size": 5966
+  },
+  {
+   "path": "cases/yuhuchun/archive/青花瓷瓶3D复原项目_v4.1_发布包.zip",
+   "size": 22646987
+  },
+  {
+   "path": "cases/yuhuchun/assets/01_纹饰复刻.png",
+   "size": 720059
+  },
+  {
+   "path": "cases/yuhuchun/assets/01b_软掩膜.png",
+   "size": 263008
+  },
+  {
+   "path": "cases/yuhuchun/assets/01c_观测展开_原始.png",
+   "size": 916318
+  },
+  {
+   "path": "cases/yuhuchun/assets/01d_复刻前后并排.png",
+   "size": 831984
+  },
+  {
+   "path": "cases/yuhuchun/assets/02_素描稿.png",
+   "size": 2663215
+  },
+  {
+   "path": "cases/yuhuchun/assets/03_矢量稿.png",
+   "size": 305381
+  },
+  {
+   "path": "cases/yuhuchun/assets/03_矢量稿.svg",
+   "size": 285226
+  },
+  {
+   "path": "cases/yuhuchun/assets/04_上色贴图.png",
+   "size": 625387
+  },
+  {
+   "path": "cases/yuhuchun/assets/05_阶段对比.png",
+   "size": 673918
+  },
+  {
+   "path": "cases/yuhuchun/assets/_inline.js",
+   "size": 2260356
+  },
+  {
+   "path": "cases/yuhuchun/assets/provenance.json",
+   "size": 2689
+  },
+  {
+   "path": "cases/yuhuchun/assets/参考图.jpg",
+   "size": 94258
+  },
+  {
+   "path": "cases/yuhuchun/assets/器型轮廓.json",
+   "size": 4810
+  },
+  {
+   "path": "cases/yuhuchun/assets/外部复核.json",
+   "size": 1779
+  },
+  {
+   "path": "cases/yuhuchun/assets/用户反馈_侧视格.png",
+   "size": 400328
+  },
+  {
+   "path": "cases/yuhuchun/assets/评估记录.json",
+   "size": 13953
+  },
+  {
+   "path": "cases/yuhuchun/docs/fig_1_score_audit.png",
+   "size": 102577
+  },
+  {
+   "path": "cases/yuhuchun/docs/fig_2_workflow_v2.png",
+   "size": 231318
+  },
+  {
+   "path": "cases/yuhuchun/docs/专家评审与工作流指导.md",
+   "size": 40034
+  },
+  {
+   "path": "cases/yuhuchun/docs/侧视穿帮修复对照.png",
+   "size": 792953
+  },
+  {
+   "path": "cases/yuhuchun/docs/修订与再评估.md",
+   "size": 28919
+  },
+  {
+   "path": "cases/yuhuchun/docs/复刻线描实验对比.png",
+   "size": 2708229
+  },
+  {
+   "path": "cases/yuhuchun/docs/项目技术说明.md",
+   "size": 17928
+  },
+  {
+   "path": "cases/yuhuchun/index.html",
+   "size": 48312
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-184014-7f78e9/metrics.json",
+   "size": 6294
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-184014-7f78e9/params.json",
+   "size": 562
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-184014-7f78e9/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-184014-7f78e9/provenance.json",
+   "size": 1357
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-203806-48e42a/metrics.json",
+   "size": 6926
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-203806-48e42a/params.json",
+   "size": 1004
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-203806-48e42a/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-203806-48e42a/provenance.json",
+   "size": 1640
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-204353-716409/metrics.json",
+   "size": 6926
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-204353-716409/params.json",
+   "size": 1004
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-204353-716409/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-204353-716409/provenance.json",
+   "size": 1640
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-211011-76013f/metrics.json",
+   "size": 6926
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-211011-76013f/params.json",
+   "size": 1004
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-211011-76013f/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-211011-76013f/provenance.json",
+   "size": 1640
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-211331-27d2da/metrics.json",
+   "size": 6926
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-211331-27d2da/params.json",
+   "size": 1004
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-211331-27d2da/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-211331-27d2da/provenance.json",
+   "size": 1640
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-230601-67dc09/metrics.json",
+   "size": 19863
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-230601-67dc09/params.json",
+   "size": 1241
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-230601-67dc09/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-230601-67dc09/provenance.json",
+   "size": 2247
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231226-16ff63/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231241-6a6d96/metrics.json",
+   "size": 15862
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231241-6a6d96/params.json",
+   "size": 1240
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231241-6a6d96/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231241-6a6d96/provenance.json",
+   "size": 2247
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231426-dab418/metrics.json",
+   "size": 18180
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231426-dab418/params.json",
+   "size": 1238
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231426-dab418/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231426-dab418/provenance.json",
+   "size": 2247
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231713-278012/metrics.json",
+   "size": 15542
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231713-278012/params.json",
+   "size": 1238
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231713-278012/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231713-278012/provenance.json",
+   "size": 2247
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231943-f63254/metrics.json",
+   "size": 15531
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231943-f63254/params.json",
+   "size": 1238
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231943-f63254/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-231943-f63254/provenance.json",
+   "size": 2247
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232109-f2fba0/metrics.json",
+   "size": 15532
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232109-f2fba0/params.json",
+   "size": 1238
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232109-f2fba0/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232109-f2fba0/provenance.json",
+   "size": 2247
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232237-5aa92c/metrics.json",
+   "size": 15540
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232237-5aa92c/params.json",
+   "size": 1238
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232237-5aa92c/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232237-5aa92c/provenance.json",
+   "size": 2247
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232445-c55e2c/metrics.json",
+   "size": 16049
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232445-c55e2c/params.json",
+   "size": 1682
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232445-c55e2c/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-232445-c55e2c/provenance.json",
+   "size": 2290
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-235641-6c2cd0/metrics.json",
+   "size": 16061
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-235641-6c2cd0/params.json",
+   "size": 1790
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-235641-6c2cd0/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261209-235641-6c2cd0/provenance.json",
+   "size": 2689
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-000004-1d59a3/metrics.json",
+   "size": 13953
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-000004-1d59a3/params.json",
+   "size": 1791
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-000004-1d59a3/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-000004-1d59a3/provenance.json",
+   "size": 2689
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-000406-2300e0/metrics.json",
+   "size": 13953
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-000406-2300e0/params.json",
+   "size": 1791
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-000406-2300e0/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-000406-2300e0/provenance.json",
+   "size": 2689
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-001316-5bced2/metrics.json",
+   "size": 13953
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-001316-5bced2/params.json",
+   "size": 1791
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-001316-5bced2/profile.csv",
+   "size": 25463
+  },
+  {
+   "path": "cases/yuhuchun/runs/20261210-001316-5bced2/provenance.json",
+   "size": 2689
+  },
+  {
+   "path": "cases/yuhuchun/shots/01_白昼.png",
+   "size": 787624
+  },
+  {
+   "path": "cases/yuhuchun/shots/02_黄昏.png",
+   "size": 909890
+  },
+  {
+   "path": "cases/yuhuchun/shots/03_正视图.png",
+   "size": 746640
+  },
+  {
+   "path": "cases/yuhuchun/shots/03b_侧视图.png",
+   "size": 819095
+  },
+  {
+   "path": "cases/yuhuchun/shots/04_俯视图.png",
+   "size": 541689
+  },
+  {
+   "path": "cases/yuhuchun/shots/05_底视图.png",
+   "size": 651460
+  },
+  {
+   "path": "cases/yuhuchun/shots/06_三视图.png",
+   "size": 637172
+  },
+  {
+   "path": "cases/yuhuchun/shots/07_矢量表达.png",
+   "size": 764024
+  },
+  {
+   "path": "cases/yuhuchun/shots/08_外部复核_正视.png",
+   "size": 513741
+  },
+  {
+   "path": "cases/yuhuchun/shots/09_外部复核_并排.png",
+   "size": 373634
+  },
+  {
+   "path": "cases/yuhuchun/tools/build_standalone.py",
+   "size": 1168
+  },
+  {
+   "path": "cases/yuhuchun/tools/ci_check.py",
+   "size": 5468
+  },
+  {
+   "path": "cases/yuhuchun/tools/evaluate.py",
+   "size": 6701
+  },
+  {
+   "path": "cases/yuhuchun/tools/一键复现.py",
+   "size": 3853
+  },
+  {
+   "path": "cases/yuhuchun/tools/复原流水线.py",
+   "size": 40553
+  },
+  {
+   "path": "cases/yuhuchun/tools/复原流水线_v1_归档.py",
+   "size": 17329
+  },
+  {
+   "path": "cases/yuhuchun/tools/截图验证.py",
+   "size": 4616
+  },
+  {
+   "path": "cases/yuhuchun/tools/最终验证.py",
+   "size": 9044
+  },
+  {
+   "path": "cases/yuhuchun/tools/校验备份.py",
+   "size": 1606
+  },
+  {
+   "path": "cases/yuhuchun/tools/生成备份清单.py",
+   "size": 3923
+  },
+  {
+   "path": "cases/yuhuchun/tools/生成对照图.py",
+   "size": 3293
+  },
+  {
+   "path": "cases/yuhuchun/vendor/LICENSE.threejs.txt",
+   "size": 1123
+  },
+  {
+   "path": "cases/yuhuchun/vendor/three.min.js",
+   "size": 603445
+  },
+  {
+   "path": "cases/yuhuchun/备份清单.md",
+   "size": 1875
+  },
+  {
+   "path": "cases/yuhuchun/青花瓷瓶3D复原.html",
+   "size": 2912067
+  },
+  {
+   "path": "cases/yuhuchun/预览.png",
+   "size": 787624
+  },
+  {
+   "path": "data/meshes/八方_棱角.obj",
+   "size": 968618
+  },
+  {
+   "path": "data/meshes/八方_棱角网格.json",
+   "size": 2228053
+  },
+  {
+   "path": "data/meshes/六方_棱角.obj",
+   "size": 968477
+  },
+  {
+   "path": "data/meshes/六方_棱角网格.json",
+   "size": 2222865
+  },
+  {
+   "path": "data/meshes/棱角网格_n6.json",
+   "size": 1139709
+  },
+  {
+   "path": "data/meshes/棱角网格_n6.obj",
+   "size": 536700
+  },
+  {
+   "path": "data/meshes/棱角网格_n8.json",
+   "size": 1146096
+  },
+  {
+   "path": "data/meshes/棱角网格_n8.obj",
+   "size": 536775
+  },
+  {
+   "path": "data/pressure/P1_八方梅瓶.json",
+   "size": 1663
+  },
+  {
+   "path": "data/pressure/P2_六方瓶.json",
+   "size": 1689
+  },
+  {
+   "path": "data/pressure/P3_六方瓶2.json",
+   "size": 1705
+  },
+  {
+   "path": "data/pressure/P4_葫芦瓶.json",
+   "size": 1709
+  },
+  {
+   "path": "data/pressure/P5_葫芦瓶2.json",
+   "size": 1701
+  },
+  {
+   "path": "data/pressure/P6_展柜瓶.json",
+   "size": 1690
+  },
+  {
+   "path": "data/pressure/棱角量化.json",
+   "size": 371
+  },
+  {
+   "path": "data/v13/八方.json",
+   "size": 3298
+  },
+  {
+   "path": "data/v13/六方.json",
+   "size": 3329
+  },
+  {
+   "path": "data/v13/葫芦.json",
+   "size": 3343
+  },
+  {
+   "path": "docs/00-v12基线实测报告.md",
+   "size": 8001
+  },
+  {
+   "path": "docs/01-复杂器形压力测试评估.md",
+   "size": 5408
+  },
+  {
+   "path": "docs/02-V13突破升级报告.md",
+   "size": 6327
+  },
+  {
+   "path": "docs/03-验收记录.md",
+   "size": 3962
+  },
+  {
+   "path": "docs/04-边界与后续路线.md",
+   "size": 4156
+  },
+  {
+   "path": "docs/05-三轨合一.md",
+   "size": 5406
+  },
+  {
+   "path": "docs/06-平面与立体.md",
+   "size": 8551
+  },
+  {
+   "path": "engine/v12_页面生成.py",
+   "size": 22207
+  },
+  {
+   "path": "engine/矢量诗器_内容.json",
+   "size": 2824
+  },
+  {
+   "path": "engine/页面生成_v11.py",
+   "size": 52689
+  },
+  {
+   "path": "engine/页面生成_v12.py",
+   "size": 53504
+  },
+  {
+   "path": "examples/README.md",
+   "size": 1133
+  },
+  {
+   "path": "examples/workspace/八方/三视设计线稿.jpg",
+   "size": 80809
+  },
+  {
+   "path": "examples/workspace/八方/三视设计线稿_圆.jpg",
+   "size": 82745
+  },
+  {
+   "path": "examples/workspace/八方/上色_v10.svg",
+   "size": 184662
+  },
+  {
+   "path": "examples/workspace/八方/上色_棱角.svg",
+   "size": 178161
+  },
+  {
+   "path": "examples/workspace/八方/上色_棱角_校准.svg",
+   "size": 172258
+  },
+  {
+   "path": "examples/workspace/八方/上色_缠枝莲.svg",
+   "size": 185088
+  },
+  {
+   "path": "examples/workspace/八方/参考图.jpg",
+   "size": 49093
+  },
+  {
+   "path": "examples/workspace/八方/成品_缠枝菊.jpg",
+   "size": 625339
+  },
+  {
+   "path": "examples/workspace/八方/梅瓶_棱角.obj",
+   "size": 968618
+  },
+  {
+   "path": "examples/workspace/八方/母本_原图展开.jpg",
+   "size": 605935
+  },
+  {
+   "path": "examples/workspace/八方/母本_棱角_校准.jpg",
+   "size": 688891
+  },
+  {
+   "path": "examples/workspace/八方/母本_棱角_饱满.jpg",
+   "size": 734969
+  },
+  {
+   "path": "examples/workspace/八方/母本_磁吸.jpg",
+   "size": 655445
+  },
+  {
+   "path": "examples/workspace/八方/素描_v10.svg",
+   "size": 178197
+  },
+  {
+   "path": "examples/workspace/八方/素描_棱角.svg",
+   "size": 170687
+  },
+  {
+   "path": "examples/workspace/八方/素描_棱角_校准.svg",
+   "size": 164812
+  },
+  {
+   "path": "examples/workspace/八方/素描_缠枝莲.svg",
+   "size": 179260
+  },
+  {
+   "path": "examples/workspace/八方/适配器_网格.json",
+   "size": 2196959
+  },
+  {
+   "path": "examples/workspace/八方/适配器_网格_v10.json",
+   "size": 2197931
+  },
+  {
+   "path": "examples/workspace/八方/适配器_网格_v13f.json",
+   "size": 2228053
+  },
+  {
+   "path": "examples/workspace/八方/适配器_诊断板.png",
+   "size": 962556
+  },
+  {
+   "path": "examples/workspace/八方/适配实测.json",
+   "size": 3298
+  },
+  {
+   "path": "examples/workspace/六方/参考图.jpg",
+   "size": 59294
+  },
+  {
+   "path": "examples/workspace/六方/适配实测.json",
+   "size": 3329
+  },
+  {
+   "path": "examples/八方梅瓶_突破版3D.html",
+   "size": 20346599
+  },
+  {
+   "path": "examples/六方瓶_突破版3D.html",
+   "size": 22799541
+  },
+  {
+   "path": "figures/V13_突破升级_对照板.png",
+   "size": 620498
+  },
+  {
+   "path": "figures/acceptance/目检_六方_圆.jpg",
+   "size": 55580
+  },
+  {
+   "path": "figures/acceptance/目检_六方_棱.jpg",
+   "size": 65872
+  },
+  {
+   "path": "figures/acceptance/验收_三视图.jpg",
+   "size": 72033
+  },
+  {
+   "path": "figures/acceptance/验收_档0.jpg",
+   "size": 39804
+  },
+  {
+   "path": "figures/acceptance/验收_档3.jpg",
+   "size": 42570
+  },
+  {
+   "path": "figures/acceptance/验收_档3_圆.jpg",
+   "size": 36142
+  },
+  {
+   "path": "figures/acceptance/验收_移动_档3.jpg",
+   "size": 50435
+  },
+  {
+   "path": "figures/diagnostics/P1_八方梅瓶.jpg",
+   "size": 125478
+  },
+  {
+   "path": "figures/diagnostics/P2_六方瓶.jpg",
+   "size": 136552
+  },
+  {
+   "path": "figures/diagnostics/P3_六方瓶2.jpg",
+   "size": 157916
+  },
+  {
+   "path": "figures/diagnostics/P4_葫芦瓶.jpg",
+   "size": 143402
+  },
+  {
+   "path": "figures/diagnostics/P5_葫芦瓶2.jpg",
+   "size": 118859
+  },
+  {
+   "path": "figures/diagnostics/P6_展柜瓶.jpg",
+   "size": 137288
+  },
+  {
+   "path": "figures/diagnostics/V13_八方.jpg",
+   "size": 162730
+  },
+  {
+   "path": "figures/diagnostics/V13_六方.jpg",
+   "size": 178883
+  },
+  {
+   "path": "figures/diagnostics/V13_葫芦.jpg",
+   "size": 170100
+  },
+  {
+   "path": "figures/复杂器形_压力测试对照板.png",
+   "size": 937522
+  },
+  {
+   "path": "figures/平面立体_三类映射.png",
+   "size": 183419
+  },
+  {
+   "path": "figures/平面立体_三类映射.svg",
+   "size": 11132
+  },
+  {
+   "path": "figures/棱角原型_俯视线描.png",
+   "size": 29062
+  },
+  {
+   "path": "figures/棱角原型_横截面对比.png",
+   "size": 54089
+  },
+  {
+   "path": "index.html",
+   "size": 3238840
+  },
+  {
+   "path": "requirements.txt",
+   "size": 359
+  },
+  {
+   "path": "src/adapt.py",
+   "size": 27902
+  },
+  {
+   "path": "src/adapt_v13.py",
+   "size": 41007
+  },
+  {
+   "path": "src/board.py",
+   "size": 4783
+  },
+  {
+   "path": "src/build_html.py",
+   "size": 22545
+  },
+  {
+   "path": "src/build_v13.py",
+   "size": 19680
+  },
+  {
+   "path": "src/facet_proto.py",
+   "size": 8079
+  },
+  {
+   "path": "src/input_diag.py",
+   "size": 7549
+  },
+  {
+   "path": "src/make_board_v13.py",
+   "size": 5608
+  },
+  {
+   "path": "src/run_adapter.py",
+   "size": 4423
+  },
+  {
+   "path": "tests/e2e_browser.py",
+   "size": 6441
+  },
+  {
+   "path": "tests/verify_repo.py",
+   "size": 9806
+  }
+ ]
+}

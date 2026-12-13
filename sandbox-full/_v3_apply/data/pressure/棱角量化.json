@@ -1,0 +1,20 @@
+{
+  "n8": {
+    "verts": 7200,
+    "faces": 2400,
+    "radius_overestimate": 7.61,
+    "pattern_compression": 7.61,
+    "sector_deg": 45.0
+  },
+  "n6": {
+    "verts": 7200,
+    "faces": 2400,
+    "radius_overestimate": 13.4,
+    "pattern_compression": 13.4,
+    "sector_deg": 60.0
+  },
+  "n0_圆瓶": {
+    "radius_overestimate": 0.0,
+    "pattern_compression": 0.0
+  }
+}
