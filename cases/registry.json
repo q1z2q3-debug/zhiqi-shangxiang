@@ -401,7 +401,8 @@
     "needs": [
      "numpy",
      "scipy"
-    ]
+    ],
+    "note": "洁净重建两次一致"
    },
    "sources": {
     "shots": "cases/bore/",
