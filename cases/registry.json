@@ -372,32 +372,32 @@
   {
    "key": "bore",
    "title": "般若自在燒壺 · 提梁方圓",
-   "meta": "v5.8 定版：19 组实体（足·身筒·盖·口腔·颈·钮·耳×2·梁·绳·绳箍·流·印·钉×6），25708 顶点 / 50603 面，非流形 0；身筒顶面真开孔 φ4.20，口腔深 2.45U 封心；几何烘焙顶点 AO 写入顶点色（全器 KD-tree **固定 k 近邻 + 全局尺度** + 软饱和 + 二次邻接平滑），腔内专光一盏（点光置于腔口内侧 y=7.30，仅盖分区关闭时点亮）；新增「腔视」机位。正视 IoU 0.8406 ｜ 嘴专区 0.8769 ｜ 俯视剪影 0.8679",
-   "entry": "cases/bore/01_提梁方圓版_v59.html",
-   "thumb": "cases/bore/48_页_实拍_v59.png",
+   "meta": "v5.8 定版：19 组实体（足·身筒·盖·口腔·颈·钮·耳×2·梁·绳·绳箍·流·印·钉×6），25708 顶点 / 50603 面，非流形 0；身筒顶面真开孔 φ4.20，口腔深 2.45U 封心；几何烘焙顶点 AO 写入顶点色（全器 KD-tree **固定 k 近邻 + 全局尺度** + 软饱和 + 二次邻接平滑），腔内专光一盏（点光置于腔口内侧 y=7.30，仅盖分区关闭时点亮）；新增「腔视」机位；壶嘴按用户诉求改细长（露长 2.90U / 根宽 2.00U，长宽比 0.82→1.45，轴线 32°）。正视 IoU 0.8402 ｜ 嘴专区 0.5617（按参考件嘴短粗，改长必然掉）｜ 俯视剪影 0.8431",
+   "entry": "cases/bore/01_提梁方圓版_v510.html",
+   "thumb": "cases/bore/48_页_实拍_v510.png",
    "crop": "vase",
    "box": [
     980,
     560
    ],
-   "badge": "正视 0.8406",
+   "badge": "嘴长/宽 1.45",
    "class": "數字轉譯",
    "single_file": true,
-   "obj": "cases/bore/02_模型_v59.obj",
+   "obj": "cases/bore/02_模型_v510.obj",
    "audit": {
     "report": "cases/bore/README.md",
     "selfcheck": "非流形 0",
-    "vertices": 25708,
-    "faces": 50603,
+    "vertices": 26016,
+    "faces": 51219,
     "parts": 19,
     "unit_px": 47.6,
-    "page_md5": "e6d1a2bad168731c2960ed4ee825cc0a"
+    "page_md5": "e901d61690ab121985100a4794e519eb"
    },
    "rebuild": {
     "builder": "vendor vector-replica-kit/examples/bore/build.py",
-    "out": "01_提梁方圓版_v59.html",
-    "md5": "e6d1a2bad168731c2960ed4ee825cc0a",
-    "json_md5": "6d451b806b5706aed81f0347c87985ba",
+    "out": "01_提梁方圓版_v510.html",
+    "md5": "e901d61690ab121985100a4794e519eb",
+    "json_md5": "68a75214988a4879279e78acb94db0f0",
     "needs": [
      "numpy",
      "scipy"
